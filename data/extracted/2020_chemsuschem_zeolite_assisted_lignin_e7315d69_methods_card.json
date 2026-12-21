@@ -1,0 +1,64 @@
+{
+  "paper_id": "2020_chemsuschem_zeolite_assisted_lignin_e7315d69",
+  "paper_title": "Zeolite‐Assisted Lignin‐First Fractionation of Lignocellulose: Overcoming Lignin Recondensation through Shape‐Selective Catalysis",
+  "doi": "10.1002/cssc.202000330",
+  "year": 2020,
+  "biomass_feedstock": {
+    "feedstock_name": "wood",
+    "feedstock_class": "Not Reported",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "b-1",
+    "active_metal": "Not Reported",
+    "catalyst_type": "b zeolite",
+    "support_material": "Not Reported",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "200 8C",
+    "temperature_c": 200.0,
+    "gas_atmosphere": "Not Reported",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "EtOH",
+    "solvent_composition": "EtOH (4.5 mL), H2O (0.5 mL)",
+    "reaction_time_raw": "2 h",
+    "reaction_time_h": 2.0,
+    "catalyst_to_biomass_ratio_raw": "50 mg catalyst, 200 mg wood",
+    "catalyst_to_biomass_ratio": 0.25
+  },
+  "reactor_configuration": {
+    "reactor_type": "Not Reported",
+    "operating_mode": "Not Reported",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "mass of products/mass of lignin, and mass of furfural/mass of (cellulose+hemicellulose)",
+  "default_yield_basis": "mass of lignin (for products), mass of (cellulose+hemicellulose) (for furfural)",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    8
+  ],
+  "methods_verbatim_excerpt": "Reaction conditions (unless otherwise stated): catalyst (50 mg), wood (200 mg), EtOH (4.5 mL), H2O (0.5 mL), t=2 h. Yields calculated as mass of products/mass of lignin, and mass of furfural/mass of (cellulose+hemicel- lulose)."
+}

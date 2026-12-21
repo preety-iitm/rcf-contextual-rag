@@ -1,0 +1,65 @@
+{
+  "paper_id": "2021_sef_imp_effects_of_metal_sites_and_e2291cb3",
+  "paper_title": "Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation",
+  "doi": "10.1039/D1SE01403J",
+  "year": 2021,
+  "biomass_feedstock": {
+    "feedstock_name": "cornstalks",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "30mesh",
+    "lignin_content_raw": "24.3 wt%",
+    "lignin_content_wt_pct": 24.3,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "70.9 wt% cellulose and hemicellulose, 24.3 wt% lignin and 4.8 wt% ash"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Water (washing)",
+    "temperature_c": 60.0,
+    "duration_h": 48.0,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/C-acid",
+    "active_metal": "Ru",
+    "catalyst_type": "Metal on support",
+    "support_material": "Activated carbon (acid-treated)",
+    "metal_loading_raw": "10 wt%",
+    "metal_loading_wt_pct": 10.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Ethylene glycol (EG) reduction method using RuCl3 and acidified activated carbon support"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "260 C",
+    "temperature_c": 260.0,
+    "gas_atmosphere": "Hydrogen",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "ethanol",
+    "solvent_composition": "ethanol",
+    "reaction_time_raw": "4 h",
+    "reaction_time_h": 4.0,
+    "catalyst_to_biomass_ratio_raw": "0.2 g catalyst / 0.5 g cornstalk",
+    "catalyst_to_biomass_ratio": 0.4
+  },
+  "reactor_configuration": {
+    "reactor_type": "stainless-steel autoclave reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "50 mL",
+    "reactor_volume_ml": 50.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3
+  ],
+  "methods_verbatim_excerpt": "In a typical process of the catalytic reaction, 0.5 g of cornstalk, 0.2 g of catalyst and 15 mL ethanol were loaded into the autoclave. The autoclave was flushed with hydrogen flow for three times, and then heated to 260 C at a heating rate of 4 C min -1 for 4 h under sufficient agitation."
+}

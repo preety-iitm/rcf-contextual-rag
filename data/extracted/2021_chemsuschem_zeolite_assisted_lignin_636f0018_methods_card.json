@@ -1,0 +1,65 @@
+{
+  "paper_id": "2021_chemsuschem_zeolite_assisted_lignin_636f0018",
+  "paper_title": "β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**",
+  "doi": "10.1002/cssc.202101157",
+  "year": 2021,
+  "biomass_feedstock": {
+    "feedstock_name": "Lignocellulosic biomass",
+    "feedstock_class": "Not Reported",
+    "particle_size": "50-150 um",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Milled biomass was preextracted and dried. Lignin content of lignocellulosic solids before and after reaction was determined according to NREL procedure."
+  },
+  "pretreatment": {
+    "pretreatment_applied": true,
+    "technique": "preextracted",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "beta-zeolite",
+    "active_metal": "Not Reported",
+    "catalyst_type": "zeolite",
+    "support_material": "Not Reported",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "oxalic acid",
+    "preparation_method": "zeolites were calcined at a temperature of 550 °C for 5 h"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "190-220 °C",
+    "temperature_c": null,
+    "gas_atmosphere": "Not Reported",
+    "pressure_raw": "50 bar",
+    "pressure_mpa": 5.0,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "9:1 v/v ethanol/water solvent mixture",
+    "reaction_time_raw": "first hour of reaction and every 20 min during the next 2 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "modular Swagelok 1=2'' Hastelloy tubular reactor",
+    "operating_mode": "Continuous",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "dry and pre-extracted biomass weight basis",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    11,
+    12
+  ],
+  "methods_verbatim_excerpt": "Lignocellulosic biomass was drilled, ball milled and sieved to a particle size of 50-150 um in order to avoid mass transfer limitations during delignification. Milled biomass was preextracted and dried. Lignin content of lignocellulosic solids before and after reaction was determined according to NREL procedure. All yields are reported in dry and pre-extracted biomass weight basis."
+}

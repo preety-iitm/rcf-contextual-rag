@@ -1,0 +1,66 @@
+{
+  "paper_id": "2021_bite_molybdenum_catalyzed_hydrogeno_46ed6f4c",
+  "paper_title": "Molybdenum-catalyzed hydrogenolysis of herbaceous biomass: A procedure integrated lignin fragmentation and components fractionation",
+  "doi": "10.1016/j.biortech.2021.124977",
+  "year": 2021,
+  "biomass_feedstock": {
+    "feedstock_name": "Miscanthus, Triarrhena, Floridulus, Sorghum stem and Corncob",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "acicular, 0.4-0.5 mm in diameter, 1-2 cm in length",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "MoO2/C",
+    "active_metal": "Mo",
+    "catalyst_type": "Supported metal oxide",
+    "support_material": "Activated carbon",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "A solution of (H3O)2(Mo6Cl8)Cl6⋅6H2O in MeOH was dropwised into activated carbon suspension liquid dispersed in MeOH. After stirring for 12 h and removal of volatile, the precursor was calcined with a furnace in flowed N2/H2 (95:5, v/v) at 400 °C for 6 h with heating rate of 2 °C min-1."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "240 °C",
+    "temperature_c": 240.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "30 atm",
+    "pressure_mpa": 3.04,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "Methanol (15 mL)",
+    "reaction_time_raw": "4 h",
+    "reaction_time_h": 4.0,
+    "catalyst_to_biomass_ratio_raw": "100 mg MoO2/C per 1.0 g Miscanthus sawdust",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "stainless steel batch reactor (Parr instruments Co.) equipped with a glass tube",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "On the basis of the weight of the total lignin in Miscanthus",
+  "default_yield_basis": "wt% total lignin in feedstock",
+  "selectivity_calculation_formula": "On the basis of the weight of the dichloromethane extracted fraction (lignin oil) and the Klason lignin weight",
+  "default_selectivity_basis": "wt% dichloromethane extracted fraction / Klason lignin",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "Typically, herbaceous substrate (1 g, acicular, 0.4-0.5 mm in diameter, 1-2 cm in length), MoO2/C (100 mg), and MeOH (15 mL) were charged into stainless steel batch (Parr instruments Co.) equipped with a glass tube. After being purged for 3 times by N2 and inflated with H2, the reactor was then heated to target temperatures under stirring."
+}

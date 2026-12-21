@@ -1,0 +1,65 @@
+{
+  "paper_id": "2019_nature_commun_differences_in_sg_rat_c4355f57",
+  "paper_title": "Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields",
+  "doi": "10.1038/s41467-019-09986-1",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "poplar",
+    "feedstock_class": "Hardwood",
+    "particle_size": "0.075 < d < 0.25 mm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Extracted poplar used for compositional analysis."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ni/C",
+    "active_metal": "Nickel",
+    "catalyst_type": "Supported metal",
+    "support_material": "Darco carbon",
+    "metal_loading_raw": "15 wt%",
+    "metal_loading_wt_pct": 15.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Wet impregnation procedure using nickel nitrate hexahydrate and Darco carbon, followed by thermal reduction at 450 °C under flowing nitrogen."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "250 °C",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "hydrogen",
+    "pressure_raw": "3 MPa",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "methanol",
+    "reaction_time_raw": "3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "0.15 g catalyst for 0.96-1.15 g milled poplar",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "mechanically stirred reactor (Parr, 4560 series)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "100 mL",
+    "reactor_volume_ml": 100.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    8,
+    9
+  ],
+  "methods_verbatim_excerpt": "Batch reactions were performed using a mechanically stirred reactor (Parr, 4560 series, 100 mL) equipped with an overhead stirrer. The reactor was loaded with milled poplar (0.96-1.15 g, 0.075 < d < 0.25 mm), catalyst (0.15 g), and methanol (50 mL), then pressurized to 3 MPa with hydrogen gas. While stirring at 700 r.p.m., the reactor was heated to 250 °C over 1 h, held at temperature for 3 h, and quenched with an ice bath."
+}

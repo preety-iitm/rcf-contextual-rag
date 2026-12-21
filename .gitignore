@@ -1,0 +1,40 @@
+# Secrets & local environment
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local databases, caches, and generated artifacts
+data/llm_cache.sqlite
+data/llm_cache.sqlite-*
+data/qdrant_db/*
+!data/qdrant_db/.gitkeep
+data/parsed/*
+!data/parsed/.gitkeep
+data/chunks/*
+!data/chunks/.gitkeep
+data/datasets/*
+!data/datasets/.gitkeep
+
+# Keep version-controlled eval benchmark questions & published reports
+!data/eval/
+!data/eval/*
+!data/extracted/
+!data/extracted/*
+!data/paper_catalog.csv
+
+# Raw copyrighted PDFs (keep folder tracked, ignore PDFs by default)
+data/raw_papers/*.pdf
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,66 @@
+{
+  "paper_id": "2023_catal_today_upgradation_of_sugarcan_807d7d57",
+  "paper_title": "Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production",
+  "doi": "10.1016/j.cattod.2022.05.037",
+  "year": 2023,
+  "biomass_feedstock": {
+    "feedstock_name": "Sugarcane bagasse (SCB)",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "250-500 µm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Compositional analysis of SCB before and after RCF is performed using Fibertec 8000 to detect cellulose, hemicellulose, and lignin in SCB. The detailed procedure of compositional analysis is given in supplementary."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "HRO@C and HRO@HYZ",
+    "active_metal": "Ru",
+    "catalyst_type": "Hydrous ruthenium oxide on carbon and HY-zeolite",
+    "support_material": "Activated carbon and HY-zeolite",
+    "metal_loading_raw": "5 wt% Ru (theoretical); 4.7 wt% (HRO@HYZ), 4.8 wt% (HRO@C) by ICP-AES",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Simultaneous precipitation of HRO and impregnation on support: support added to 0.005 M RuCl3, pH maintained neutral with 1 M NaOH, stirred 6 h at 500 RPM, kept 2 h for precipitation, washed, dried at 70°C overnight."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "200°C",
+    "temperature_c": 200.0,
+    "gas_atmosphere": "Hydrogen",
+    "pressure_raw": "30 bar H2",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "Ethanol (20 mL)",
+    "reaction_time_raw": "Not Reported (varied)",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "0.1 g catalyst per 1 g SCB",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "50 mL stainless steel batch reactor (Parr Instruments & Co.)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "50 mL",
+    "reactor_volume_ml": 50.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "Extracted SCB (250-500 µm) was subjected to RCF in a 50 ml stainless steel batch reactor (Parr Instruments & Co.). In a typical experiment, SCB (1 g) and 0.1 g of HRO@C or HRO@HYZ were loaded in the reactor along with 20 ml ethanol. The reactor was sealed and flushed with nitrogen and hydrogen three times, respectively, and 30 bar H2 pressure was introduced into the reactor. The stirring was set to 750 rpm and heated to 200 ◦C with 8 ◦C.min- 1 . Temperature was maintained for the reaction time. After the reaction, the reactor was cooled with chilled water to suppress further reaction and depressurize. Reaction mixture was filtered and washed with 20 ml ethanol. Solid residue was dried at 105 ◦C overnight. Solvent in the filtrate was evaporated using a rotary evaporator. Liquid-liquid separation was performed with distilled water (5 ml) and ethyl acetate in triplicates (15 ml) to separate the organic and aqueous fractions. Ethyl acetate of the organic fraction was evaporated in a rotary evaporator, which resulted in a dark brown viscous bio-oil. The contents obtained in the form of biooil were dried at 80 ◦C overnight, weighed, and made the volume up to 3 ml by adding ethyl acetate for further characterizations."
+}

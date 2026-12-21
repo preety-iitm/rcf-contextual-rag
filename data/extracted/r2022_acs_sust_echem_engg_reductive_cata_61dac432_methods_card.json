@@ -1,0 +1,64 @@
+{
+  "paper_id": "r2022_acs_sust_echem_engg_reductive_cata_61dac432",
+  "paper_title": "Reductive Catalytic Fractionation of Wheat Straw Biomass",
+  "doi": "10.1021/acssuschemeng.2c02012",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "Wheat straw",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "≤ 2 mm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/C or Ru/Al2O3",
+    "active_metal": "Ru",
+    "catalyst_type": "Supported metal catalyst",
+    "support_material": "C or Al2O3",
+    "metal_loading_raw": "5 wt %",
+    "metal_loading_wt_pct": 5.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "200 or 250 °C",
+    "temperature_c": 200.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "30 bar",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "Methanol",
+    "reaction_time_raw": "0-6 h",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "0-20% w/wbiomass",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "Parr batch reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "300 mL",
+    "reactor_volume_ml": 300.0
+  },
+  "yield_calculation_formula": "Yield of lignin oil and phenolic monomers in the liquid fraction, expressed with respect to the weight of acid-insoluble lignin contained in the initial biomass.",
+  "default_yield_basis": "wt% initial acid-insoluble lignin (AIL)",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2
+  ],
+  "methods_verbatim_excerpt": "The RCF experiments were carried out in duplicates using a 300 mL Parr batch reactor (Parr Instrument Company), shown in Figure S1. The lignocellulosic biomass (3 g, particle size ≤ 2 mm 42 ) was loaded in the reactor, together with the catalyst (0-0.6 g of 5 wt % Ru/C or 5 wt % Ru/Al2O3) and 120 mL of methanol. The reactor was sealed, flushed with N2, then flushed and pressurized with H2 (30 bar, introduced at ambient temperature). Subsequently, the mixture was stirred (750 rpm), and the temperature was ramped up to a set point (200 or 250 °C) at a rate of ∼10 °C min -1 ."
+}

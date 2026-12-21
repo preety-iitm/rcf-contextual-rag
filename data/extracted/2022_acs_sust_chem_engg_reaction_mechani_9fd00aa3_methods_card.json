@@ -1,0 +1,64 @@
+{
+  "paper_id": "2022_acs_sust_chem_engg_reaction_mechani_9fd00aa3",
+  "paper_title": "Reductive Catalytic Fractionation of Lignocellulosic Biomass: Unveiling of the Reaction Mechanism",
+  "doi": "10.1021/acssuschemeng.2c03788",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "Sugar Cane Bagasse",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "22.5%",
+    "lignin_content_wt_pct": 22.5,
+    "cellulose_wt_pct": 39.9,
+    "hemicellulose_wt_pct": 25.7,
+    "s_g_ratio": null,
+    "composition_notes": "39.9% of cellulose, 25.7% of hemicellulose, and 22.5% of lignin"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Raney-Ni 2800",
+    "active_metal": "Ni",
+    "catalyst_type": "Metal catalyst",
+    "support_material": "Al (Alloy)",
+    "metal_loading_raw": "Ni (91-94%) and Al (6-9%)",
+    "metal_loading_wt_pct": 92.5,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Commercial"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "180 °C",
+    "temperature_c": 180.0,
+    "gas_atmosphere": "autogenous pressure",
+    "pressure_raw": "autogenous pressure",
+    "pressure_mpa": null,
+    "hydrogen_donor": "isopropyl alcohol / water",
+    "solvent_composition": "isopropyl alcohol and water (iPrOH/H2O ratio = 7/3; 140 mL)",
+    "reaction_time_raw": "3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "5 g catalyst / 7 g biomass",
+    "catalyst_to_biomass_ratio": 0.714
+  },
+  "reactor_configuration": {
+    "reactor_type": "autoclave (Parr reactor)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "300 mL",
+    "reactor_volume_ml": 300.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "S = Ci / Cn",
+  "default_selectivity_basis": "sum of the concentration of all products",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2
+  ],
+  "methods_verbatim_excerpt": "The fractionation of sugar cane bagasse (7 g, supplied by Iacanga plant, Sã o Paulo - Brazil) was performed with a Raney-Ni catalyst (5 g), using isopropyl alcohol (Vetec) and water as solvents (iPrOH/H2O ratio = 7/3; 140 mL). The reaction was carried out in a 300 mL autoclave (Parr reactor) at 180 °C for 3 h, under mechanical stirring at 500 rpm and autogenous pressure."
+}

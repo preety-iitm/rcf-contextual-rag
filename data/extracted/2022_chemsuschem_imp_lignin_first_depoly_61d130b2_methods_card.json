@@ -1,0 +1,65 @@
+{
+  "paper_id": "2022_chemsuschem_imp_lignin_first_depoly_61d130b2",
+  "paper_title": "Lignin‐First Depolymerization of Lignocellulose into Monophenols over Carbon Nanotube‐Supported Ruthenium: Impact of Lignin Sources",
+  "doi": "10.1002/cssc.202200365",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "Birch wood, beech, poplar, eucalyptus, spruce, pine, miscanthus, bamboo, sweet sorghum stalk, cornstalk",
+    "feedstock_class": "Hardwood | Softwood | Herbaceous | Model compound | Not Reported",
+    "particle_size": "40-60 mesh",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Each milled woody material (40-60 mesh) was dewaxed with toluene/ethanol (2:1, v/v) for 12 h and dried at 70 °C overnight."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "toluene/ethanol",
+    "temperature_c": null,
+    "duration_h": 12.0,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/CNT",
+    "active_metal": "Ru",
+    "catalyst_type": "Supported metal catalyst",
+    "support_material": "Carbon nanotubes (CNT)",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "0.16 g RuCl3 ·3H2O and 5.0 g of CNTs were dispersed into 30 mL ethanol under ultrasound for 10 min. After evaporation of the ethanol, a catalyst precursor was obtained and then reduced by a gas stream of N2/H2 (90:10, v/v) atmosphere at 400 °C for 4 h."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "Not Reported",
+    "temperature_c": null,
+    "gas_atmosphere": "N2/H2",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "MeOH",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "50 mg Ru/CNT to 500 mg wood sawdust",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "stainless steel batch reactor (Parr Instruments Co.)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "50 mL",
+    "reactor_volume_ml": 50.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "based on Klason lignin weight",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    8,
+    9
+  ],
+  "methods_verbatim_excerpt": "In a typical catalytic hydrogenolysis process, wood sawdust (500 mg), Ru/CNT (50 mg) and MeOH (10 mL) were mixed into a 50 mL stainless steel batch reactor (Parr Instruments Co.), which was then flushed with N2 for three times and pressurized with desired amount of H2 at room temperature."
+}

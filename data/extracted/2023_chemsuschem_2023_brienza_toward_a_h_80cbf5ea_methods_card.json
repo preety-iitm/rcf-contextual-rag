@@ -1,0 +1,67 @@
+{
+  "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+  "paper_title": "Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**",
+  "doi": "10.1002/cssc.202300103",
+  "year": 2023,
+  "biomass_feedstock": {
+    "feedstock_name": "Wheat straw biomass",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "2 mm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Quantitative composition (lignin/carbohydrate wt%) is not reported in the provided excerpt. Model reactions also used 0.01 g of 2-phenoxy-1-phenylethanol in 120 mL methanol."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/C",
+    "active_metal": "Ru",
+    "catalyst_type": "Heterogeneous",
+    "support_material": "Carbon (C)",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Aqueous H3PO4 (800 μL of 85% H3PO4, final concentration 0.1 M in reaction mixture), or absent",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "250°C (or 200 °C)",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "H2 or N2",
+    "pressure_raw": "10 or 30 bar (measured at room temperature); 1 bar H2 for model compound reactions",
+    "pressure_mpa": null,
+    "hydrogen_donor": "H2 gas or alcohol solvent (methanol, ethanol, isopropanol) under N2",
+    "solvent_composition": "120 mL of methanol, ethanol, or isopropanol (with or without 800 μL of 85% aqueous H3PO4)",
+    "reaction_time_raw": "0 to 6 h (0, 3, or 6 h in Tables 1-3; 3 h for model compound reactions)",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "0.3 g Ru/C per 3 g milled biomass",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "Parr batch reactor (Parr Instrument Company)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "300 mL",
+    "reactor_volume_ml": 300.0
+  },
+  "yield_calculation_formula": "Yield of lignin oil and phenolic monomers in the liquid fraction, expressed with respect to the weight of acid-insoluble lignin contained in the initial biomass. Yield of non-condensed carbohydrate derivatives in the liquid fraction, expressed with respect to the total weight of polysaccharides contained in the initial biomass. Recovery of C5 and C6 polysaccharides in the solid fraction, expressed with respect to the weight of C5 and C6 polysaccharides in the initial biomass.",
+  "default_yield_basis": "wt% acid-insoluble lignin in initial biomass (lignin oil and phenolic monomers); wt% total polysaccharides in initial biomass (non-condensed carbohydrate derivatives); wt% C5 and C6 polysaccharides in initial biomass (solid fraction recovery)",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "methods_verbatim_excerpt": "RCF experiments were performed in duplicates in a 300 mL Parr batch reactor (Parr Instrument Company; Figure S17). Therefore, 3 g of milled biomass were introduced in the reactor, with 120 mL of solvent (methanol, ethanol, or isopropanol), 0.3 g of Ru/C, and a chosen amount of aqueous H3PO4 (800 μL of 85% H3PO4, or absent). The reactor was sealed, flushed with N2, then it was flushed and pressurized with H2 or N2 (10 or 30 bar). The speed of the stirrer was set to 750 rpm and the reactor was heated at a rate of about 10 °C min−1 up to a setpoint of 250°C (or 200 °C). Once the setpoint was reached, the mixture was left to react at constant temperature for a duration comprised between 0 and 6 h."
+}

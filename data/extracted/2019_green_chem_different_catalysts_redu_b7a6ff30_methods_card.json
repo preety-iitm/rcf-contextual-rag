@@ -1,0 +1,65 @@
+{
+  "paper_id": "2019_green_chem_different_catalysts_redu_b7a6ff30",
+  "paper_title": "c9gc02139f 5841..5851 ++",
+  "doi": "10.1039/c9gc02139f",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "black locust bark and wood",
+    "feedstock_class": "Hardwood | Softwood | Herbaceous | Model compound | Not Reported",
+    "particle_size": "<500 µm and 250-500 µm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "For the compositional analysis of these substrates, the reader is referred to the ESI. A summary is shown in Fig. 1."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/C",
+    "active_metal": "Ru",
+    "catalyst_type": "Supported metal catalyst",
+    "support_material": "C",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "200-250 °C",
+    "temperature_c": 225.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "10-40 bar at room temperature",
+    "pressure_mpa": 2.5,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "methanol",
+    "reaction_time_raw": "1-6 h",
+    "reaction_time_h": 3.5,
+    "catalyst_to_biomass_ratio_raw": "0.2 g Ru/C per 2 g biomass",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "stainless steel batch reactor (Parr Instruments & Co.)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "100 ml",
+    "reactor_volume_ml": 100.0
+  },
+  "yield_calculation_formula": "mass of resulting dried oil ('bark oil' or 'lignin oil') used to calculate the 'bark oil yield' (and 'lignin oil yield')",
+  "default_yield_basis": "wt% dry biomass",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3
+  ],
+  "methods_verbatim_excerpt": "Dry black locust bark and wood were milled and sieved to obtain sawdust fractions with a size of <500 µm and 250-500 µm respectively. These substrates were used as such for catalytic experiments. ... The reductive catalytic fractionation (RCF) experiments were performed in a 100 ml stainless steel batch reactor (Parr Instruments & Co.). In a typical reaction, 2 g black locust bark or wood was loaded into the reactor together with the catalyst (e.g. 0.2 g Ru/C) and methanol (40 mL)."
+}

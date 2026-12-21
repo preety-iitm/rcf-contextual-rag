@@ -1,0 +1,65 @@
+{
+  "paper_id": "2022_green_chemistry_imp_a_hemicellulose_be0a3e87",
+  "paper_title": "A hemicellulose and lignin-first process for corn stover valorization catalyzed by aluminum sulfate in γ-butyrolactone/water co-solvent",
+  "doi": "10.1039/d2gc01692c",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "corn stover",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "40 meshes",
+    "lignin_content_raw": "19.2 wt% lignin",
+    "lignin_content_wt_pct": 19.2,
+    "cellulose_wt_pct": 35.2,
+    "hemicellulose_wt_pct": 17.1,
+    "s_g_ratio": null,
+    "composition_notes": "contained 17.1 wt% hemicellulose, 35.2 wt% cellulose, 19.2 wt% lignin, 6.4 wt% ash, 9.8 wt% moisture, 11.2 wt% extractives, and 1.1 wt% others."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "aluminum sulfate octadecahydrate",
+    "active_metal": "Al",
+    "catalyst_type": "metal salt",
+    "support_material": "Not Reported",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "Not Reported",
+    "temperature_c": null,
+    "gas_atmosphere": "N2",
+    "pressure_raw": "1.0 MPa initial N2 pressure",
+    "pressure_mpa": 1.0,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "GBL/H2O, EA/H2O and 2-MeTHF/H2O",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "sealed autoclave with mechanical agitation",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "150 mL",
+    "reactor_volume_ml": 150.0
+  },
+  "yield_calculation_formula": "The yield of monophenols was based on the weight of lignin in corn stover",
+  "default_yield_basis": "weight of lignin in corn stover",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "Corn stover conversion was carried out in a 150 mL sealed autoclave with mechanical agitation... 3 g corn stover powder and 60 mL co-solvent... initial N2 pressure of 1.0 MPa"
+}

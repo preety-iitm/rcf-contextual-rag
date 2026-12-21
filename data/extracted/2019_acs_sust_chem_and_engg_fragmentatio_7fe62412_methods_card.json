@@ -1,0 +1,64 @@
+{
+  "paper_id": "2019_acs_sust_chem_and_engg_fragmentatio_7fe62412",
+  "paper_title": "Fragmentation of Woody Lignocellulose into Primary Monolignols and Their Derivatives",
+  "doi": "10.1021/acssuschemeng.8b04032",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "eucalyptus",
+    "feedstock_class": "Hardwood",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "MoOx/SBA-15",
+    "active_metal": "Mo",
+    "catalyst_type": "supported molybdenum catalyst",
+    "support_material": "SBA-15",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "Not Reported",
+    "temperature_c": null,
+    "gas_atmosphere": "Not Reported",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "Not Reported",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "Not Reported",
+    "operating_mode": "Not Reported",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    1
+  ],
+  "methods_verbatim_excerpt": "Not Reported"
+}

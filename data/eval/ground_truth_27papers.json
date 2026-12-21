@@ -1,0 +1,320 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "In the wheat straw H2-free RCF study (Brienza 2023), compare lignin oil yield and phenolic monomer yield under 30 bar H2 vs. 30 bar N2 at 250 \u00b0C (3 h and 6 h), stating the exact yield basis.",
+    "category": "atmosphere_comparison",
+    "expected_paper_ids": [
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"
+    ],
+    "expected_pages": {
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [
+        3
+      ]
+    },
+    "expected_facts": [
+      "30 bar H2 3h: 71\u00b14 / 25.2\u00b13.1 wt% AIL; 6h: 81\u00b11 / 27.5\u00b12.6 wt% AIL; 30 bar N2 3h: 68\u00b17 / 10.4\u00b12.5; 6h: 80\u00b12 / 12.4\u00b11.2"
+    ],
+    "expected_numeric_tokens": [
+      "71",
+      "25.2",
+      "81",
+      "27.5",
+      "68",
+      "10.4",
+      "80",
+      "12.4"
+    ],
+    "expected_basis_tokens": [
+      "acid-insoluble lignin"
+    ],
+    "expected_context_elements": [
+      "H2",
+      "N2",
+      "71",
+      "25.2",
+      "10.4",
+      "12.4"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Brienza 2023 Table 1 p.3 (wt% initial AIL): H2 30 bar 3h=71\u00b14/25.2\u00b13.1, 6h=81\u00b11/27.5\u00b12.6; N2 30 bar 3h=68\u00b17/10.4\u00b12.5, 6h=80\u00b12/12.4\u00b11.2."
+  },
+  {
+    "question_id": "Q02",
+    "question": "Which catalysts, temperatures, and yields are reported for sugarcane bagasse valorization/RCF in the corpus, and what are the yield bases?",
+    "category": "feedstock_bagasse",
+    "expected_paper_ids": [
+      "2023_catal_today_upgradation_of_sugarcan_807d7d57"
+    ],
+    "expected_pages": {
+      "2023_catal_today_upgradation_of_sugarcan_807d7d57": [
+        3,
+        7
+      ]
+    },
+    "expected_facts": [
+      "Sugarcane bagasse study 2023_catal_today_upgradation_of_sugarcan_807d7d57"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "bagasse"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Sugarcane bagasse conditions and yields from 2023_catal_today_upgradation_of_sugarcan_807d7d57."
+  },
+  {
+    "question_id": "Q03",
+    "question": "How do non-noble MoS2 or molybdenum-based catalysts perform in lignin depolymerization/RCF in the corpus?",
+    "category": "non_noble_mo",
+    "expected_paper_ids": [
+      "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae",
+      "2021_bite_molybdenum_catalyzed_hydrogeno_46ed6f4c"
+    ],
+    "expected_pages": {
+      "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae": [
+        5,
+        6
+      ],
+      "2021_bite_molybdenum_catalyzed_hydrogeno_46ed6f4c": [
+        1
+      ]
+    },
+    "expected_facts": [
+      "MoS2 (2018_rsc_advances) and Mo-catalyzed (2021_bite) studies"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "Mo"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Non-noble MoS2 / molybdenum RCF studies."
+  },
+  {
+    "question_id": "Q04",
+    "question": "How does adding aqueous H3PO4 affect lignin oil yield and phenolic monomer yield on wheat straw at 200 \u00b0C in methanol under 30 bar N2 (Table 3, Brienza 2023)?",
+    "category": "acid_cocatalysis",
+    "expected_paper_ids": [
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"
+    ],
+    "expected_pages": {
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [
+        9
+      ]
+    },
+    "expected_facts": [
+      "With H3PO4 3h: 67\u00b15 / 15.9\u00b11.5; 6h: 83\u00b18 / 18.2\u00b11.6; Without: 36\u00b15 / 10.2\u00b11.0; 41\u00b14 / 10.7\u00b11.0"
+    ],
+    "expected_numeric_tokens": [
+      "67",
+      "15.9",
+      "83",
+      "18.2",
+      "36",
+      "10.2",
+      "41",
+      "10.7"
+    ],
+    "expected_basis_tokens": [
+      "acid-insoluble lignin"
+    ],
+    "expected_context_elements": [
+      "H3PO4",
+      "200",
+      "18.2",
+      "10.7"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Brienza 2023 Table 3 p.9: H3PO4 raised 6h oil/monomer from 41\u00b14/10.7\u00b11.0 to 83\u00b18/18.2\u00b11.6 wt% initial AIL."
+  },
+  {
+    "question_id": "Q05",
+    "question": "Compare H2-free RCF strategies across the biphasic H2-free study and hydrogen-donor solvent studies in the corpus.",
+    "category": "h2_free_strategies",
+    "expected_paper_ids": [
+      "2019_acs_sust_chem_engg_h2_free_biphasic_05fbca2f",
+      "2019_chemsuschem_hydrogen_donor_imp_lign_b69ca9b8",
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"
+    ],
+    "expected_pages": {
+      "2019_acs_sust_chem_engg_h2_free_biphasic_05fbca2f": [
+        2,
+        6,
+        7
+      ],
+      "2019_chemsuschem_hydrogen_donor_imp_lign_b69ca9b8": [
+        3,
+        5
+      ],
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [
+        3,
+        6,
+        9
+      ]
+    },
+    "expected_facts": [
+      "H2-free biphasic, H-donor, and Brienza 2023 alcohol donor studies"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "H2"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "H2-free RCF strategies across biphasic, H-donor, and alcohol-donor studies."
+  },
+  {
+    "question_id": "Q06",
+    "question": "In Brienza 2023 Table 2 (MeOH vs. EtOH vs. iPrOH at 30 bar N2, 250 \u00b0C, 6 h), map each solvent strictly to its own oil and phenolic monomer yields.",
+    "category": "solvent_mapping",
+    "expected_paper_ids": [
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"
+    ],
+    "expected_pages": {
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [
+        6
+      ]
+    },
+    "expected_facts": [
+      "MeOH: 80\u00b12/12.4\u00b11.2; EtOH: 124\u00b14/19.9\u00b11.5; iPrOH: 77\u00b14/14.4\u00b11.5"
+    ],
+    "expected_numeric_tokens": [
+      "80",
+      "12.4",
+      "124",
+      "19.9",
+      "77",
+      "14.4"
+    ],
+    "expected_basis_tokens": [
+      "acid-insoluble lignin"
+    ],
+    "expected_context_elements": [
+      "MeOH",
+      "EtOH",
+      "iPrOH",
+      "124",
+      "19.9"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Table 2 p.6 (wt% initial AIL): MeOH=80\u00b12/12.4\u00b11.2, EtOH=124\u00b14/19.9\u00b11.5, iPrOH=77\u00b14/14.4\u00b11.5."
+  },
+  {
+    "question_id": "Q07",
+    "question": "How do zeolite-assisted or metal-acid bifunctional catalysts affect RCF product selectivity and yields in the corpus?",
+    "category": "zeolite_bifunctional",
+    "expected_paper_ids": [
+      "2020_chemsuschem_zeolite_assisted_lignin_e7315d69",
+      "2022_jece_metalacid_bifunctional_catalys_8e6596dc"
+    ],
+    "expected_pages": {
+      "2020_chemsuschem_zeolite_assisted_lignin_e7315d69": [
+        4,
+        8
+      ],
+      "2022_jece_metalacid_bifunctional_catalys_8e6596dc": [
+        6,
+        9
+      ]
+    },
+    "expected_facts": [
+      "Zeolite-assisted and metal-acid bifunctional catalyst studies"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "zeolite"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Zeolite-assisted and metal-acid bifunctional RCF studies."
+  },
+  {
+    "question_id": "Q08",
+    "question": "How does biomass lignin S/G ratio influence aromatic monomer yield and product distribution in RCF?",
+    "category": "sg_ratio",
+    "expected_paper_ids": [
+      "2019_nature_commun_differences_in_sg_rat_c4355f57"
+    ],
+    "expected_pages": {
+      "2019_nature_commun_differences_in_sg_rat_c4355f57": [
+        3
+      ]
+    },
+    "expected_facts": [
+      "2019 Nature Commun. S/G ratio study"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "S/G"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Effect of S/G ratio on monomer yield and selectivity (Nature Commun. 2019)."
+  },
+  {
+    "question_id": "Q09",
+    "question": "How do metal sites and catalyst supports influence lignin depolymerization outcomes in the corpus?",
+    "category": "metal_sites_supports",
+    "expected_paper_ids": [
+      "2021_sef_imp_effects_of_metal_sites_and_e2291cb3"
+    ],
+    "expected_pages": {
+      "2021_sef_imp_effects_of_metal_sites_and_e2291cb3": [
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    "expected_facts": [
+      "2021 Sust. Energy Fuels metal sites & supports study"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": [
+      "metal"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Metal site and support effects (Sust. Energy Fuels 2021)."
+  },
+  {
+    "question_id": "Q10",
+    "question": "Compare reactor types, volumes, and yield calculation bases reported across Brienza 2023 and at least two other studies in the corpus.",
+    "category": "reactor_and_basis",
+    "expected_paper_ids": [
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+      "2023_catal_today_upgradation_of_sugarcan_807d7d57",
+      "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae"
+    ],
+    "expected_pages": {
+      "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [
+        3,
+        6,
+        9
+      ],
+      "2023_catal_today_upgradation_of_sugarcan_807d7d57": [
+        3,
+        7
+      ],
+      "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae": [
+        5,
+        6
+      ]
+    },
+    "expected_facts": [
+      "Brienza 2023: 300 mL Parr batch reactor, wt% initial AIL"
+    ],
+    "expected_numeric_tokens": [
+      "300"
+    ],
+    "expected_basis_tokens": [
+      "lignin"
+    ],
+    "expected_context_elements": [
+      "Parr",
+      "300"
+    ],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Reactor types, volumes, and yield bases across multiple corpus studies."
+  }
+]

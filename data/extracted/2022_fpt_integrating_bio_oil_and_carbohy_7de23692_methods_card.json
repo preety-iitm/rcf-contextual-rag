@@ -1,0 +1,66 @@
+{
+  "paper_id": "2022_fpt_integrating_bio_oil_and_carbohy_7de23692",
+  "paper_title": "Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts",
+  "doi": "10.1016/j.fuproc.2022.107208",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "sugarcane bagasse",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "22.54% total lignin",
+    "lignin_content_wt_pct": 22.54,
+    "cellulose_wt_pct": 39.9,
+    "hemicellulose_wt_pct": 25.69,
+    "s_g_ratio": null,
+    "composition_notes": "Untreated bagasse consisted of 39.90% cellulose, 25.69% hemicellulose, 22.54% total lignin, 4.96% extractives and 0.93% ash"
+  },
+  "pretreatment": {
+    "pretreatment_applied": true,
+    "technique": "Organosolv process",
+    "solvent_or_chemical": "isopropanol and water",
+    "temperature_c": 180.0,
+    "duration_h": 3.0,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "bulk Mo2C, Mo2C/AC, Mo2C/Al2O3, Raney-Ni 2800",
+    "active_metal": "Mo, Ni",
+    "catalyst_type": "Carbide / Transition metal carbide / Commercial slurry",
+    "support_material": "activated carbon (AC), ɣ-Al2O3, none for bulk Mo2C",
+    "metal_loading_raw": "20% (m/m) of molybdenum carbide",
+    "metal_loading_wt_pct": 20.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "temperature-programmed carburization (TPC) / incipient wetness impregnation"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "180 ºC",
+    "temperature_c": 180.0,
+    "gas_atmosphere": "autogenous pressure",
+    "pressure_raw": "autogenous pressure",
+    "pressure_mpa": null,
+    "hydrogen_donor": "isopropanol",
+    "solvent_composition": "isopropanol (iPrOH) and water",
+    "reaction_time_raw": "3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "7 g of sugarcane bagasse and 140 mL of solvent; 5 g of nickel catalyst OR 0.7 g of bulk Mo2C OR 3.5 g of Mo2C/AC and Mo2C/Al2O3",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "autoclave (Parr reactor)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "300 mL",
+    "reactor_volume_ml": 300.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "The delignification of sugarcane bagasse was performed through the Organosolv treatment using isopropanol and water as solvents. 7 g of sugarcane bagasse and 140 mL of solvent were used. The reaction was conducted in a 300 mL autoclave at 180 ºC for 3 h, under mechanical stirring at 500 rpm and autogenous pressure."
+}

@@ -1,0 +1,64 @@
+{
+  "paper_id": "2019_green_chem_mof_acid_chemodivergent_17494466",
+  "paper_title": "c8gc03511c 1498..1504 ++",
+  "doi": "10.1039/c8gc03511c",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "eucalyptus",
+    "feedstock_class": "Hardwood",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ni@ZIF-8",
+    "active_metal": "Ni",
+    "catalyst_type": "Metal-organic framework encapsulated catalyst",
+    "support_material": "ZIF-8",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "Not Reported",
+    "temperature_c": null,
+    "gas_atmosphere": "Not Reported",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "Not Reported",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "Not Reported",
+    "operating_mode": "Not Reported",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    1
+  ],
+  "methods_verbatim_excerpt": "Chemodivergent hydrogenolysis of eucalyptus lignin with Ni@ZIF-8 catalyst"
+}

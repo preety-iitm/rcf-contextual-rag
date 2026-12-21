@@ -1,0 +1,66 @@
+{
+  "paper_id": "2020_green_chem_reductive_catalytic_frac_3b350a20",
+  "paper_title": "d0gc02781b 7435..7447 ++",
+  "doi": "10.1039/d0gc02781b",
+  "year": 2020,
+  "biomass_feedstock": {
+    "feedstock_name": "herbaceous lignin",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "0.42 mm (40 mesh) - 2 (10 mesh) mm",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "All biomass samples were obtained from the Idaho National Laboratory and fully characterized using the NREL LAP protocols. S, G, and H content determined using thioacidolysis."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/C powder and Ru/alumina pellets",
+    "active_metal": "Ru",
+    "catalyst_type": "Supported metal",
+    "support_material": "C / alumina",
+    "metal_loading_raw": "5 wt% Ru/C and 2 wt% Ru/alumina",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "250 °C",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "40 bars of H2",
+    "pressure_mpa": 4.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "methanol",
+    "reaction_time_raw": "15 h",
+    "reaction_time_h": 15.0,
+    "catalyst_to_biomass_ratio_raw": "100 mg Ru/C or 250 mg of Ru/alumina per 1 g biomass",
+    "catalyst_to_biomass_ratio": 0.1
+  },
+  "reactor_configuration": {
+    "reactor_type": "highpressure Parr reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "50 ml",
+    "reactor_volume_ml": 50.0
+  },
+  "yield_calculation_formula": "The monomer yield (based on the lignin mass content) was calculated based on the integrated areas of the monomer and decane in the GC chromatograms",
+  "default_yield_basis": "lignin mass content",
+  "selectivity_calculation_formula": "The selectivity to aromatic monomers is defined as",
+  "default_selectivity_basis": "lignin basis",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3,
+    6
+  ],
+  "methods_verbatim_excerpt": "1 g of biomass was added to 20 ml methanol in a 50 ml highpressure Parr reactor along with 100 mg Ru/C or 250 mg of Ru/ alumina catalyst... pressurized with 40 bars of H2. The reactor was heated to 250 °C... and held for 15 h while stirring."
+}

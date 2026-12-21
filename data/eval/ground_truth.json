@@ -1,0 +1,171 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "Compare lignin oil yield from rice husk and sugarcane bagasse in the corpus.",
+    "category": "feedstock_comparison_missing_data",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Rice husk lignin oil yield: Not Reported",
+      "Sugarcane bagasse lignin oil yield: Not Reported",
+      "Only debarked birch sawdust is present in the corpus (68.5, 64.1, and 51.0 wt% on Klason lignin basis)"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": ["klason lignin"],
+    "expected_context_elements": ["birch sawdust", "Not Reported"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Rice husk: Not Reported. Sugarcane bagasse: Not Reported. Neither feedstock appears in the current 1-paper synthetic corpus (synthetic_rcf_paper_42d33037, DOI 10.1039/D4GC99999X), which only reports debarked birch sawdust (lignin oil yields of 68.5, 64.1, and 51.0 wt% on Klason lignin basis in Table 1, p.2)."
+  },
+  {
+    "question_id": "Q02",
+    "question": "How does catalyst support influence lignin monomer yield in the corpus?",
+    "category": "catalyst_support",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "R1 (Ru/C, 5.0 wt% metal): 44.2 wt% monomers on Klason lignin",
+      "R2 (Pd/C, 5.0 wt% metal): 39.8 wt% monomers on Klason lignin",
+      "R3 (Ni/Al2O3, 10.0 wt% metal): 28.4 wt% monomers on Klason lignin",
+      "Support effect cannot be isolated because active metal and metal loading also vary"
+    ],
+    "expected_numeric_tokens": ["44.2", "39.8", "28.4", "5.0", "10.0"],
+    "expected_basis_tokens": ["klason lignin"],
+    "expected_context_elements": ["Ru/C", "Pd/C", "Ni/Al2O3", "Al2O3", "250", "4.0 MPa", "methanol", "44.2", "28.4"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "In synthetic_rcf_paper_42d33037 (Table 1, p.2), carbon-supported catalysts Ru/C (5.0 wt% metal, R1) and Pd/C (5.0 wt% metal, R2) yielded 44.2 and 39.8 wt% monomers on Klason lignin basis, respectively, whereas Al2O3-supported Ni/Al2O3 (10.0 wt% metal, R3) yielded 28.4 wt% monomers on Klason lignin basis under 250 °C, 4.0 MPa H2, 3 h in methanol. However, the isolated effect of support alone is Not Reported because active metal identity (Ru, Pd, Ni) and metal loading (5.0 vs. 10.0 wt%) are confounded."
+  },
+  {
+    "question_id": "Q03",
+    "question": "Compare Ru/C, Pd/C, and Pt/C catalysts used in RCF in the corpus.",
+    "category": "catalyst_comparison",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Ru/C (R1, 5.0 wt%): lignin oil 68.5 wt% KL, monomers 44.2 wt% KL, delignification 82.0%, major product propylsyringol",
+      "Pd/C (R2, 5.0 wt%): lignin oil 64.1 wt% KL, monomers 39.8 wt% KL, delignification 78.5%, major product propanol-syringol",
+      "Pt/C: Not Reported"
+    ],
+    "expected_numeric_tokens": ["68.5", "44.2", "82.0", "64.1", "39.8", "78.5"],
+    "expected_basis_tokens": ["klason lignin"],
+    "expected_context_elements": ["Ru/C", "Pd/C", "Not Reported", "birch sawdust", "250", "4.0 MPa", "methanol", "44.2", "39.8"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "In synthetic_rcf_paper_42d33037 (Table 1, p.2; birch sawdust, 250 °C, 4.0 MPa H2, 3 h, methanol), R1 (5.0 wt% Ru/C) achieved 68.5 wt% KL lignin oil, 44.2 wt% KL monomers, 82.0% delignification (basis Not Reported), and major product propylsyringol; R2 (5.0 wt% Pd/C) achieved 64.1 wt% KL lignin oil, 39.8 wt% KL monomers, 78.5% delignification (basis Not Reported), and major product propanol-syringol. Pt/C is Not Reported in the corpus."
+  },
+  {
+    "question_id": "Q04",
+    "question": "Which pretreatment methods have been reported for wheat straw or birch sawdust in the corpus?",
+    "category": "pretreatment",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1]},
+    "expected_facts": [
+      "Wheat straw pretreatment: Not Reported",
+      "Debarked birch sawdust (0.25-0.50 mm) was dried to <3 wt% moisture prior to reaction; no chemical pretreatment reported"
+    ],
+    "expected_numeric_tokens": ["0.25", "0.50", "3"],
+    "expected_basis_tokens": ["dry biomass"],
+    "expected_context_elements": ["birch sawdust", "0.25-0.50", "moisture", "Not Reported"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Wheat straw: Not Reported. For debarked birch sawdust in synthetic_rcf_paper_42d33037 (Section 2.1, p.1), only mechanical sizing/debarking (particle size 0.25-0.50 mm) and drying to <3 wt% moisture prior to reaction are reported; no chemical pretreatment method, solvent, temperature, or duration is reported."
+  },
+  {
+    "question_id": "Q05",
+    "question": "How does reaction temperature influence lignin monomer yield in the corpus?",
+    "category": "temperature_effect",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Temperature-series effect: Not Reported",
+      "All reported runs (R1-R3) were conducted at a single temperature of 250 °C"
+    ],
+    "expected_numeric_tokens": ["250"],
+    "expected_basis_tokens": ["klason lignin"],
+    "expected_context_elements": ["250", "Not Reported", "birch sawdust", "methanol"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "A reaction temperature trend is Not Reported. All runs in synthetic_rcf_paper_42d33037 (R1-R3, Table 1, p.2; Section 2.2, p.1) were performed at a single fixed temperature of 250 °C (yielding 44.2, 39.8, and 28.4 wt% monomers on Klason lignin basis)."
+  },
+  {
+    "question_id": "Q06",
+    "question": "Compare ethanol-water and other solvent systems reported in the corpus.",
+    "category": "solvent_comparison",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Ethanol-water: Not Reported",
+      "Only neat methanol (40 mL per 2.0 g dry birch sawdust) is reported"
+    ],
+    "expected_numeric_tokens": ["40", "2.0"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["methanol", "Not Reported", "birch sawdust", "40 mL"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Ethanol-water is Not Reported in the corpus. The only reported solvent system in synthetic_rcf_paper_42d33037 (Section 2.2, p.1; Table 1, p.2) is methanol (40 mL per 2.0 g dry birch sawdust)."
+  },
+  {
+    "question_id": "Q07",
+    "question": "Which studies and runs report high delignification?",
+    "category": "delignification",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "R1 (Ru/C): 82.0% delignification (basis Not Reported)",
+      "R2 (Pd/C): 78.5% delignification (basis Not Reported)",
+      "R3 (Ni/Al2O3): Not Reported"
+    ],
+    "expected_numeric_tokens": ["82.0", "78.5"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["Ru/C", "Pd/C", "Ni/Al2O3", "82.0", "78.5", "Not Reported"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "In synthetic_rcf_paper_42d33037 (Table 1, p.2), Run R1 (5.0 wt% Ru/C) reported 82.0% delignification and Run R2 (5.0 wt% Pd/C) reported 78.5% delignification (explicit calculation basis for Delignif. % is Not Reported). Run R3 (10.0 wt% Ni/Al2O3) delignification is explicitly Not Reported."
+  },
+  {
+    "question_id": "Q08",
+    "question": "What are the differences in reactor configurations across studies in the corpus?",
+    "category": "reactor_configuration",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Only one reactor configuration is reported: 100 mL stainless-steel Parr batch autoclave (700 rpm)",
+      "Comparison to other reactor configurations (e.g., flow-through/fixed-bed): Not Reported"
+    ],
+    "expected_numeric_tokens": ["100", "700"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["100 mL", "Parr", "batch autoclave", "700 rpm", "Not Reported"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Cross-reactor comparison is Not Reported because the current corpus contains only one paper (synthetic_rcf_paper_42d33037, Section 2.2, p.1; Table 1, p.2), which used a single configuration: a 100 mL stainless-steel Parr batch autoclave operated with 700 rpm stirring."
+  },
+  {
+    "question_id": "Q09",
+    "question": "Identify research gaps in catalyst development for lignin valorization evidenced by the corpus.",
+    "category": "research_gaps",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Missing delignification data for R3 (Ni/Al2O3)",
+      "Missing explicit calculation basis for Delignif. (%)",
+      "Unequal metal loading (5.0 wt% Ru/C and Pd/C vs. 10.0 wt% Ni/Al2O3)",
+      "Missing quantitative individual monomer selectivity, catalyst recyclability, and non-batch/non-methanol testing"
+    ],
+    "expected_numeric_tokens": ["5.0", "10.0"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["Ni/Al2O3", "Not Reported", "5.0", "10.0", "Ru/C", "Pd/C"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Gaps directly evidenced by synthetic_rcf_paper_42d33037 include: (1) missing delignification % for non-noble Ni/Al2O3 (R3, Table 1, p.2); (2) missing explicit calculation basis for Delignif. (%); (3) unequal metal loadings (5.0 wt% for Ru/C and Pd/C vs. 10.0 wt% for Ni/Al2O3) confounding comparisons; (4) no quantitative monomer selectivity breakdown (Figure 1 is only a placeholder); (5) no catalyst stability/recyclability, temperature series, alternative solvents, or flow-through reactor tests; and (6) corpus scale is currently 1 synthetic paper."
+  },
+  {
+    "question_id": "Q10",
+    "question": "Retrieve all reported experimental conditions for paper synthetic_rcf_paper_42d33037.",
+    "category": "full_paper_conditions",
+    "expected_paper_ids": ["synthetic_rcf_paper_42d33037"],
+    "expected_pages": {"synthetic_rcf_paper_42d33037": [1, 2]},
+    "expected_facts": [
+      "Debarked birch sawdust, particle size 0.25-0.50 mm, 20.4 wt% Klason lignin, 41.2 wt% glucan, 21.8 wt% xylan (dry biomass basis), moisture <3 wt%",
+      "2.0 g dry biomass, 0.20 g catalyst (0.10 g/g ratio), 40 mL methanol, 100 mL stainless-steel Parr batch autoclave",
+      "Purged 3x with H2, 4.0 MPa H2 cold pressure, 250 °C, 700 rpm, 3 h",
+      "Runs: R1 (5.0 wt% Ru/C), R2 (5.0 wt% Pd/C), R3 (10.0 wt% Ni/Al2O3)"
+    ],
+    "expected_numeric_tokens": ["0.25", "0.50", "20.4", "41.2", "21.8", "2.0", "0.20", "0.10", "40", "100", "4.0", "250", "700", "3"],
+    "expected_basis_tokens": ["dry biomass", "klason lignin"],
+    "expected_context_elements": ["birch sawdust", "20.4", "0.25-0.50", "100 mL", "methanol", "4.0 MPa", "250", "700 rpm", "3 h", "Ru/C", "Pd/C", "Ni/Al2O3"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Paper synthetic_rcf_paper_42d33037 (DOI 10.1039/D4GC99999X): debarked birch sawdust (0.25-0.50 mm; 20.4 wt% Klason lignin, 41.2 wt% glucan, 21.8 wt% xylan on dry biomass basis; dried to <3 wt% moisture; Section 2.1, p.1); 100 mL stainless-steel Parr batch autoclave with 2.0 g dry birch sawdust, 0.20 g catalyst (catalyst-to-biomass ratio 0.10 g/g), 40 mL methanol; purged 3 times with H2, pressurized to 4.0 MPa H2 at room temperature (cold pressure), heated to 250 °C at 700 rpm for 3 h (Section 2.2, p.1). Catalyst screening runs in Table 1 (p.2): R1 (5.0 wt% Ru/C), R2 (5.0 wt% Pd/C), R3 (10.0 wt% Ni/Al2O3). Yields reported as wt% on Klason lignin basis (Delignif. % basis Not Reported; R3 delignification Not Reported)."
+  }
+]

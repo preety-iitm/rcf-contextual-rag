@@ -1,0 +1,65 @@
+{
+  "paper_id": "2019_acs_sust_chem_engg_h2_free_biphasic_05fbca2f",
+  "paper_title": "Catalytic Conversion of Lignin in Woody Biomass into Phenolic Monomers in Methanol/Water Mixtures without External Hydrogen",
+  "doi": "10.1021/acssuschemeng.9b01497",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "Birch wood sawdust",
+    "feedstock_class": "Hardwood",
+    "particle_size": "125-300 μm",
+    "lignin_content_raw": "20.1 wt % Klason lignin",
+    "lignin_content_wt_pct": 20.1,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Birch wood sawdust obtained from Staatsbosbeheer in The Netherlands, pretreated to remove extractives with water (24 h) and ethanol (24 h) in a Soxhlet extractor."
+  },
+  "pretreatment": {
+    "pretreatment_applied": true,
+    "technique": "Soxhlet extraction to remove extractives with water and ethanol",
+    "solvent_or_chemical": "water and ethanol",
+    "temperature_c": null,
+    "duration_h": 48.0,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "1 wt % Pt/γ-Al2O3",
+    "active_metal": "Pt",
+    "catalyst_type": "Supported metal catalyst",
+    "support_material": "γ-Al2O3",
+    "metal_loading_raw": "1 wt %",
+    "metal_loading_wt_pct": 1.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "230 °C",
+    "temperature_c": 230.0,
+    "gas_atmosphere": "nitrogen",
+    "pressure_raw": "30 bar N2 at room temperature",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "methanol/water mixture",
+    "solvent_composition": "methanol/water",
+    "reaction_time_raw": "3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "500 mg of catalyst / 2.0 g of pretreated birch sawdust",
+    "catalyst_to_biomass_ratio": 0.25
+  },
+  "reactor_configuration": {
+    "reactor_type": "Parr autoclave",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "100 mL",
+    "reactor_volume_ml": 100.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "In a typical reaction, 2.0 g of pretreated birch sawdust (20.1 wt % Klason lignin), 500 mg of 1 wt % Pt/γ-Al2O3, and 40 mL of solvent were loaded into a 100 mL Parr autoclave. The autoclave was sealed and flushed with nitrogen. After leak testing, the autoclave was pressurized to 30 bar with nitrogen at room temperature. The mixture was stirred at 500 rpm and heated to the reaction temperature at a rate of 10 °C/min. After reaction, the autoclave was cooled in ice water."
+}

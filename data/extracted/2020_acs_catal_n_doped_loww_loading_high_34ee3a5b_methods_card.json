@@ -1,0 +1,66 @@
+{
+  "paper_id": "2020_acs_catal_n_doped_loww_loading_high_34ee3a5b",
+  "paper_title": "Highly Efficient Reductive Catalytic Fractionation of Lignocellulosic Biomass over Extremely Low-Loaded Pd Catalysts",
+  "doi": "10.1021/acscatal.0c03393",
+  "year": 2020,
+  "biomass_feedstock": {
+    "feedstock_name": "Birch wood, oak wood, pine wood, and miscanthus",
+    "feedstock_class": "Hardwood",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Birch wood (Betula, hardwood), oak wood (Quercus, hardwood), pine wood (Pinus, softwood), and miscanthus (grass) were used. The biomass constituents (glucans, xylans, lignin, ash, and moisture) are listed in Table S2."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "My/CNx (M = Pd, Ni, and Ru and y = metal loading), Pd0.25/AC",
+    "active_metal": "Pd, Ni, Ru",
+    "catalyst_type": "Supported metal catalyst on N-doped carbon",
+    "support_material": "N-doped carbon (CNx) and activated carbon (AC)",
+    "metal_loading_raw": "0.1-1 wt %",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "The CNx support was prepared via the calcination of melamine and terephthalaldehyde in the presence of KOH at 250 °C for 3 h and 800 °C for 1 h under N2 flow. The metal was loaded via wet impregnation using acetone, MeOH, or water, followed by calcination at 300 °C (Pd and Ru) or 600 °C (Ni) under 5% H2/Ar flow."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "200-250 °C",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "2.0-3.0 MPa",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "MeOH",
+    "reaction_time_raw": "2-3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "0.15-0.45 g of catalyst to 3 g of biomass",
+    "catalyst_to_biomass_ratio": 0.15
+  },
+  "reactor_configuration": {
+    "reactor_type": "custom-built batch SUS reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "140 mL",
+    "reactor_volume_ml": 140.0
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3,
+    4
+  ],
+  "methods_verbatim_excerpt": "During a typical RCF reaction, 3 g of biomass sawdust, 0.15-0.45 g of the catalyst, and 60 mL of MeOH were added to a 140 mL custom-built batch SUS reactor."
+}

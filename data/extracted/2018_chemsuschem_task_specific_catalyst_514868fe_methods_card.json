@@ -1,0 +1,65 @@
+{
+  "paper_id": "2018_chemsuschem_task_specific_catalyst_514868fe",
+  "paper_title": "Task‐Specific Catalyst Development for Lignin‐First Biorefinery toward Hemicellulose Retention or Feedstock Extension",
+  "doi": "10.1002/cssc.201802130",
+  "year": 2019,
+  "biomass_feedstock": {
+    "feedstock_name": "apple wood, pine wood, and wheat straw",
+    "feedstock_class": "Hardwood | Softwood | Herbaceous | Model compound | Not Reported",
+    "particle_size": "<40 mesh",
+    "lignin_content_raw": "23.0 wt% in apple wood, 27.0 wt% in pine",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Not Reported",
+    "active_metal": "Not Reported",
+    "catalyst_type": "Not Reported",
+    "support_material": "Not Reported",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "220-2508C",
+    "temperature_c": null,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "1 MPa H2 at room temperature (Reaction pressure is approximately 11 MPa or 10 MPa)",
+    "pressure_mpa": 1.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "methanol",
+    "reaction_time_raw": "3 h",
+    "reaction_time_h": 3.0,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "high-pressure autoclave",
+    "operating_mode": "Batch | Semi-batch | Continuous | Not Reported",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "Based on the weight of the CH2Cl2 extracted fraction and Klason lignin weight",
+  "default_yield_basis": "wt% Klason lignin",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    10,
+    11
+  ],
+  "methods_verbatim_excerpt": "The catalytic delignification of lignocellulosic biomass and lignin model compounds were carried out in a high-pressure autoclave with a mechanical stirrer. Typically, the autoclave was charged with catalyst, biomass or model compounds, and relevant solution."
+}

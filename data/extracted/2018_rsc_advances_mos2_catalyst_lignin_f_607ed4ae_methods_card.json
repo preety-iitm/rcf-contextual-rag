@@ -1,0 +1,65 @@
+{
+  "paper_id": "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae",
+  "paper_title": "Lignin-first depolymerization of native corn stover with an unsupported MoS2 catalyst",
+  "doi": "10.1039/C7RA11947J",
+  "year": 2017,
+  "biomass_feedstock": {
+    "feedstock_name": "corn stover",
+    "feedstock_class": "Herbaceous",
+    "particle_size": "sieved through a 30-mesh screen",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Composition determined by NREL LAP; detailed values in Table S1 (not provided)."
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "MoS2",
+    "active_metal": "Mo",
+    "catalyst_type": "Unsupported MoS2",
+    "support_material": "Not Reported",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Hydrothermal synthesis: 0.614 g ammonium molybdate tetrahydrate and 0.802 g thiourea dissolved in 80 mL double distilled water via ultrasonication, stirred 10 min, pH adjusted to 0.8-0.9 with HCl, transferred to 150 mL Teflon-lined stainless-steel autoclave, reacted at 200 °C for 24 h. Products washed with acetone and water, then ethanol, dried at 60 °C for 12 h under vacuum."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "250 °C",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "3.0 MPa H2",
+    "pressure_mpa": 3.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "Methanol (40 mL)",
+    "reaction_time_raw": "2 h",
+    "reaction_time_h": 2.0,
+    "catalyst_to_biomass_ratio_raw": "0.300 g MoS2 / 2.000 g corn stover",
+    "catalyst_to_biomass_ratio": 0.15
+  },
+  "reactor_configuration": {
+    "reactor_type": "Autoclave (Zirconium-702)",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "100 mL",
+    "reactor_volume_ml": 100.0
+  },
+  "yield_calculation_formula": "YSum ¼ MSum/ML - 100% (5) (6) (7) where Mi: the mass of monomer in the liquid products; ML: the mass of native corn stover lignin; MSumG, MSumS, and MSumH: the sum mass of guaiacyl, syringyl, and p-hydroxyphenyl phenolic monomers in the liquid products; MSum: the sum mass of all phenolic monomers in the liquid products; MLP: the mass of the liquid products; MEP: the mass of the extractive products; MSR: the mass of the solid residual corn stover (SR); M: the mass of corn stover; the mass of the residual corn stover was determined by subtracting the mass of the catalyst from the reaction residues.",
+  "default_yield_basis": "wt% native corn stover lignin (ML)",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3
+  ],
+  "methods_verbatim_excerpt": "Typically, 0.300 g MoS2, 2.000 g corn stover together with 40 mL methanol were sealed in a 100 mL autoclave made of Zirconium-702. The autoclave was purged with H2 for three times and pressurized to 3.0 MPa with H2. A mechanical impeller speed was set at 800 rpm. The reaction temperature was raised from room temperature to 250 °C in 40 min and held for 2 h. After the reaction was complete, the autoclave was cooled down to room temperature in water. After the gas was released, the reaction mixture was filtered into two parts. The residue was washed with 30 mL methanol for three times before being dried at 80 °C overnight. The liquid part was reserved for monomer analysis, while the rest of the liquid products (LP) were evaporated using a rotary evaporator at 38 °C and then extracted with ethyl acetate. The evaporated ethyl acetate soluble products (EP) were defined as bio-oil. The yield of the products was calculated using the following equations: YSum ¼ MSum/ML - 100% (5) (6) (7) where Mi: the mass of monomer in the liquid products; ML: the mass of native corn stover lignin; MSumG, MSumS, and MSumH: the sum mass of guaiacyl, syringyl, and p-hydroxyphenyl phenolic monomers in the liquid products; MSum: the sum mass of all phenolic monomers in the liquid products; MLP: the mass of the liquid products; MEP: the mass of the extractive products; MSR: the mass of the solid residual corn stover (SR); M: the mass of corn stover; the mass of the residual corn stover was determined by subtracting the mass of the catalyst from the reaction residues."
+}

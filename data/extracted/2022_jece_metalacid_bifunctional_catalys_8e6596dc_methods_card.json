@@ -1,0 +1,65 @@
+{
+  "paper_id": "2022_jece_metalacid_bifunctional_catalys_8e6596dc",
+  "paper_title": "Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose",
+  "doi": "10.1016/j.jece.2022.108085",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "Mongolian oak (MO)",
+    "feedstock_class": "Hardwood",
+    "particle_size": "<0.5 mm",
+    "lignin_content_raw": "26.1 % ± 0.1 %",
+    "lignin_content_wt_pct": 26.1,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": 74.9,
+    "s_g_ratio": null,
+    "composition_notes": "74.9 % ± 0.2 % holocellulose, 26.1 % ± 0.1 % lignin, and 0.42 % ± 0.1 % ash"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Ru/WZr",
+    "active_metal": "Ru",
+    "catalyst_type": "Metal/acid bifunctional catalyst",
+    "support_material": "Tungstate-zirconia (WZr)",
+    "metal_loading_raw": "5 wt%",
+    "metal_loading_wt_pct": 5.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "wet impregnation method"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "100-250 ºC",
+    "temperature_c": 250.0,
+    "gas_atmosphere": "H2",
+    "pressure_raw": "30 bar at room temperature, ~200 bar reached at 250 ºC",
+    "pressure_mpa": 20.0,
+    "hydrogen_donor": "H2",
+    "solvent_composition": "65 % methanol aqueous solution (v/v)",
+    "reaction_time_raw": "2 h",
+    "reaction_time_h": 2.0,
+    "catalyst_to_biomass_ratio_raw": "1.0 g of catalyst and 2.5 g of MO",
+    "catalyst_to_biomass_ratio": 0.4
+  },
+  "reactor_configuration": {
+    "reactor_type": "stainless-steel batch reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "200 mL",
+    "reactor_volume_ml": 200.0
+  },
+  "yield_calculation_formula": "(Yield of monomers or dimers, wt%) = (weight of monomers or dimers)/(weight of reactant) × 100",
+  "default_yield_basis": "weight of reactant",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3
+  ],
+  "methods_verbatim_excerpt": "RCF was performed in a 200 mL stainless-steel batch reactor equipped with a magnetic drive stirrer. A mixture of 2.5 g of MO, 1.0 g of WZr-supported metal catalysts, and 50 mL of 65 % methanol aqueous solution (v/v) was placed in the reactor..."
+}

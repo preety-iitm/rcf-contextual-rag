@@ -1,0 +1,64 @@
+{
+  "paper_id": "2021_jacs_au_lignin_first_confirming_the_23eb1fa0",
+  "paper_title": "Lignin First: Confirming the Role of the Metal Catalyst in Reductive Fractionation",
+  "doi": "10.1021/jacsau.1c00018",
+  "year": 2021,
+  "biomass_feedstock": {
+    "feedstock_name": "Not Reported",
+    "feedstock_class": "Not Reported",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "Not Reported",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "Rhodium nanoparticles embedded on the interior of hollow porous carbon nanospheres",
+    "active_metal": "Rh",
+    "catalyst_type": "Supported metal catalyst",
+    "support_material": "hollow porous carbon nanospheres",
+    "metal_loading_raw": "Not Reported",
+    "metal_loading_wt_pct": null,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "Not Reported"
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "Not Reported",
+    "temperature_c": null,
+    "gas_atmosphere": "Not Reported",
+    "pressure_raw": "Not Reported",
+    "pressure_mpa": null,
+    "hydrogen_donor": "Not Reported",
+    "solvent_composition": "Not Reported",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "Not Reported",
+    "catalyst_to_biomass_ratio": null
+  },
+  "reactor_configuration": {
+    "reactor_type": "Not Reported",
+    "operating_mode": "Not Reported",
+    "reactor_volume_raw": "Not Reported",
+    "reactor_volume_ml": null
+  },
+  "yield_calculation_formula": "Not Reported",
+  "default_yield_basis": "Not Reported",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    1
+  ],
+  "methods_verbatim_excerpt": "Rhodium nanoparticles embedded on the interior of hollow porous carbon nanospheres, able to sieve monomers from polymers, were used to confirm the precise role of metal catalysts in the reductive catalytic fractionation of lignin."
+}

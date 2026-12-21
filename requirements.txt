@@ -1,0 +1,34 @@
+# Requirements for rcf-contextual-rag (Custom Python + Pydantic v2; NO LangChain / LlamaIndex)
+# Python target: 3.11 or 3.12
+
+# Core & Schemas
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.1
+tqdm>=4.66.0
+
+# Module 1: Local Scientific PDF Parsing
+docling>=2.15.0
+pymupdf>=1.24.0
+# Windows MSVC compatibility pin: torch>=2.10 requires VCRUNTIME140_THREADS.dll,
+# which may be absent on systems with older VC++ Redistributables.
+torch>=2.2.2,<2.10
+torchvision>=0.17.2,<0.25
+
+# Module 3–5: Local Embeddings, Hybrid Search & Reranking
+qdrant-client>=1.12.0
+sentence-transformers>=3.0.0
+fastembed>=0.4.0
+rank-bm25>=0.2.2
+# Optional CPU-friendly reranker alternative (used when RERANKER_BACKEND=flashrank):
+# flashrank>=0.2.9
+
+# Module 3–6: Free-Tier LLM APIs (OpenAI-compatible + Gemini)
+openai>=1.50.0
+tenacity>=9.0.0
+
+# Module 6–8: Dataset, Evaluation & UI
+pandas>=2.2.0
+pyarrow>=17.0.0
+streamlit>=1.38.0
+pytest>=8.3.0

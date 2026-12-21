@@ -1,0 +1,65 @@
+{
+  "paper_id": "2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797",
+  "paper_title": "Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen-free reductive catalytic fractionation",
+  "doi": "10.1039/d2re00275b",
+  "year": 2022,
+  "biomass_feedstock": {
+    "feedstock_name": "poplar sawdust",
+    "feedstock_class": "Hardwood",
+    "particle_size": "Not Reported",
+    "lignin_content_raw": "Not Reported",
+    "lignin_content_wt_pct": null,
+    "cellulose_wt_pct": null,
+    "hemicellulose_wt_pct": null,
+    "s_g_ratio": null,
+    "composition_notes": "Not Reported"
+  },
+  "pretreatment": {
+    "pretreatment_applied": false,
+    "technique": "None (native milled/sieved lignin-first RCF)",
+    "solvent_or_chemical": "Not Reported",
+    "temperature_c": null,
+    "duration_h": null,
+    "severity_factor": null,
+    "pretreatment_delignification_pct": null
+  },
+  "catalyst_properties": {
+    "catalyst_name": "5% Ni/C, Ru/C, Pd/C, Pt/C",
+    "active_metal": "Ni, Ru, Pd, Pt",
+    "catalyst_type": "Supported metal",
+    "support_material": "C",
+    "metal_loading_raw": "5 wt%",
+    "metal_loading_wt_pct": 5.0,
+    "acid_cocatalyst_or_additive": "Not Reported",
+    "preparation_method": "A 5 wt% Ni/C catalyst was prepared similar to the preparation performed by Brandner et al., except at a 5 wt% loading. The other catalysts (Ru/C, Pd/C, Pt/C) were purchased from Sigma-Aldrich and used as received."
+  },
+  "baseline_reaction_conditions": {
+    "temperature_raw": "225 °C",
+    "temperature_c": 225.0,
+    "gas_atmosphere": "He or H2",
+    "pressure_raw": "He up to reaction pressure (~80 bar). For H2-free reactions, the pressure of He was reduced to ~1 bar. For reactions with H2, H2 was loaded at a pressure of 30 bar.",
+    "pressure_mpa": null,
+    "hydrogen_donor": "Methanol (solvent/donor) or H2",
+    "solvent_composition": "Methanol",
+    "reaction_time_raw": "Not Reported",
+    "reaction_time_h": null,
+    "catalyst_to_biomass_ratio_raw": "29 100 mg of catalyst, 2 g of whole poplar sawdust biomass",
+    "catalyst_to_biomass_ratio": 0.05
+  },
+  "reactor_configuration": {
+    "reactor_type": "Parr reactor",
+    "operating_mode": "Batch",
+    "reactor_volume_raw": "75 mL",
+    "reactor_volume_ml": 75.0
+  },
+  "yield_calculation_formula": "Monomer yield is calculated according to eqn (1) where mi is the mass of monomer i, % lignin content is the total lignin content measured from compositional analysis, and mpoplar is the mass of poplar loaded.",
+  "default_yield_basis": "mass basis like poplar RCF yields",
+  "selectivity_calculation_formula": "Not Reported",
+  "default_selectivity_basis": "Not Reported",
+  "applies_broadly": true,
+  "methods_page_refs": [
+    2,
+    3
+  ],
+  "methods_verbatim_excerpt": "2 g of whole poplar sawdust biomass, 29 100 mg of catalyst, 30 mL of methanol (Sigma-Aldrich) were added to a 75 mL Parr reactor with a magnetic stir bar. The reactor was sealed, purged three times, and pressure-tested with He up to reaction pressure (∼80 bar)."
+}

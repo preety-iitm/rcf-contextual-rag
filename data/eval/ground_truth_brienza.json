@@ -1,0 +1,169 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "In the wheat straw H2-free RCF study (Brienza 2023), what reactor type, reactor volume, biomass particle size, and catalyst-to-biomass ratio were used for the runs reported in Table 1?",
+    "category": "methods_context_in_table",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3, 12]},
+    "expected_facts": [
+      "Reactor: 300 mL Parr batch reactor",
+      "Biomass particle size: 2 mm milled wheat straw",
+      "Catalyst-to-biomass ratio: 0.3 g Ru/C per 3 g milled biomass (0.1 g/g)"
+    ],
+    "expected_numeric_tokens": ["300", "2", "0.3", "3"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["Parr", "300 mL", "2 mm", "Ru/C", "0.3 g", "wheat straw"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Brienza et al. (2023, DOI 10.1002/cssc.202300103, Table 1 p.3 & Experimental Section p.12) used a 300 mL Parr batch reactor, 2 mm milled wheat straw biomass (3 g), 120 mL alcohol solvent, and 0.3 g Ru/C catalyst (catalyst-to-biomass ratio 0.1 g/g)."
+  },
+  {
+    "question_id": "Q02",
+    "question": "List the phenolic monomer yields obtained specifically under H2-free (N2) conditions—excluding external H2 runs—in Brienza 2023 at 250 °C and 30 bar in methanol.",
+    "category": "negation_h2_vs_n2",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3, 6]},
+    "expected_facts": [
+      "0 h (EXP_010 / EXP_013): 8.6 ± 1.1 wt% phenolic monomers",
+      "3 h (EXP_011 / EXP_014): 10.4 ± 2.5 wt% phenolic monomers",
+      "6 h (EXP_012 / EXP_015): 12.4 ± 1.2 wt% phenolic monomers",
+      "Basis: wt% acid-insoluble lignin (AIL) in initial biomass"
+    ],
+    "expected_numeric_tokens": ["8.6", "10.4", "12.4", "250", "30"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["N2", "MeOH", "250", "30 bar", "10.4", "12.4", "8.6"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Under 30 bar N2 at 250 °C in 120 mL methanol with Ru/C (Table 1 Entries 10–12, p.3; replicated in Table 2 Entries 1–3, p.6), phenolic monomer yields were 8.6 ± 1.1 wt% (0 h), 10.4 ± 2.5 wt% (3 h), and 12.4 ± 1.2 wt% (6 h) on initial acid-insoluble lignin (AIL)."
+  },
+  {
+    "question_id": "Q03",
+    "question": "Compare wheat straw RCF lignin oil yield and phenolic monomer yield under 30 bar H2 vs. 30 bar N2 in methanol at 250 °C (3 h and 6 h), stating the exact yield basis.",
+    "category": "atmosphere_comparison",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3]},
+    "expected_facts": [
+      "30 bar H2, 3 h (EXP_002): oil 71 ± 4 wt%, monomers 25.2 ± 3.1 wt%",
+      "30 bar H2, 6 h (EXP_003): oil 81 ± 1 wt%, monomers 27.5 ± 2.6 wt%",
+      "30 bar N2, 3 h (EXP_011): oil 68 ± 7 wt%, monomers 10.4 ± 2.5 wt%",
+      "30 bar N2, 6 h (EXP_012): oil 80 ± 2 wt%, monomers 12.4 ± 1.2 wt%"
+    ],
+    "expected_numeric_tokens": ["71", "25.2", "81", "27.5", "68", "10.4", "80", "12.4"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["H2", "N2", "71", "25.2", "81", "27.5", "68", "10.4", "80", "12.4"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "On wt% initial acid-insoluble lignin (Table 1, p.3; 250 °C, 120 mL MeOH, Ru/C): 30 bar H2 gave 71 ± 4 wt% oil / 25.2 ± 3.1 wt% monomers at 3 h (EXP_002) and 81 ± 1 wt% oil / 27.5 ± 2.6 wt% monomers at 6 h (EXP_003). 30 bar N2 gave 68 ± 7 wt% oil / 10.4 ± 2.5 wt% monomers at 3 h (EXP_011) and 80 ± 2 wt% oil / 12.4 ± 1.2 wt% monomers at 6 h (EXP_012)."
+  },
+  {
+    "question_id": "Q04",
+    "question": "In Table 2 (MeOH vs. EtOH vs. iPrOH at 30 bar N2, 250 °C, 6 h), map each alcohol solvent strictly to its own lignin oil yield and phenolic monomer yield.",
+    "category": "solvent_comparison_no_bleeding",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [6]},
+    "expected_facts": [
+      "MeOH, 6 h (EXP_015): oil 80 ± 2 wt%, monomers 12.4 ± 1.2 wt%",
+      "EtOH, 6 h (EXP_018): oil 124 ± 4 wt%, monomers 19.9 ± 1.5 wt%",
+      "iPrOH, 6 h (EXP_021): oil 77 ± 4 wt%, monomers 14.4 ± 1.5 wt%"
+    ],
+    "expected_numeric_tokens": ["80", "12.4", "124", "19.9", "77", "14.4"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["MeOH", "EtOH", "iPrOH", "124", "19.9", "77", "14.4", "80", "12.4"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "In Table 2 (p.6, 30 bar N2, 250 °C, 6 h, Ru/C, wt% initial AIL): MeOH (Entry 3, EXP_015) gave 80 ± 2 wt% oil and 12.4 ± 1.2 wt% monomers; EtOH (Entry 6, EXP_018) gave 124 ± 4 wt% oil and 19.9 ± 1.5 wt% monomers; iPrOH (Entry 9, EXP_021) gave 77 ± 4 wt% oil and 14.4 ± 1.5 wt% monomers."
+  },
+  {
+    "question_id": "Q05",
+    "question": "How does adding aqueous H3PO4 affect lignin oil yield and phenolic monomer yield in Brienza 2023 at 200 °C in methanol under 30 bar N2 (3 h and 6 h)?",
+    "category": "acid_cocatalyst_effect",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [9]},
+    "expected_facts": [
+      "With H3PO4, 3 h (EXP_023): oil 67 ± 5 wt%, monomers 15.9 ± 1.5 wt%",
+      "With H3PO4, 6 h (EXP_024): oil 83 ± 8 wt%, monomers 18.2 ± 1.6 wt%",
+      "Without H3PO4, 3 h (EXP_026): oil 36 ± 5 wt%, monomers 10.2 ± 1.0 wt%",
+      "Without H3PO4, 6 h (EXP_027): oil 41 ± 4 wt%, monomers 10.7 ± 1.0 wt%"
+    ],
+    "expected_numeric_tokens": ["67", "15.9", "83", "18.2", "36", "10.2", "41", "10.7"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["H3PO4", "200", "67", "15.9", "83", "18.2", "36", "10.2", "41", "10.7"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "In Table 3 (p.9, 200 °C, 120 mL MeOH, 30 bar N2, Ru/C, wt% initial AIL): adding aqueous H3PO4 increased oil/monomer yields from 36 ± 5 / 10.2 ± 1.0 wt% (3 h, EXP_026) and 41 ± 4 / 10.7 ± 1.0 wt% (6 h, EXP_027) without acid to 67 ± 5 / 15.9 ± 1.5 wt% (3 h, EXP_023) and 83 ± 8 / 18.2 ± 1.6 wt% (6 h, EXP_024) with H3PO4."
+  },
+  {
+    "question_id": "Q06",
+    "question": "Which catalysts and temperatures achieved the highest delignification and monomer yield on sugarcane bagasse in the indexed corpus?",
+    "category": "missing_feedstock_guardrail",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": []},
+    "expected_facts": ["Sugarcane bagasse: Not Reported (only wheat straw is indexed)"],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["Not Reported", "wheat straw"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Not Reported. Sugarcane bagasse is absent from the currently indexed 1-paper corpus, which only reports wheat straw biomass (Brienza 2023, DOI 10.1002/cssc.202300103)."
+  },
+  {
+    "question_id": "Q07",
+    "question": "Compare Ru/C, Pd/C, and Pt/C catalysts reported in the indexed corpus.",
+    "category": "missing_catalyst_guardrail",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3, 12]},
+    "expected_facts": [
+      "Only Ru/C is tested in Brienza 2023",
+      "Pd/C: Not Reported",
+      "Pt/C: Not Reported"
+    ],
+    "expected_numeric_tokens": ["0.3"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["Ru/C", "Not Reported"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "Only Ru/C is reported in the indexed Brienza 2023 study (0.3 g per 3 g wheat straw in a 300 mL Parr batch reactor). Pd/C and Pt/C are Not Reported."
+  },
+  {
+    "question_id": "Q08",
+    "question": "Which entries in Brienza 2023 report the same baseline MeOH / 30 bar N2 / 250 °C conditions in two separate tables?",
+    "category": "replicate_provenance_audit",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3, 6]},
+    "expected_facts": [
+      "Table 1 Entries 10–12 (p.3, EXP_010–EXP_012)",
+      "Table 2 Entries 1–3 (p.6, EXP_013–EXP_015)"
+    ],
+    "expected_numeric_tokens": ["34", "68", "80", "8.6", "10.4", "12.4"],
+    "expected_basis_tokens": ["acid-insoluble lignin"],
+    "expected_context_elements": ["Table 1", "Table 2", "N2", "MeOH", "68", "80"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "Table 1 Entries 10–12 (p.3: EXP_010, EXP_011, EXP_012) and Table 2 Entries 1–3 (p.6: EXP_013, EXP_014, EXP_015) report identical baseline MeOH / 30 bar N2 / 250 °C conditions (oil 34±5, 68±7, 80±2 wt%; monomers 8.6±1.1, 10.4±2.5, 12.4±1.2 wt% AIL)."
+  },
+  {
+    "question_id": "Q09",
+    "question": "What pretreatment method and chemical/solvent pretreatment conditions were applied to wheat straw prior to RCF in Brienza 2023?",
+    "category": "pretreatment_native_lignin_first",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [12]},
+    "expected_facts": [
+      "No chemical pretreatment (native milled/sieved lignin-first RCF)",
+      "Milled to 2 mm particle size"
+    ],
+    "expected_numeric_tokens": ["2"],
+    "expected_basis_tokens": [],
+    "expected_context_elements": ["2 mm", "wheat straw", "Not Reported"],
+    "expects_not_reported": true,
+    "verified_reference_answer": "No chemical pretreatment was applied (native milled/sieved lignin-first RCF, milled wheat straw particle size 2 mm; chemical pretreatment solvent/temperature/duration are Not Reported)."
+  },
+  {
+    "question_id": "Q10",
+    "question": "What calculation basis is used for lignin oil yield, phenolic monomer yield, and C5/C6 carbohydrate derivatives in Brienza 2023?",
+    "category": "yield_basis_fidelity",
+    "expected_paper_ids": ["2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea"],
+    "expected_pages": {"2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea": [3, 6, 9, 12]},
+    "expected_facts": [
+      "Lignin oil and phenolic monomers: wt% acid-insoluble lignin (AIL) in initial biomass",
+      "Solid fraction C5/C6 recovery: wt% initial C5 and C6 polysaccharides",
+      "Liquid C5/C6 derivatives: wt% total initial polysaccharides"
+    ],
+    "expected_numeric_tokens": [],
+    "expected_basis_tokens": ["acid-insoluble lignin", "polysaccharides"],
+    "expected_context_elements": ["acid-insoluble lignin", "polysaccharides"],
+    "expects_not_reported": false,
+    "verified_reference_answer": "In Brienza 2023 (footnotes [b]/[c]/[d]), lignin oil and phenolic monomer yields are reported as wt% of acid-insoluble lignin (AIL) contained in the initial biomass; solid C5/C6 recoveries are wt% of initial C5/C6 polysaccharides; liquid C5/C6 derivatives are wt% of total initial polysaccharides."
+  }
+]
