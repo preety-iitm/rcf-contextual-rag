@@ -55,22 +55,22 @@ flowchart LR
 
 ## Evaluation Benchmark Summary (27-Paper Corpus, 10 Questions, `Top-K = 5`)
 
-Results from [`data/eval/evaluation_report.md`](data/eval/evaluation_report.md) comparing `rcf_conventional` (`1,295` chunks) vs. `rcf_contextual` (`1,295` compact-prefix + Table-First chunks):
+Results from [`data/eval/evaluation_report.md`](data/eval/evaluation_report.md) comparing `rcf_conventional` (`1,295` chunks) vs. `rcf_contextual` (`1,295` compact-prefix + Table-First chunks with upgraded `v2_structured_hybrid` retrieval):
 
 | Metric | Conventional RAG | Contextual RAG | Delta |
 | --- | ---: | ---: | ---: |
-| `context_preservation` | `0.5250` | **`0.7225`** | **`+0.1975`** |
-| `experiment_link_accuracy` | `0.0000` | **`0.5000`** | **`+0.5000`** |
-| `citation_accuracy` | `0.9000` | `0.9000` | `+0.0000` |
-| `retrieval_precision_at_k` | `0.0600` | `0.0600` | `+0.0000` |
-| `retrieval_recall_at_k` | `0.3000` | `0.2250` | `-0.0750` |
-| `retrieval_relevance` | `0.1800` | `0.1425` | `-0.0375` |
-| `numerical_extraction_accuracy` | `0.7853` | `0.7000` | `-0.0853` |
-| `faithfulness` | `0.8684` | `0.8300` | `-0.0384` |
-| `complete_experimental_context` | `0.9333` | `0.8833` | `-0.0500` |
-| `avg_latency_s` | `43.04` | `96.60` | `+53.56` |
+| `context_preservation` | `0.5250` | **`0.8250`** | **`+0.3000`** |
+| `experiment_link_accuracy` | `0.0000` | **`0.9000`** | **`+0.9000`** |
+| `citation_accuracy` | **`1.0000`** | `0.9375` | `-0.0625` |
+| `retrieval_precision_at_k` | `0.0600` | **`0.1200`** | **`+0.0600`** |
+| `retrieval_recall_at_k` | `0.3000` | **`0.4250`** | **`+0.1250`** |
+| `retrieval_relevance` | `0.1800` | **`0.2725`** | **`+0.0925`** |
+| `numerical_extraction_accuracy` | `0.7794` | **`0.9706`** | **`+0.1912`** |
+| `faithfulness` | `0.9007` | **`0.9649`** | **`+0.0641`** |
+| `complete_experimental_context` | `0.9333` | **`1.0000`** | **`+0.0667`** |
+| `avg_latency_s` | `53.83` | `94.91` | `+41.08` |
 
-> *Note:* The 27-paper benchmark ran **prior to** the `v2_structured_hybrid` upgrade. On the live Brienza et al. (2023) H₂-free superlative verification test **after** `v2_structured_hybrid`, Conventional RAG pulled 3/5 chunks from wrong papers (`0` tables, `0` Methods) and returned `120 mL methanol` (`EXP_ID: Not Reported`), whereas Contextual RAG (`v2_structured_hybrid`) pulled **5/5 Brienza chunks** (`2` tables + `Methods`) and returned the exact winning run (`EXP_018`, Table 2 Entry 6 p. 6: `300 mL Parr`, `750 rpm`, `120 mL EtOH`, `250 °C`, `30 bar N₂`, `6 h`, **`19.9 ± 1.5 wt%`** monomers, **`124 ± 4 wt%`** oil on `wt% initial AIL`) in **`6.48 s`**.
+> *Run metadata:* Generated `2026-12-21T07:40:20Z` using `Qwen/Qwen3-Embedding-0.6B`, `flashrank:ms-marco-MiniLM-L-12-v2`, and `nvidia_fallback:qwen/qwen4-35b-a3b` → `gemini_lite:gemini-3.5-flash-lite` (latency reflects `qwen4-35b-a3b` thinking-token timeouts before failover; direct `gemini-3.5-flash-lite` averages ~`6.5 s` per query). On the live Brienza et al. (2023) H₂-free superlative verification test, Conventional RAG pulled 3/5 chunks from wrong papers (`0` tables, `0` Methods) and returned `120 mL methanol` (`EXP_ID: Not Reported`), whereas Contextual RAG (`v2_structured_hybrid`) pulled **5/5 Brienza chunks** (`2` tables + `Methods`) and returned the exact winning run (`EXP_018`, Table 2 Entry 6 p. 6: `300 mL Parr`, `750 rpm`, `120 mL EtOH`, `250 °C`, `30 bar N₂`, `6 h`, **`19.9 ± 1.5 wt%`** monomers, **`124 ± 4 wt%`** oil on `wt% initial AIL`) in **`6.48 s`**.
 
 ---
 

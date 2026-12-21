@@ -146,6 +146,30 @@ def _load_paper_registry(settings: Settings) -> list[dict[str, object]]:
                 "different", "catalysts", "efficient", "conversion", "integrating",
                 "confirming", "hemicellulose", "bifunctional", "mos2", "jacs",
                 "bite", "jece", "fpt", "rsc", "acs", "rce", "sef",
+                "catalyst", "catalysts", "support", "supports", "depolymerization",
+                "outcomes", "outcome", "monophenols", "phenolic", "monomers",
+                "monomer", "valorization", "organosolv", "corn", "stover",
+                "poplar", "pine", "wood", "woody", "ethanol", "methanol",
+                "supercritical", "flow", "through", "reactor", "batch",
+                "natural", "variants", "predict", "role", "development",
+                "biorefinery", "retention", "extension", "shape", "selective",
+                "overcoming", "recondensation", "integrated", "components",
+                "herbaceous", "water", "mixtures", "without", "external",
+                "upgradation", "cyclic", "alcohols", "production", "solvents",
+                "solvent", "acid", "sites", "mild", "high", "low", "loaded",
+                "process", "study", "studies", "corpus", "using", "from",
+                "with", "into", "under", "toward", "based", "assisted",
+                "choice", "impacts", "aromatic", "selectivity", "yields",
+                "yield", "carbon", "nanotube", "supported", "ruthenium",
+                "cobalt", "molybdenum", "palladium", "platinum", "nickel",
+                "aluminum", "sulfate", "zeolite", "glucose", "cellulose",
+                "lignocellulose", "lignocellulosic", "fragmentation",
+                "hydrogenolysis", "unveiling", "mechanism", "rational",
+                "dispersed", "efficient", "extremely", "primary", "monolignols",
+                "derivatives", "impact", "sources", "progress", "influence",
+                "differences", "ratio", "between", "across", "during",
+                "presence", "absence", "aqueous", "liquid", "solid",
+                "fractions", "isolated", "biooil", "carbohydrate", "alcohol",
             }:
                 author_tokens.add(tok)
 
@@ -185,6 +209,13 @@ def detect_mentioned_paper_ids(query: str, settings: Settings) -> list[str]:
         return list(dict.fromkeys(pid_hits))
 
     # 3. Author surname + year match (e.g., "Brienza et al. (2023)", "Brienza 2023")
+    # Skip hard single-paper scoping when the query explicitly asks to compare
+    # a named paper against OTHER studies in the corpus.
+    if re.search(
+        r"\b(?:other\s+(?:studies|papers)|at\s+least\s+\w+\s+other|compared?\s+(?:to|with)\s+other)\b",
+        q_low,
+    ):
+        return []
     q_years = {int(y) for y in _YEAR_RE.findall(query)}
     author_year_hits: list[str] = []
     for entry in registry:

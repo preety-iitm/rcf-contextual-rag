@@ -1,12 +1,12 @@
 question_id,category,expects_not_reported,conv_retrieval_precision_at_k,ctx_retrieval_precision_at_k,delta_retrieval_precision_at_k,conv_retrieval_recall_at_k,ctx_retrieval_recall_at_k,delta_retrieval_recall_at_k,conv_retrieval_relevance,ctx_retrieval_relevance,delta_retrieval_relevance,conv_context_preservation,ctx_context_preservation,delta_context_preservation,conv_numerical_extraction_accuracy,ctx_numerical_extraction_accuracy,delta_numerical_extraction_accuracy,conv_citation_accuracy,ctx_citation_accuracy,delta_citation_accuracy,conv_faithfulness,ctx_faithfulness,delta_faithfulness,conv_complete_experimental_context,ctx_complete_experimental_context,delta_complete_experimental_context,comparison_note
-Q01,atmosphere_comparison,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.45,0.3,0.3824,0.0,-0.3824,1.0,1.0,0.0,0.7221,0.55,-0.1721,0.3333,0.3333,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
+Q01,atmosphere_comparison,False,0.0,0.2,0.2,0.0,1.0,1.0,0.0,0.6,0.6,0.15,1.0,0.85,0.0882,1.0,0.9118,1.0,1.0,0.0,0.5897,1.0,0.4103,0.3333,1.0,0.6667,P@K +0.20 | R@K +1.00 | CtxPres +0.85
 Q02,feedstock_bagasse,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7,0.75,0.05,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.05
 Q03,non_noble_mo,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.75,0.3,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
-Q04,acid_cocatalysis,False,0.2,0.0,-0.2,1.0,0.0,-1.0,0.6,0.0,-0.6,0.7,0.525,-0.175,0.0,0.2941,0.2941,1.0,1.0,0.0,0.55,0.6823,0.1323,1.0,0.5,-0.5,P@K -0.20 | R@K -1.00 | CtxPres -0.17
-Q05,h2_free_strategies,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.75,0.3,1.0,1.0,0.0,0.0,1.0,1.0,0.65,1.0,0.35,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
-Q06,solvent_mapping,False,0.2,0.2,0.0,1.0,1.0,0.0,0.6,0.6,0.0,0.7,1.0,0.3,0.4706,0.7059,0.2353,1.0,1.0,0.0,0.7618,0.8677,0.1059,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
+Q04,acid_cocatalysis,False,0.2,0.2,0.0,1.0,1.0,0.0,0.6,0.6,0.0,0.7,1.0,0.3,0.0,0.7059,0.7059,1.0,0.375,-0.625,0.55,0.6489,0.0989,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
+Q05,h2_free_strategies,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.75,0.3,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
+Q06,solvent_mapping,False,0.2,0.4,0.2,1.0,1.0,0.0,0.6,0.7,0.1,0.7,1.0,0.3,0.7059,1.0,0.2941,1.0,1.0,0.0,0.8677,1.0,0.1323,1.0,1.0,0.0,P@K +0.20 | R@K +0.00 | CtxPres +0.30
 Q07,zeolite_bifunctional,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.75,0.3,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
 Q08,sg_ratio,False,0.2,0.2,0.0,1.0,1.0,0.0,0.6,0.6,0.0,0.45,0.75,0.3,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.30
 Q09,metal_sites_supports,False,0.0,0.2,0.2,0.0,0.25,0.25,0.0,0.225,0.225,0.45,0.75,0.3,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.20 | R@K +0.25 | CtxPres +0.30
-Q10,reactor_and_basis,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.75,0.0,1.0,0.0,-1.0,1.0,0.0,-1.0,1.0,0.2,-0.8,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.00
-OVERALL_MEAN,aggregate,,0.06,0.06,0.0,0.3,0.225,-0.075,0.18,0.1425,-0.0375,0.525,0.7225,0.1975,0.7853,0.7,-0.0853,0.9,0.9,0.0,0.8684,0.83,-0.0384,0.9333,0.8833,-0.05,Mean across 10 questions
+Q10,reactor_and_basis,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.75,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,0.0,P@K +0.00 | R@K +0.00 | CtxPres +0.00
+OVERALL_MEAN,aggregate,,0.06,0.12,0.06,0.3,0.425,0.125,0.18,0.2725,0.0925,0.525,0.825,0.3,0.7794,0.9706,0.1912,1.0,0.9375,-0.0625,0.9007,0.9649,0.0641,0.9333,1.0,0.0667,Mean across 10 questions

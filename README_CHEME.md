@@ -164,22 +164,22 @@ Every extracted row in [`data/extracted/experiments.jsonl`](data/extracted/exper
 
 ## Evaluation Benchmark (Conventional vs. Contextual RAG)
 
-Results from [`data/eval/evaluation_report.md`](data/eval/evaluation_report.md) on the **27-paper corpus** (`10` multi-paper domain questions, `Top-K = 5`):
+Results from [`data/eval/evaluation_report.md`](data/eval/evaluation_report.md) on the **27-paper corpus** (`10` multi-paper domain questions, `Top-K = 5`, upgraded `v2_structured_hybrid` retrieval):
 
 | Metric | Plain-Language Meaning | Conventional RAG | Contextual RAG | Delta |
 | :--- | :--- | ---: | ---: | ---: |
-| `context_preservation` | Do retrieved chunks keep feedstock + catalyst + conditions + outcome linked? | `0.5250` | **`0.7225`** | **`+0.1975`** |
-| `experiment_link_accuracy` | Are numbers tied to their exact `EXP_ID` run? | `0.0000` | **`0.5000`** | **`+0.5000`** |
-| `citation_accuracy` | Do cited Paper IDs, DOIs, and pages actually exist in retrieved evidence? | `0.9000` | `0.9000` | `+0.0000` |
-| `retrieval_precision_at_k` | Fraction of top-5 retrieved chunks from expected source papers | `0.0600` | `0.0600` | `+0.0000` |
-| `retrieval_recall_at_k` | Fraction of expected source papers found in top-5 | `0.3000` | `0.2250` | `-0.0750` |
-| `retrieval_relevance` | Do retrieved chunks directly address the question (0–1)? | `0.1800` | `0.1425` | `-0.0375` |
-| `numerical_extraction_accuracy` | Do reported numbers, units, and bases match ground truth? | `0.7853` | `0.7000` | `-0.0853` |
-| `faithfulness` | Absence of hallucinated values / ungrounded claims (0–1) | `0.8684` | `0.8300` | `-0.0384` |
-| `complete_experimental_context` | Fraction of expected experimental elements present in answer | `0.9333` | `0.8833` | `-0.0500` |
-| `avg_latency_s` | Average end-to-end query latency (seconds, CPU + free-tier LLM) | `43.04` | `96.60` | `+53.56` |
+| `context_preservation` | Do retrieved chunks keep feedstock + catalyst + conditions + outcome linked? | `0.5250` | **`0.8250`** | **`+0.3000`** |
+| `experiment_link_accuracy` | Are numbers tied to their exact `EXP_ID` run? | `0.0000` | **`0.9000`** | **`+0.9000`** |
+| `citation_accuracy` | Do cited Paper IDs, DOIs, and pages actually exist in retrieved evidence? | **`1.0000`** | `0.9375` | `-0.0625` |
+| `retrieval_precision_at_k` | Fraction of top-5 retrieved chunks from expected source papers | `0.0600` | **`0.1200`** | **`+0.0600`** |
+| `retrieval_recall_at_k` | Fraction of expected source papers found in top-5 | `0.3000` | **`0.4250`** | **`+0.1250`** |
+| `retrieval_relevance` | Do retrieved chunks directly address the question (0–1)? | `0.1800` | **`0.2725`** | **`+0.0925`** |
+| `numerical_extraction_accuracy` | Do reported numbers, units, and bases match ground truth? | `0.7794` | **`0.9706`** | **`+0.1912`** |
+| `faithfulness` | Absence of hallucinated values / ungrounded claims (0–1) | `0.9007` | **`0.9649`** | **`+0.0641`** |
+| `complete_experimental_context` | Fraction of expected experimental elements present in answer | `0.9333` | **`1.0000`** | **`+0.0667`** |
+| `avg_latency_s` | Average end-to-end query latency (seconds, CPU + free-tier LLM) | `53.83` | `94.91` | `+41.08` |
 
-> **Important context on these numbers:** The 27-paper benchmark above ran **before** the `v2_structured_hybrid` upgrade (auto paper scoping + guaranteed Table/Methods slots + `PaperMethodsCard` / `ExperimentRecord` injection). Re-running Module 7 on `v2_structured_hybrid` is the next planned benchmark update. Notice that even before `v2_structured_hybrid`, Contextual RAG delivered large gains on **`context_preservation` (`+0.1975`)** and **`experiment_link_accuracy` (`0.00 → 0.50`)**; see the [Worked Example](#worked-example-why-context-matters-brienza-et-al-2023) for the live post-`v2_structured_hybrid` gain (`6.48 s` latency, `5/5` on-paper chunks, exact `EXP_018`).
+> **Why did Contextual RAG jump so dramatically?** With **`v2_structured_hybrid`** active (auto paper scoping + guaranteed Table/Methods slots + `PaperMethodsCard` / `ExperimentRecord` injection), Contextual RAG outperformed Conventional RAG on **8 out of 9 quality metrics**, reaching **`97.1%` numerical extraction accuracy**, **`100%` complete experimental context**, and **`90%` exact `EXP_ID` run linkage** (up from `0%`). The higher average latency reflects `qwen/qwen4-35b-a3b` thinking-token timeouts before failing over to `gemini-3.5-flash-lite`; direct `gemini-3.5-flash-lite` queries complete in ~**`6.5 s`**.
 
 ---
 

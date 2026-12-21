@@ -625,7 +625,10 @@ def run_eval(settings) -> None:
 
     report = BenchmarkReport(
         corpus_note=(
-            "FULL 27-PAPER CORPUS BENCHMARK (compact <=65-token prefix + Table-First ordering; "
+            "FULL 27-PAPER CORPUS BENCHMARK — Upgraded `v2_structured_hybrid` retrieval "
+            "(auto paper-entity scoping, guaranteed Table>=2 + Methods>=1 slots, "
+            "`PaperMethodsCard` + `ExperimentRecord` injection, H2-free atmosphere rule; "
+            "compact <=65-token prefix + Table-First ordering; "
             "1,295 chunks in both rcf_conventional and rcf_contextual)."
         ),
         corpus_paper_count=27,

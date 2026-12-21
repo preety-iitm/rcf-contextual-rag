@@ -1,72 +1,72 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-19T12:28:33.211237Z",
-  "corpus_note": "FULL 27-PAPER CORPUS BENCHMARK (compact <=65-token prefix + Table-First ordering; 1,295 chunks in both rcf_conventional and rcf_contextual).",
+  "generated_at_utc": "2026-12-21T07:40:20.239134Z",
+  "corpus_note": "FULL 27-PAPER CORPUS BENCHMARK — Upgraded `v2_structured_hybrid` retrieval (auto paper-entity scoping, guaranteed Table>=2 + Methods>=1 slots, `PaperMethodsCard` + `ExperimentRecord` injection, H2-free atmosphere rule; compact <=65-token prefix + Table-First ordering; 1,295 chunks in both rcf_conventional and rcf_contextual).",
   "corpus_paper_count": 27,
   "question_count": 10,
   "top_k": 5,
   "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
   "reranker_backend": "flashrank:ms-marco-MiniLM-L-12-v2",
   "llm_providers_used": [
-    "nvidia_fallback:qwen/qwen4-35b-a3b",
-    "openrouter_nemotron:nvidia/nemotron-3-ultra-550b-a55b:free"
+    "gemini_lite:gemini-3.5-flash-lite",
+    "nvidia_fallback:qwen/qwen4-35b-a3b"
   ],
   "aggregate_rows": [
     {
       "metric_name": "retrieval_precision_at_k",
       "conventional_mean": 0.06,
-      "contextual_mean": 0.06,
-      "abs_delta": 0.0,
-      "pct_delta": 0.0
+      "contextual_mean": 0.12,
+      "abs_delta": 0.06,
+      "pct_delta": 100.0
     },
     {
       "metric_name": "retrieval_recall_at_k",
       "conventional_mean": 0.3,
-      "contextual_mean": 0.225,
-      "abs_delta": -0.075,
-      "pct_delta": -25.0
+      "contextual_mean": 0.425,
+      "abs_delta": 0.125,
+      "pct_delta": 41.7
     },
     {
       "metric_name": "retrieval_relevance",
       "conventional_mean": 0.18,
-      "contextual_mean": 0.1425,
-      "abs_delta": -0.0375,
-      "pct_delta": -20.8
+      "contextual_mean": 0.2725,
+      "abs_delta": 0.0925,
+      "pct_delta": 51.4
     },
     {
       "metric_name": "context_preservation",
       "conventional_mean": 0.525,
-      "contextual_mean": 0.7225,
-      "abs_delta": 0.1975,
-      "pct_delta": 37.6
+      "contextual_mean": 0.825,
+      "abs_delta": 0.3,
+      "pct_delta": 57.1
     },
     {
       "metric_name": "numerical_extraction_accuracy",
-      "conventional_mean": 0.7853,
-      "contextual_mean": 0.7,
-      "abs_delta": -0.0853,
-      "pct_delta": -10.9
+      "conventional_mean": 0.7794,
+      "contextual_mean": 0.9706,
+      "abs_delta": 0.1912,
+      "pct_delta": 24.5
     },
     {
       "metric_name": "citation_accuracy",
-      "conventional_mean": 0.9,
-      "contextual_mean": 0.9,
-      "abs_delta": 0.0,
-      "pct_delta": 0.0
+      "conventional_mean": 1.0,
+      "contextual_mean": 0.9375,
+      "abs_delta": -0.0625,
+      "pct_delta": -6.2
     },
     {
       "metric_name": "faithfulness",
-      "conventional_mean": 0.8684,
-      "contextual_mean": 0.83,
-      "abs_delta": -0.0384,
-      "pct_delta": -4.4
+      "conventional_mean": 0.9007,
+      "contextual_mean": 0.9649,
+      "abs_delta": 0.0641,
+      "pct_delta": 7.1
     },
     {
       "metric_name": "complete_experimental_context",
       "conventional_mean": 0.9333,
-      "contextual_mean": 0.8833,
-      "abs_delta": -0.05,
-      "pct_delta": -5.4
+      "contextual_mean": 1.0,
+      "abs_delta": 0.0667,
+      "pct_delta": 7.1
     }
   ],
   "comparisons": [
@@ -113,7 +113,7 @@
       "conventional": {
         "question_id": "Q01",
         "system_name": "conventional_rag",
-        "answer": "## Answer\n\n### 1. Yield basis (explicitly reported)\n\nFor the pressure/H₂-vs-N₂ comparison figure, the monomer yield basis is stated in the figure caption:\n\n- **Phenolic monomer yield = wt% relative to the acid-insoluble lignin (AIL) content in the initial (untreated) wheat straw biomass**, determined by GC analysis of the lignin oil [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.4 | Figure 3 caption].\n- The same AIL basis is used for the acid-cocatalyst experiment at 200 °C under 30 bar N₂ [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.11 | Figure 9 caption].\n- **Lignin oil yield (total oil, wt% basis): Not Reported** in any of the retrieved chunks. No chunk states whether oil yield is expressed on AIL, on Klason lignin, or on dry biomass.\n\n### 2. Reaction conditions attached to the H₂/N₂ pressure comparison (as reported)\n\n- 3 g biomass in 120 mL methanol; 250 °C; 0.3 g Ru/C; \"various durations\"; different pressures of H₂ or N₂, **pressures measured at room temperature** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.4 | Figure 3 caption].\n- **The specific pressure values (e.g., 30 bar) and the specific times (3 h, 6 h) for the Figure 3 H₂ vs. N₂ series are Not Reported** in the retrieved caption text — the caption only says \"different pressures\" and \"various durations.\" The only place a 30 bar N₂ condition is explicitly documented in the retrieved chunks is the 200 °C acid-cocatalyst experiment (Figure 9), which is a **different experimental set** and must not be merged with the 250 °C series [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.11 | Figure 9 caption].\n\n### 3. Requested comparison — values\n\n| Condition (250 °C) | Lignin oil yield | Phenolic monomer yield (wt% on AIL of initial biomass) |\n|---|---|---|\n| 30 bar H₂, 3 h | Not Reported | Not Reported |\n| 30 bar H₂, 6 h | Not Reported | Not Reported |\n| 30 bar N₂, 3 h | Not Reported | Not Reported |\n| 30 bar N₂, 6 h | Not Reported | Not Reported |\n\n**No numeric yield values for the 250 °C H₂ vs. N₂ pressure series appear in any retrieved chunk.** The retrieved material for this comparison consists only of the Figure 3 caption (conditions and yield basis), not the figure data or an accompanying data table [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.4 | Figure 3 caption].\n\n### 4. Qualitative statements that *are* reported (do not substitute for the missing numbers)\n\n- **Reported (conclusions):** \"Hydrogen gas was found to play a prominent role in enhancing the yield of phenolic monomers (up to ~25 wt% of acid insoluble lignin in the initial biomass) and non-condensed carbohydrate derivatives (up to ~7 wt% of polysaccharides in the initial biomass),\" boosting saturated-side-chain monophenolics and short glycols from (hemi)cellulose [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.11 | Conclusions].\n  - *Flag:* this \"~25 wt%\" is a **maximum across the study's H₂ conditions**, not a value tied specifically to 30 bar H₂ at 3 h or 6 h.\n- **Reported (introduction):** prior work on wheat straw RCF gave \"a moderately large yield of monophenolic compounds (~25 wt% of initial lignin)\" for reactions performed in the presence of hydrogen gas [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.2 | Introduction].\n  - *Flag:* basis here is stated as \"initial lignin,\" which is not explicitly equated to AIL in this sentence; do not merge with the AIL basis of Figure 3.\n- **Reported (conclusions, hydrogen-free):** \"In the absence of H₂, the use of ethanol as a solvent led to the highest yield of phenolic monomers (up to ~20 wt%), by virtue of a good balance between solvolysis, hydrogenolysis and hydrogenation of lignin\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.11 | Conclusions].\n  - *Flag:* this is a **solvent-variation result (ethanol, hydrogen-free)**, not a 30 bar N₂ / methanol / 250 °C / 3 h or 6 h result. It cannot be used as the N₂ counterpart to the H₂ value.\n- **Reported (conclusions, drawback):** extensive (hemi)cellulose decomposition was observed when processing wheat straw at 250 °C, identified as a substantial drawback for carbohydrate-fraction valorization [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea |",
+        "answer": "## Direct Answer to the Research Question\n\n**The specific numerical values requested — lignin oil yield and phenolic monomer yield at 30 bar H₂ vs. 30 bar N₂, 250 °C, 3 h and 6 h — are NOT REPORTED in the retrieved source chunks.** The retrieved material contains only the *figure caption* for the relevant experiment (Figure 3), not the underlying data points or the accompanying text quantifying them.\n\n---\n\n## 1. Yield Basis (Explicitly Reported)\n\n| Parameter | Reported Value | Citation |\n|---|---|---|\n| Phenolic monomer yield basis | Calculated **with respect to the acid insoluble lignin (AIL) content in the initial biomass** | [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.4 \\| Figure 3 caption] |\n| Analytical method | GC analysis of the **lignin oils** obtained from RCF | [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.4 \\| Figure 3 caption] |\n| Lignin oil yield (total oil, wt%) | **Not Reported** in retrieved chunks | — |\n\n⚠️ **Basis caution:** The monomer yield is expressed on **AIL of the initial (untreated) biomass**, *not* on dry biomass and *not* on extracted/dissolved lignin. This is the same basis used in the related wheat straw RCF figure caption from the other study [r2022_acs_sust_echem_engg_reductive_cata_61dac432 \\| 10.1021/acssuschemeng.2c02012 \\| p.8 \\| Figure 8 caption], but the two papers must not be merged.\n\n---\n\n## 2. Experimental Conditions of the H₂ vs. N₂ Pressure Series (Reported)\n\n- Substrate: wheat straw, **3 g biomass** in **120 mL methanol** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.4 \\| Figure 3 caption]\n- Catalyst: **0.3 g Ru/C** [same caption]\n- Temperature: **250 °C** [same caption]\n- Gas: **different pressures of H₂ or N₂**, pressures **measured at room temperature** [same caption]\n- Duration: **\"for various durations\"** — the caption does not enumerate 3 h and 6 h explicitly; the specific 3 h / 6 h time points are **Not Reported** in the retrieved text [same caption]\n- The specific pressure value of **30 bar** for this 250 °C H₂/N₂ comparison series is **Not Reported** in the retrieved caption (30 bar is explicitly stated only for the 200 °C acid-cocatalyst experiment, Figure 9, under N₂ [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.11 \\| Figure 9 caption], and for the temperature series in the separate 2022 paper [r2022_acs_sust_echem_engg_reductive_cata_61dac432 \\| 10.1021/acssuschemeng.2c02012 \\| p.8 \\| Figure 8 caption])\n\n---\n\n## 3. Qualitative / Aggregate Statements Available (Interpretive Context, Not the Requested Comparison)\n\n- **H₂ effect (qualitative, maximum value only):** \"Hydrogen gas was found to play a prominent role in enhancing the yield of phenolic monomers (**up to ~25 wt% of acid insoluble lignin in the initial biomass**) and non-condensed carbohydrate derivatives (up to ~7 wt% of polysaccharides in the initial biomass), boosting the formation of monophenolic compounds with saturated side chains from lignin, and short glycols from (hemi)cellulose.\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.11 \\| Conclusions]\n  - ⚠️ This is a **maximum across all conditions studied**, not a value attributable specifically to 30 bar H₂ at 250 °C for 3 h or 6 h.\n- **Prior-work anchor:** An earlier wheat straw RCF study reported \"moderately large yield of monophenolic compounds (~25 wt% of initial lignin)\" for reactions performed **in the presence of hydrogen gas** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.2 \\| Introduction, citing ref. 46].\n- **H₂-free benchmark (different solvent, different condition set):** In the absence of H₂, ethanol as solvent gave the highest phenolic monomer yield (**up to ~20 wt%**), attributed to a balance of solvolysis, hydrogenolysis and hydrogenation [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.11 \\| Conclusions]. The basis for this ~20 wt% figure is not restated in the Conclusions chunk; the Figure 3/Figure 9 basis is AIL of initial biomass.\n- **Mechanistic note (interpretive, not a yield):** Both solvolysis and hydrogenolysis contribute to cleavage of labile lignin interunit bonds during RCF, per biomass and model reactions [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.11 \\| Conclusions].\n\n---\n\n## 4. Flagged Data Gaps\n\n| Requested Item | Status |\n|---|---|\n| Lignin oil yield, 30 bar H₂, 250 °C, 3 h | **Not Reported** |\n| Lignin oil yield, 30 bar H₂, 250 °C, 6 h | **Not Reported** |\n| Lignin oil yield, 30 bar N₂, 250 °C, 3 h | **Not Reported** |\n|",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0018_figure_caption",
@@ -191,9 +191,9 @@
           "retrieval_recall_at_k": 0.0,
           "retrieval_relevance": 0.0,
           "context_preservation": 0.15,
-          "numerical_extraction_accuracy": 0.3824,
+          "numerical_extraction_accuracy": 0.0882,
           "citation_accuracy": 1.0,
-          "faithfulness": 0.7221,
+          "faithfulness": 0.5897,
           "complete_experimental_context": 0.3333,
           "judge_notes": "Multi-paper 27-PDF eval (conventional)",
           "deterministic_breakdown": {
@@ -205,132 +205,6 @@
             },
             "num": {
               "numeric_hits": 1,
-              "numeric_total": 8,
-              "basis_hits": 1,
-              "basis_total": 1,
-              "not_reported_present": true
-            },
-            "ctx": {
-              "context_hits": 2,
-              "context_total": 6,
-              "missing_elements": [
-                "71",
-                "25.2",
-                "10.4",
-                "12.4"
-              ]
-            }
-          }
-        },
-        "retrieval_latency_ms": 22676.0,
-        "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 35488.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
-        "llm_cached": false,
-        "judge_cached": false,
-        "error": null
-      },
-      "contextual": {
-        "question_id": "Q01",
-        "system_name": "contextual_rag",
-        "answer": "## 1. Yield basis (must be stated before any comparison)\n\n| Quantity | Basis as reported in this paper |\n|---|---|\n| Lignin oil yield | wt% acid‑insoluble lignin (AIL) contained in the initial biomass [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 2, Figure 1, Not Reported] |\n| Phenolic monomer yield | wt% initial AIL (explicitly restated in the Figure 9 caption: \"calculated with respect to the acid insoluble lignin (AIL) content in the initial biomass\") [",
-        "retrieved_chunks": [
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0052_prose",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              11
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "prose",
-            "table_labels": [
-              "Table S2",
-              "Table S3",
-              "Table S4",
-              "Table 1"
-            ],
-            "score": 0.99789,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Table S2, Table S3, Table S4, Table 1 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nTo inspect a possible en"
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0007_prose",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              2
-            ],
-            "canonical_section": "Introduction",
-            "chunk_type": "prose",
-            "table_labels": [],
-            "score": 0.9978,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 1 p.2 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Introduction]\n[46] Recently, we investigated the adoption of RCF for the valorization of wheat straw, which was found to lead to a moderately large yield of monop"
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0051_figure_caption",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              11
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "figure_caption",
-            "table_labels": [],
-            "score": 0.99766,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 9 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nFigure 9. Yield of phenolic monomers as determined by GC analysis of the "
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0055_prose",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              11
-            ],
-            "canonical_section": "Conclusions",
-            "chunk_type": "prose",
-            "table_labels": [],
-            "score": 0.99707,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Conclusions p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Conclusions]\nThe reductive catalytic fractionation (RCF) of wheat straw at 250°C, in the presence of different pressures of hydrogen and nitrogen gas was inve"
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0015_figure_caption",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              4
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "figure_caption",
-            "table_labels": [],
-            "score": 0.99617,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 2 p.4 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Role of hydrogen gas and gas pressure]\nFigure 2. GPC chromatograms showing the MWD of the components of lignin oils obtained from the RCF"
-          }
-        ],
-        "metrics": {
-          "retrieval_precision_at_k": 0.0,
-          "retrieval_recall_at_k": 0.0,
-          "retrieval_relevance": 0.0,
-          "context_preservation": 0.45,
-          "numerical_extraction_accuracy": 0.0,
-          "citation_accuracy": 1.0,
-          "faithfulness": 0.55,
-          "complete_experimental_context": 0.3333,
-          "judge_notes": "Multi-paper 27-PDF eval (contextual)",
-          "deterministic_breakdown": {
-            "pr": {
-              "relevant_retrieved": 0,
-              "retrieved_k": 5,
-              "matched_targets": 0,
-              "total_targets": 1
-            },
-            "num": {
-              "numeric_hits": 0,
               "numeric_total": 8,
               "basis_hits": 0,
               "basis_total": 1,
@@ -348,16 +222,139 @@
             }
           }
         },
-        "retrieval_latency_ms": 485.0,
-        "rerank_latency_ms": 2107.0,
-        "generation_latency_ms": 121043.0,
+        "retrieval_latency_ms": 30985.0,
+        "rerank_latency_ms": 0.0,
+        "generation_latency_ms": 42258.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
       },
-      "comparison_note": "P@K +0.00 | R@K +0.00 | CtxPres +0.30"
+      "contextual": {
+        "question_id": "Q01",
+        "system_name": "contextual_rag",
+        "answer": "## 1. Direct matched comparison — 250 °C, 30 bar, methanol solvent, Ru/C\n\nAll four runs below share the **identical yield basis: wt% acid-insoluble lignin (AIL) contained in the initial biomass** (per the Methods Card default yield basis and the per-entry basis field), so the yields are directly comparable without normalization caveats.\n\n| Gas | t (h) | Lignin oil yield | Phenolic monomer yield | EXP_ID / Source |\n|---|---|---|---|---|\n| **H₂ (external, NOT H2-free)** | 3 | **71 ± 4 wt%** | **25.2 ± 3.1 wt%** | [Brienza 2023, 10.1002/cssc.202300103, p. 3, Table 1, Entry 2, EXP_002] |\n| **H₂ (external, NOT H2-free)** | 6 | **81 ± 1 wt%** | **27.5 ± 2.6 wt%** | [Brienza 2023, 10.1002/cssc.202300103, p. 3, Table 1, Entry 3, EXP_003] |\n| **N₂ (H2-free)** | 3 | **68 ± 7 wt%** | **10.4 ± 2.5 wt%** | [Brienza 2023, 10.1002/cssc.202300103, p. 3, Table 1, Entry 11, EXP_011] |\n| **N₂ (H2-free)** | 6 | **80 ± 2 wt%** | **12.4 ± 1.2 wt%** | [Brienza 2023, 10.1002/cssc.202300103, p. 3, Table 1, Entry",
+        "retrieved_chunks": [
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0041_table",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              9
+            ],
+            "canonical_section": "Results & Discussion",
+            "chunk_type": "table",
+            "table_labels": [
+              "Table 3"
+            ],
+            "score": 0.99472,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "Table 3. Biomass derivatives isolated in the solid and liquid fractions obtained for the H2-free RCF of wheat straw performed in the presence or in the absence of aqueous H3PO4.\n[Brienza 2023 | Table 3 p.9 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=200°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0013_table",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              3
+            ],
+            "canonical_section": "Results & Discussion",
+            "chunk_type": "table",
+            "table_labels": [],
+            "score": 0.97599,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "Table\n[Brienza 2023 | Results & Discussion p.3 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n| Entry | Experimental conditions / Gas | Experimental conditions / Pressure [bar] | Time [h] | Solid / Recovery [b] | Solid "
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0059_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              12
+            ],
+            "canonical_section": "Experimental Methods",
+            "chunk_type": "prose",
+            "table_labels": [],
+            "score": 1.0,
+            "retrieval_mode": "hybrid_rrf",
+            "text_preview": "[Brienza 2023 | Experimental Methods p.12 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C/200°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_027]\n[Experimental Section]\nIn this case, 0.01 g of 2-phenoxy-1-phenylethanol were introduced in the batch reactor, together with"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0052_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              11
+            ],
+            "canonical_section": "Results & Discussion",
+            "chunk_type": "prose",
+            "table_labels": [
+              "Table S2",
+              "Table S3",
+              "Table S4",
+              "Table 1"
+            ],
+            "score": 0.99781,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "[Brienza 2023 | Table S2, Table S3, Table S4, Table 1 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nTo inspect a possible en"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0007_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              2
+            ],
+            "canonical_section": "Introduction",
+            "chunk_type": "prose",
+            "table_labels": [],
+            "score": 0.9976,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "[Brienza 2023 | Figure 1 p.2 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Introduction]\n[46] Recently, we investigated the adoption of RCF for the valorization of wheat straw, which was found to lead to a moderately large yield of monop"
+          }
+        ],
+        "metrics": {
+          "retrieval_precision_at_k": 0.2,
+          "retrieval_recall_at_k": 1.0,
+          "retrieval_relevance": 0.6,
+          "context_preservation": 1.0,
+          "numerical_extraction_accuracy": 1.0,
+          "citation_accuracy": 1.0,
+          "faithfulness": 1.0,
+          "complete_experimental_context": 1.0,
+          "judge_notes": "Multi-paper 27-PDF eval (contextual)",
+          "deterministic_breakdown": {
+            "pr": {
+              "relevant_retrieved": 1,
+              "retrieved_k": 5,
+              "matched_targets": 1,
+              "total_targets": 1
+            },
+            "num": {
+              "numeric_hits": 8,
+              "numeric_total": 8,
+              "basis_hits": 1,
+              "basis_total": 1,
+              "not_reported_present": false
+            },
+            "ctx": {
+              "context_hits": 6,
+              "context_total": 6,
+              "missing_elements": []
+            }
+          }
+        },
+        "retrieval_latency_ms": 1195.0,
+        "rerank_latency_ms": 2754.0,
+        "generation_latency_ms": 28509.0,
+        "llm_provider": "nvidia_fallback",
+        "llm_model": "qwen/qwen4-35b-a3b",
+        "llm_cached": false,
+        "judge_cached": false,
+        "error": null
+      },
+      "comparison_note": "P@K +0.20 | R@K +1.00 | CtxPres +0.85"
     },
     {
       "question": {
@@ -387,7 +384,7 @@
       "conventional": {
         "question_id": "Q02",
         "system_name": "conventional_rag",
-        "answer": "## 1. Scope check: which retrieved sources actually concern sugarcane bagasse (SCB)\n\n| Source | Feedstock | In scope? |\n|---|---|---|\n| 2023_catal_today_upgradation_of_sugarcan_807d7d57 | Sugarcane bagasse (RCF) [2023_catal_today_upgradation_of_sugarcan_807d7d57 \\| 10.1016/j.cattod.2022.05.037 \\| p.1 \\| Abstract] | Yes |\n| 2022_fpt_integrating_bio_oil_and_carbohy_7de23692 | Sugarcane bagasse (catalytic fractionation / organosolv) [2022_fpt_integrating_bio_oil_and_carbohy_7de23692 \\| 10.1016/j.fuproc.2022.107208 \\| p.16 \\| Conclusions] | Yes |\n| 2020_green_chem_reductive_catalytic_frac_3b350a20 | Herbaceous feedstocks incl. sugarcane bagasse (RCF) [2020_green_chem_reductive_catalytic_frac_3b350a20 \\| 10.1039/d0gc02781b \\| p.6 \\| Table 2] | Yes (one row) |\n| r2022_acs_sust_echem_engg_reductive_cata_61dac432 | **Wheat straw**, not SCB [r2022_acs_sust_echem_engg_reductive_cata_61dac432 \\| 10.1021/acssuschemeng.2c02012 \\| p.2 \\| Introduction] | **No — excluded** (no SCB data in this chunk) |\n\n---\n\n## 2. Catalysts, temperatures and yields for SCB\n\n### 2.1 Hydrous Ru oxide catalysts (Catalysis Today)\n\n**Catalysts (reported):** hydrous ruthenium oxide deposited on carbon (**HRO@C**) and hydrous ruthenium oxide on HY-zeolite (**HRO@HYZ**), prepared and characterized by TGA, TPD, TPR, XRD, TEM, XPS, physisorption and chemisorption [2023_catal_today_upgradation_of_sugarcan_807d7d57 | 10.1016/j.cattod.2022.05.037 | p.1 | Abstract].\n\n**Temperature:** **Not Reported** in the retrieved chunk. The abstract states only that \"effects of catalyst acidity, reaction time, pressure, temperature, and solvent on the RCF of SCB have been investigated\" [2023_catal_today_upgradation_of_sugarcan_807d7d57 | 10.1016/j.cattod.2022.05.037 | p.1 | Abstract]; no numerical temperature, pressure, time or solvent value is given.\n\n**Reported performance values (experimental):**\n\n| Metric | HRO@C | HRO@HYZ | Yield/selectivity basis |\n|---|---|---|---|\n| Lignin-first delignification efficiency (LFDE) | 55.8 % | 81.2 % | **Not Reported** (basis of the LFDE % is not defined in the abstract) [2023_catal_today_upgradation_of_sugarcan_807d7d57 \\| 10.1",
+        "answer": "## 1. Direct sugarcane bagasse (SCB) results in the retrieved corpus\n\n### 1.1 RCF over Ru/C — 2020 Green Chem (herbaceous feedstock comparison)\n\n| Parameter | Reported value | Basis / note |\n|---|---|---|\n| Catalyst | Ru/C, 0.1 g per 1 g feedstock | Table footnote [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039/d0gc02781b | p.6 | Table 2, footnote a] |\n| Temperature | 250 °C | Table footnote [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039/d0gc02781b | p.6 | Table 2, footnote a] |\n| Other conditions | 20 mL methanol, 40 bar H₂, 15 h, 1 g feedstock | Table footnote [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039/d0gc02781b | p.6 | Table 2, footnote a] |\n| Monomer yield (SCB) | **33.7 ± 2.4 wt%** | **On lignin basis** (explicitly stated in footnote a) [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039/d0gc02781b | p.6 | Table 2] |\n| \"Monolignols / SG\" | 22.0 ± 0.2 | Selectivity column, see basis caveat below [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_catal_today_upgradation_of_sugarcan_807d7d57_chk_0004_prose",
@@ -484,7 +481,7 @@
               "numeric_total": 0,
               "basis_hits": 0,
               "basis_total": 0,
-              "not_reported_present": true
+              "not_reported_present": false
             },
             "ctx": {
               "context_hits": 1,
@@ -493,9 +490,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 371.0,
+        "retrieval_latency_ms": 373.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 20653.0,
+        "generation_latency_ms": 38638.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -505,7 +502,7 @@
       "contextual": {
         "question_id": "Q02",
         "system_name": "contextual_rag",
-        "answer": "# Sugarcane Bagasse (SCB) Valorization / RCF — Catalysts, Temperatures, Yields, and Yield Bases\n\n**Scope note:** The corpus contains a single primary source (Catalysis Today 2023, DOI 10.1016/j.cattod.2022.05.037) addressing SCB. All other numerical material in the chunks is either (a) generic literature context about RCF, or (b) a comparison study on a *different* biomass (Eucalyptus sawdust). These are separated below.\n\n---\n\n## 1. Catalysts explicitly reported for SCB RCF\n\n| Catalyst | Description | Source |\n|---|---|---|\n| **HRO@C** | Hydrous ruthenium oxide deposited on carbon | [Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production / Catal Today 2023, 10.1016/j.cattod.2022.05.037, p. 1, Abstract, EXP_ID Not Reported] |\n| **HRO@HYZ** | Hydrous ruthenium oxide deposited on HY zeolite | [Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production / Catal Today 2023, 10.1016/j.cattod.2022.05.037, p. 1, Abstract, EXP_ID Not Reported] |\n\nBoth catalysts were prepared and characterized by TGA, TPD, TPR, XRD, TEM, XPS, physisorption and chemisorption; solid residues after RCF were characterized by FT-IR, TGA, XRD and Fibertec [Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production / Catal Today 2023, 10.1016/j.cattod.2022.05.037, p. 1, Abstract, EXP_ID Not Reported].\n\n**Catalysts NOT applied to SCB in this corpus:** Pd/C, Pt/C, Rh/C, Ru/C and γ-Al₂O₃-supported systems appear only in the Introduction as a cited study (Renders et al. [4]) on **Eucalyptus sawdust**, not SCB [Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production / Catal Today 2023, 10.1016/j.cattod.2022.05.037, p. 2, Introduction, EXP_ID Not Reported].\n\n---\n\n## 2. Temperatures and reaction conditions\n\n**SCB-specific conditions (from the enriched chunk metadata, identical across all chunks of this paper):**\n- T = **200 °C**; P = **30 bar**; H₂ (hydrogen) atmosphere; reaction time = **Not Reported** [Upgradation of sugarcane bagasse lignin: Fractionation to cyclic alcohols production / Catal Today 2023, 10.1016/j.cattod.2022.05.037, p. 1, Abstract",
+        "answer": "Based on the provided structured experiment records and literature evidence chunks, the catalysts, temperatures, yields, and yield bases reported for sugarcane bagasse valorization and reductive catalytic fractionation (RCF) are detailed below.\n\n---\n\n### **Reported Experimental Values**\n\n*Note: The following experimental values are directly extracted from the corpus records.*\n\n* **EXP_003 (Table 1, Entry 3, p. 4):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $80\\text{ \\%}$; Oil Yield = Not Reported\n  * **Yield Basis:** mass of lignin (for products), mass of (cellulose+hemicellulose) (for furfural) [Table 1, Entry 3 (p.4), EXP_003]\n\n* **EXP_016 (Table 2, Entry 12, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $79.4\\text{ \\%}$; Oil Yield = $9\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 12 (p.7), EXP_016]\n\n* **EXP_001 (Table 1, Entry 1, p. 4):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $78\\text{ \\%}$; Oil Yield = Not Reported\n  * **Yield Basis:** mass of lignin (for products), mass of (cellulose+hemicellulose) (for furfural) [Table 1, Entry 1 (p.4), EXP_001]\n\n* **EXP_015 (Table 2, Entry 11, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $75.9\\text{ \\%}$; Oil Yield = $20\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 11 (p.7), EXP_015]\n\n* **EXP_014 (Table 2, Entry 10, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $72.5\\text{ \\%}$; Oil Yield = $18\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 10 (p.7), EXP_014]\n\n* **EXP_005 (Table 2, Entry 1, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $180.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $71\\text{ \\%}$; Oil Yield = $8\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 1 (p.7), EXP_005]\n\n* **EXP_013 (Table 2, Entry 9, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $70.2\\text{ \\%}$; Oil Yield = $16\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 9 (p.7), EXP_013]\n\n* **EXP_006 (Table 2, Entry 2, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $190.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $69.8\\text{ \\%}$; Oil Yield = $9\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 2 (p.7), EXP_006]\n\n* **EXP_007 (Table 2, Entry 3, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $69\\text{ \\%}$; Oil Yield = $11\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 3 (p.7), EXP_007]\n\n* **EXP_005 (Table 1, Entry 5, p. 4):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $62\\text{ \\%}$ (Total monomers); Oil Yield = Not Reported\n  * **Yield Basis:** mass of lignin [Table 1, Entry 5 (p.4), EXP_005]\n\n* **EXP_004 (Table 1, Entry 4, p. 4):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $200\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $61\\text{ \\%}$; Oil Yield = Not Reported\n  * **Yield Basis:** mass of lignin (for products), mass of (cellulose+hemicellulose) (for furfural) [Table 1, Entry 4 (p.4), EXP_004]\n\n* **EXP_008 (Table 2, Entry 4, p. 7):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $210.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $60.3\\text{ \\%}$; Oil Yield = $11.6\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 2, Entry 4 (p.7), EXP_008]\n\n* **EXP_008 (Table 3, Entry 1, p. 15):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $-250.0\\text{ }^\\circ\\text{C}$ *(Note: Negative sign recorded as-is in source table)*\n  * **Yields:** Monomer yield = $52.7\\text{ C}\\%$; Oil Yield = $21.3\\text{ wt}\\%$\n  * **Yield Basis:** Not Reported [Table 3, Entry 1 (p.15), EXP_008]\n\n* **EXP_001 (Table 1, Entry 1, p. 5):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $250.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $49.4\\text{ C}\\%$; Oil Yield = $24.4\\text{ wt}\\%$\n  * **Yield Basis:** Carbon yield (C %) for LDPM; wt % for DSO and WSO [Table 1, Entry 1 (p.5), EXP_001]\n\n* **EXP_002 (Table 2, Entry 1, p. 6) [H2-free atmosphere]:**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $230.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $49\\text{ \\%}$; Oil Yield = Not Reported\n  * **Yield Basis:** Not Reported [Table 2, Entry 1 (p.6), EXP_002]\n\n* **EXP_006 (Table 2, Entry 1, p. 6):**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $250.0\\text{ }^\\circ\\text{C}$\n  * **Yields:** Monomer yield = $45.8 \\pm 1.2\\text{ wt}\\%$; Oil Yield = Not Reported\n  * **Yield Basis:** On lignin basis [Table 2, Entry 1 (p.6), EXP_006]\n\n* **EXP_006 (Table 3, Entry 1, p. 6) [H2-free atmosphere]:**\n  * **Catalyst:** Not Reported\n  * **Temperature:** $230.0\\text{ }^\\circ\\text",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_catal_today_upgradation_of_sugarcan_807d7d57_chk_0007_prose",
@@ -609,11 +606,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 397.0,
-        "rerank_latency_ms": 1837.0,
-        "generation_latency_ms": 24566.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
+        "retrieval_latency_ms": 415.0,
+        "rerank_latency_ms": 1488.0,
+        "generation_latency_ms": 137263.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -652,7 +649,7 @@
       "conventional": {
         "question_id": "Q03",
         "system_name": "conventional_rag",
-        "answer": "## Corpus Coverage Statement\n\nThe retrieved corpus contains **only one** experimental study of a molybdenum-based (non-noble) catalyst: an **unsupported MoS₂** catalyst used for lignin-first depolymerization of **native corn stover** in methanol [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Abstract; p.2 | Introduction]. No other Mo-based systems (e.g., MoO₃, Mo₂C, sulfided NiMo/CoMo, MoS₂ supported on carbon) are experimentally evaluated in the retrieved chunks; these appear only as cited literature context.\n\n---\n\n## 1. Reported Experimental Performance — Unsupported MoS₂ / Native Corn Stover\n\n| Parameter | Reported value | Basis / condition | Citation |\n|---|---|---|---|\n| Catalyst | Unsupported (non-noble) MoS₂ | — | [p.1 | Abstract] |\n| Feedstock | Native corn stover (lignin-first biorefinery) | — | [p.9 | Conclusions] |\n| Solvent / medium | Supercritical methanol | — | [p.9 | Conclusions] |\n| Temperature | 250 °C | — | [p.9 | Conclusions; p.1 | Abstract] |\n| Phenolic monomer yield (with MoS₂) | **18.47%** | Basis (wt% on lignin vs. dry biomass) **Not Reported** in retrieved chunks | [p.9 | Conclusions] |\n| Phenolic monomer yield (baseline) | **6.65%** | Stated as the value \"enhanced from\"; the identity of the baseline condition (presumably catalyst-free) is **not explicitly stated** in the retrieved text — flagged as interpretive | [p.9 | Conclusions; p.1 | Abstract] |\n| Lignin degradation | **~75%** of lignin degraded | Basis **Not Reported** | [p.9 | Conclusions] |\n| Glucan retention | **>90%** glucan reserved in solid residues | On solid residue | [p.9 | Conclusions; p.1 | Abstract] |\n| Recyclability | **14.30%** phenolic monomer yield after the **fifth run** | Same 250 °C system; per-run values for runs 1–4 **Not Reported** | [p.9 | Conclusions; p.1 | Abstract] |\n| Initial H₂ pressure | **Not Reported** (listed only as an investigated variable) | — | [p.2 | Introduction] |\n| Catalyst dosage | **Not Reported** (listed only as an investigated variable) | — | [p.2 | Introduction] |\n| Reaction time | **Not Reported** (listed only as an investigated variable) | — | [p.2 | Introduction] |\n| Bio-oil / liquid product yield | **Not Reported** | — | [p.2 | Introduction] |\n| Monomer selectivity (% of oil), monomer distribution | **Not Reported** | — | — |\n| Leaching / Mo dissolution data | **Not Reported** | — | — |\n\n**Interpretive note (not an experimental value):** the 6.65% → 18.47% change is reported as an \"enhancement\" attributed to the MoS₂ catalyst [p.9 | Conclusions], but the retrieved chunks do not state the control condition explicitly, so the ~2.8-fold improvement should be treated as an inference from the phrasing rather than a directly quoted comparison.\n\n---\n\n## 2. Bond Cleavage and Product Slate (Qualitative)\n\n- Enhanced cleavage of **β-O-4, γ-ester, and benzyl ether** linkages was reported, attributed to depolymerization/delignification [p.9 | Conclusions; p.1 | Abstract].\n- Proposed pathway: depolymerization of **hydroxycinnamic acid moieties** (p-coumaric acid, ferulic acid) primarily yields phenolic monomers such as **4-ethylphenol** and **2-methoxy-4-ethylphenol**, as well as **methyl esters** [p.9 | Conclusions].\n- Analytical methods: **FT-IR** and **¹H-¹³C HSQC NMR** for liquid-product characterization [p.2 | Introduction; p.1 | Abstract].\n- Quantitative NMR integration values (e.g., mol% β-O-4 consumed) are **Not Reported** in the retrieved chunks.\n\n---\n\n## 3. Stated Rationale for Choosing MoS₂ (Author Argument, Not Measured Data)\n\n- MoS₂ is described as a **non-noble transition-metal sulfide** that can be **easily hydrothermally synthesized**, in contrast to the synthesis of supported NiMo or CoMo sulfides [p.2 | Introduction].\n- The **unsupported layered structure** is claimed to offer **more active sulfur vacancies at the slab edge** [p.2 | Introduction].\n- MoS₂ is stated to **tolerate common acids except strong oxidative acids** and to be capable of **hydrogenation (HYD), hydrodesulfurization (HDS), and hydrodeoxygenation (HDO)** — motivating its selection for a lignin-first process where acid co-catalysis is often required [p.2 | Introduction].\n- Motivation context: noble metals (Ru/C, Pd/C, Pt/C, Rh/C) are high-cost; Ni-based catalysts (Ni/Al₂O₃, Ni/C) face recyclability limitations; carbohydrate-pulp chem",
+        "answer": "## Scope of the retrieved corpus\n\nThe retrieved evidence base contains **only one** molybdenum-based study: an unsupported, non-noble **MoS₂** catalyst used in a \"lignin-first biorefinery\" (reductive catalytic fractionation-type) process on **native corn stover** in methanol [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction]. No other Mo-, MoS₂-, NiMo-, or CoMo-containing catalyst appears in the retrieved chunks; all other catalysts mentioned (Ru/C, Pd/C, Pt/C, Rh/C, Ni/C, Ni/Al₂O₃, Ni-modified MoS₂) are cited only as background literature, not as data from this corpus.\n\n---\n\n## 1. Reported experimental performance (single run set, single paper)\n\n| Parameter | Reported value | Basis / conditions | Citation |\n|---|---|---|---|\n| Phenolic monomer yield, with MoS₂ | **18.47%** | 250 °C, supercritical methanol, H₂ present (initial H₂ pressure value Not Reported) | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions] |\n| Phenolic monomer yield, reference case | **6.65%** | Same 250 °C condition; the identity of the 6.65% baseline (e.g., catalyst-free/blank run) is **not explicitly stated** in the retrieved chunks — flagged below | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions] |\n| Lignin degradation | **~75%** of lignin degraded | Native corn stover, MoS₂, 250 °C | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions] |\n| Glucan retention in solid residue | **>90%** glucan reserved | Solid residue after treatment | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions] |\n| Recyclability (5th run) | **14.30%** phenolic monomer yield | After the fifth reuse run | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions] |\n| Yield basis (wt% on dry biomass / on Klason lignin / on loaded lignin / on oil) | **Not Reported** in the retrieved chunks | — | — |\n| Monomer selectivity (% of monomers or % of lignin), oil/bio-oil yield, carbon balance, monomer distribution | **Not Reported** | — | — |\n| Catalyst dosage, reaction time, initial H₂ pressure values | Investigated as variables, but **numerical values Not Reported** in retrieved chunks | [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.2 | Introduction] |\n\n**Interpretive note (not a reported value):** the 6.65% → 18.47% change is described as an \"enhancement\" attributable to the MoS₂ catalyst [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions; p.1 | Introduction]. The retrieved text does not state whether 6.65% is a blank (no-catalyst) run, a different catalyst, or a different temperature; this must be treated as an unresolved baseline.\n\n---\n\n## 2. Bond-level and product selectivity (qualitative, as reported)\n\n- **Linkage cleavage enhanced:** β-O-4, γ-ester, and benzyl ether linkages, established by FT-IR and ¹H-¹³C HSQC-NMR characterization of the liquid products [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.9 | Conclusions; p.1 | Introduction].\n- **Proposed pathway (interpretive, author-proposed):** depolymerization of hydroxycinnamic acid moieties primarily produces phenolic monomers such as **4-ethylphenol** and **2-methoxy-4-ethylphenol**, as well as the corresponding",
         "retrieved_chunks": [
           {
             "chunk_id": "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae_chk_0045_prose",
@@ -757,9 +754,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 312.0,
+        "retrieval_latency_ms": 443.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 78511.0,
+        "generation_latency_ms": 38787.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -769,7 +766,7 @@
       "contextual": {
         "question_id": "Q03",
         "system_name": "contextual_rag",
-        "answer": "## Scope of the Evidence Base\n\n**Reported fact:** Within the provided corpus, only **one** study contains experimental data on a molybdenum-based (non-noble) catalyst for lignin depolymerization: *Lignin-first depolymerization of native corn stover with an unsupported MoS₂ catalyst* (Li et al. 2017, RSC Adv.). All other molybdenum-related content in the chunks (sulfided NiMo, CoMo, MoC₂, Ni-modified MoS₂) appears **only as cited literature in the Introduction**, with **no numerical data reported** in the provided evidence.\n\n---\n\n## 1. Reported Experimental Performance — Unsupported MoS₂, Native Corn Stover\n\n**Shared yield_basis for all yields below: wt% native corn stover lignin (ML)** — the basis is identical across the three values, so they are mutually comparable.\n\n| Quantity | Value | Citation |\n|---|---|---|\n| Phenolic monomer yield, baseline (catalyst condition not explicitly identified in the provided text) | **6.65%** | [Lignin-first depolymerization of native corn stover with an unsupported MoS₂ catalyst / Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported] |\n| Phenolic monomer yield, with MoS₂, 250 °C, supercritical methanol | **18.47%** | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported]; corroborated at [Li et al. 2017, 10.1039/C7RA11947J, p. 1, Table/Fig Not Reported, EXP_ID Not Reported] |\n| Lignin degraded (total) | **~75%** | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported] |\n| Glucan retained in solid residue | **>90%** | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported] |\n| Phenolic monomer yield after 5th reuse run | **14.30%** | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported]; corroborated at [Li et al. 2017, 10.1039/C7RA11947J, p. 1, Table/Fig Not Reported, EXP_ID Not Reported] |\n\n**Stated reaction conditions (from chunk metadata headers, all five chunks):** corn stover (native), MoS₂, autoclave (Zi… 100 mL), T = 250 °C, P = 3.0 MPa (initial H₂ pressure), H₂, t = 2 h [Li et al. 2017, 10.1039/C7RA11947J, p. 2, Table/Fig Not Reported, EXP_ID Not Reported].\n\n**Recyclability:** The catalyst \"still exhibited a relatively effective performance with 14.30% phenolic monomer yield after the fifth run\" [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Table/Fig Not Reported, EXP_ID Not Reported]. Both the",
+        "answer": "## 1. Corpus Coverage — What Is Actually Present\n\n**Critical structural flag:** No `[STRUCTURED METHODS CARD]` or `[STRUCTURED EXPERIMENT RECORDS]` blocks were supplied with this retrieval. All five evidence chunks are **prose-only** from a **single paper**, and every chunk carries `EXP_IDs = [Not Reported]`. Consequently:\n\n- **Only one MoS₂/molybdenum-based study exists in the retrieved corpus.**\n- **No per-run experimental records, no tables, no figures, no EXP_IDs** are available. Every citation below must therefore be made at the prose/section level with `EXP_ID Not Reported`.\n- Molybdenum chemistry appears **elsewhere only as literature citations** (sulfided NiMo, CoMo, MoC₂) with **no numerical data** in the retrieved text.\n\n---\n\n## 2. Reported Experimental Values (MoS₂, native corn stover)\n\nAll values below share a **single yield basis: wt% native corn stover lignin (ML)** — the basis is identical across all three yield figures, so they are directly comparable to one another.\n\n| Quantity | Reported value | Conditions | Yield basis | Citation |\n|---|---|---|---|---|\n| Phenolic monomer yield, **uncatalyzed (blank)** | **6.65%** | 250 °C, supercritical MeOH | wt% native corn stover lignin (ML) | [Lignin-first depolymerization of native corn stover with an unsupported MoS₂ catalyst / Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]; corroborated at p. 1, Abstract, EXP_ID Not Reported |\n| Phenolic monomer yield, **with MoS₂** | **18.47%** | 250 °C, supercritical MeOH | wt% native corn stover lignin (ML) | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]; corroborated p. 1, Abstract, EXP_ID Not Reported |\n| Lignin degraded / delignification extent | **~75%** (\"about 75%\") | 250 °C, supercritical MeOH | Not Reported (extent, not yield) | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]; p. 1, Abstract, EXP_ID Not Reported |\n| Glucan retained in solid residue | **>90%** | 250 °C, supercritical MeOH | wt% (carbohydrate retention) | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]; p. 1, Abstract, EXP_ID Not Reported |\n| Phenolic monomer yield, **5th reuse cycle** | **14.30%** | Recycle run 5 | wt% native corn stover lignin (ML) | [Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]; p. 1, Abstract, EXP_ID Not Reported |\n\n**Reaction conditions (as tagged in the chunk metadata):** T = 250 °C, P = 3.0 MPa (initial hydrogen pressure), t = 2 h, autoclave (100 mL), **H₂ atmosphere**, methanol solvent, supercritical at 250 °C.\n[Lignin-first depolymerization of native corn stover with an unsupported MoS₂ catalyst / Li et al. 2017, 10.1039/C7RA11947J, p. 9, Conclusions, EXP_ID Not Reported]\n\n> **",
         "retrieved_chunks": [
           {
             "chunk_id": "2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae_chk_0045_prose",
@@ -873,9 +870,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 341.0,
-        "rerank_latency_ms": 1503.0,
-        "generation_latency_ms": 33411.0,
+        "retrieval_latency_ms": 394.0,
+        "rerank_latency_ms": 1447.0,
+        "generation_latency_ms": 40167.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -925,7 +922,7 @@
       "conventional": {
         "question_id": "Q04",
         "system_name": "conventional_rag",
-        "answer": "## 1. Conditions check — important caveat before the numbers\n\n**What the retrieved Table 3 actually states:** the caption reads \"Biomass derivatives isolated in the solid and liquid fractions obtained for the H₂-free RCF of wheat straw performed in the presence or in the absence of aqueous H₃PO₄\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.9 | Table 3]. **The temperature, pressure, solvent, catalyst loading and H₃PO₄ loading are carried in footnote [a], which is NOT included in the retrieved chunk → \"Not Reported\" for the table itself.**\n\n**Corroborating condition statement (adjacent figure, same paper):** the companion experiment set described in Figure 9 is wheat straw RCF \"in the presence of aqueous H₃PO₄ (800 μL of 85% H",
+        "answer": "## Direct answer\n\nIn the H₂‑free RCF of wheat straw reported in Table 3 of Brienza et al., adding aqueous H₃PO₄ (800 µL of 85% H₃PO₄, final concentration 0.1 m in the reaction mixture) increases both the lignin oil yield and the phenolic monomer yield at every reaction time tested, and it strongly decreases the solid recovery [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.9 | Table 3; p.11 | Figure 9 caption].\n\n## Reported values (Table 3, H₂‑free RCF of wheat straw, ± with/without aqueous H₃PO₄)\n\n| Entry | Cocatalyst | Time [h] | Solid recovery [b] [wt%] | Solid, second column [%] | Lignin oil yield [c] [wt%] | Phenolic monomers [wt%] | C5, C6 derivatives yield [d] [wt%] |\n|---|---",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0051_figure_caption",
@@ -1025,7 +1022,7 @@
               "numeric_total": 8,
               "basis_hits": 0,
               "basis_total": 1,
-              "not_reported_present": true
+              "not_reported_present": false
             },
             "ctx": {
               "context_hits": 4,
@@ -1034,9 +1031,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 373.0,
+        "retrieval_latency_ms": 416.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 42020.0,
+        "generation_latency_ms": 42216.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -1046,8 +1043,67 @@
       "contextual": {
         "question_id": "Q04",
         "system_name": "contextual_rag",
-        "answer": "## Short answer\n\n**The numerical lignin‑oil and phenolic‑monomer yields for the ± aqueous H₃PO₄ comparison at 200 °C / methanol / 30 bar N₂ are NOT REPORTED in the supplied evidence.** The chunks contain only the *figure caption* and *experimental conditions* for that comparison, plus one qualitative statement about organic‑matter (OM) partitioning. In addition, the premise of the question (\"Table 3, Brienza 2023\") does not match the evidence: the only \"Table 3\" present belongs to a **different paper** (see Discrepancy flag below).\n\n---\n\n## 1. What the evidence actually contains for the queried condition (200 °C, MeOH, 30 bar N₂, ± H₃PO₄)\n\n**Reported experimental facts (no yield numbers given):**\n\n| Item | Value as reported | Citation |\n|---|---|---|\n| Biomass loading | 3 g milled wheat straw (native) | [Toward a Hydrogen-Free RCF of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 8, Figure S9, EXP_ID Not Reported] |\n| Solvent | 120 mL methanol | [Brienza 2023, 10.1002/cssc.202300103, p. 8, Figure S9, EXP_ID Not Reported] |\n| Temperature | 200 °C | [Brienza 2023, 10.1002/cssc.202300103, p. 8, Figure S9, EXP_ID Not Reported] |\n| Pressure / atmosphere | 30 bar N₂ (measured at room temperature) | [Brienza 2023, 10.1002/cssc.202300103, p. 11, Figure 9, EXP_ID Not Reported] |\n| Catalyst | 0.3 g Ru/C | [Brienza 2023, 10.1002/cssc.202300103, p. 11, Figure 9, EXP_ID Not Reported] |\n| Acid co-catalyst dose | 800 µL of 85% H₃PO₄ → final concentration 0.1 m in the reaction mixture | [Brienza 2023, 10.1002/cssc.202300103, p. 11, Figure 9, EXP_ID Not Reported] |\n| Time range | 0–6 h (\"various durations\") | [Brienza 2023, 10.1002/cssc.202300103, p. 8, Figure S9, EXP_ID Not Reported] |\n| Control | Blank = identical run without aqueous H₃PO₄ | [Brienza 2023, 10.1002/cssc.202300103, p. 8, Figure S9, EXP_ID Not Reported] |\n| Yield basis (monomers) | wt% acid-insoluble lignin (AIL) in the initial biomass | [Brienza 2023, 10.1002/cssc.202300103, p. 11, Figure 9, EXP_ID Not Reported] |\n| Yield basis (lignin oil / monomers, Fig. 9 & S9 context) | wt% AIL in initial biomass | [Brienza 2023, 10.1002/cssc.202300103, p. 11, Figure 9, EXP_ID Not Reported] |\n| **",
+        "answer": "## 1. Scope of the comparison (all runs are H2‑free)\n\nAll six Table 3 runs are wheat straw + 0.3 g Ru/C per 3 g milled biomass, 120 mL methanol, **T = 200 °C, 30 bar N₂** (N₂ ⇒ H2‑free per rule 3), t = 0/3/6 h, ± 800 µL of 85 % aqueous H₃PO₄ [Brienza 2023, 10.1002/cssc.202300103, p. 9, Table 3, EXP_022–EXP_027; methods p. 12]. No external H₂ run is included in this comparison.\n\n**Shared yield basis for both lignin oil and phenolic monomers in every row below: wt % acid‑insoluble lignin (AIL) contained in the initial biomass** [Brienza 2023, 10.1002/cssc.202300103, p. 9, Table 3, EXP_022–EXP_027]. Because the basis is identical for the ±H₃PO₄ pairs, direct comparison is valid.\n\n## 2. Reported values (paired, matched by time)\n\n| t (h) | + H₃PO₄: oil / monomers | − H₃PO₄: oil / monomers | EXP_IDs |\n|---|---|---|---|\n| 0 | 13 ± 1 wt% / 1.4 ± 0.2 wt% | 9 ± 1 wt% / 1.3 ± 0.1 wt% | EXP_022 / EXP_025 |\n| 3 | 67 ± 5 wt% / 15.9 ± 1.5 wt% | 36 ± 5 wt% / 10.2 ± 1.0 wt% | EXP_023 / EXP_026 |\n| 6 | 83 ± 8 wt% / 18.2 ± 1.6 wt% | 41 ± 4 wt% / 10.7 ± 1.0 wt% | EXP_024 / EXP_027 |\n\nSources: [Brienza 2023, 10.1002/cssc.202300103, p. 9, Table 3, Entry 1, EXP_022]; [Entry 4, EXP_025]; [Entry 2, EXP_023]; [Entry 5, EXP_026]; [Entry 3, EXP_024]; [Entry 6, EXP_027].\n\n## 3. Effect on lignin oil yield (reported values)\n\n- **3 h:** 67 ± 5 wt% with H₃PO₄ (EXP_023) vs 36",
         "retrieved_chunks": [
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0041_table",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              9
+            ],
+            "canonical_section": "Results & Discussion",
+            "chunk_type": "table",
+            "table_labels": [
+              "Table 3"
+            ],
+            "score": 0.05057,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "Table 3. Biomass derivatives isolated in the solid and liquid fractions obtained for the H2-free RCF of wheat straw performed in the presence or in the absence of aqueous H3PO4.\n[Brienza 2023 | Table 3 p.9 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=200°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0013_table",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              3
+            ],
+            "canonical_section": "Results & Discussion",
+            "chunk_type": "table",
+            "table_labels": [],
+            "score": 0.66667,
+            "retrieval_mode": "hybrid_rrf",
+            "text_preview": "Table\n[Brienza 2023 | Results & Discussion p.3 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n| Entry | Experimental conditions / Gas | Experimental conditions / Pressure [bar] | Time [h] | Solid / Recovery [b] | Solid "
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0059_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              12
+            ],
+            "canonical_section": "Experimental Methods",
+            "chunk_type": "prose",
+            "table_labels": [],
+            "score": 0.83333,
+            "retrieval_mode": "hybrid_rrf",
+            "text_preview": "[Brienza 2023 | Experimental Methods p.12 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C/200°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_027]\n[Experimental Section]\nIn this case, 0.01 g of 2-phenoxy-1-phenylethanol were introduced in the batch reactor, together with"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0056_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              11,
+              12
+            ],
+            "canonical_section": "Conclusions",
+            "chunk_type": "prose",
+            "table_labels": [],
+            "score": 0.92842,
+            "retrieval_mode": "hybrid_rrf+flashrank",
+            "text_preview": "[Brienza 2023 | Conclusions pp.11-12 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Conclusions]\nThe adoption of a lower treatment temperature of 200°C in combination with aqueous H3PO4 was shown to be a convenient way to overcome such li"
+          },
           {
             "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0052_prose",
             "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
@@ -1063,114 +1119,52 @@
               "Table S4",
               "Table 1"
             ],
-            "score": 0.87188,
+            "score": 0.89461,
             "retrieval_mode": "hybrid_rrf+flashrank",
             "text_preview": "[Brienza 2023 | Table S2, Table S3, Table S4, Table 1 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nTo inspect a possible en"
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0051_figure_caption",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              11
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "figure_caption",
-            "table_labels": [],
-            "score": 0.84791,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 9 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nFigure 9. Yield of phenolic monomers as determined by GC analysis of the "
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0046_figure_caption",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              10
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "figure_caption",
-            "table_labels": [],
-            "score": 0.7505,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 8 p.10 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nFigure 8. GPC chromatograms showing the MWD of the components of lignin o"
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0037_prose",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              8
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "prose",
-            "table_labels": [],
-            "score": 0.70722,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure S9 p.8 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nTo overcome the limitations imposed by the extensive decomposition of pol"
-          },
-          {
-            "chunk_id": "r2022_acs_sust_echem_engg_reductive_cata_61dac432_chk_0047_prose",
-            "paper_id": "r2022_acs_sust_echem_engg_reductive_cata_61dac432",
-            "doi": "10.1021/acssuschemeng.2c02012",
-            "page_numbers": [
-              9
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "prose",
-            "table_labels": [
-              "Table 3",
-              "Table S5"
-            ],
-            "score": 0.69814,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[R2022 Acs 2022 | Table 3, Table S5 p.9 | Wheat straw (native) | Ru/C (Parr batch re… 300 mL) | T=200 °C/250 °C, P=30 bar, H2, t=0 e…/3 h/6 h | wt% initial AIL | EXP_013-EXP_018]\n[■ RESULTS AND DISCUSSION]\nOverall, the adoption of a mild operating temperature of 200 °C was found to yield a processable pulp in high yiel"
           }
         ],
         "metrics": {
-          "retrieval_precision_at_k": 0.0,
-          "retrieval_recall_at_k": 0.0,
-          "retrieval_relevance": 0.0,
-          "context_preservation": 0.525,
-          "numerical_extraction_accuracy": 0.2941,
-          "citation_accuracy": 1.0,
-          "faithfulness": 0.6823,
-          "complete_experimental_context": 0.5,
+          "retrieval_precision_at_k": 0.2,
+          "retrieval_recall_at_k": 1.0,
+          "retrieval_relevance": 0.6,
+          "context_preservation": 1.0,
+          "numerical_extraction_accuracy": 0.7059,
+          "citation_accuracy": 0.375,
+          "faithfulness": 0.6489,
+          "complete_experimental_context": 1.0,
           "judge_notes": "Multi-paper 27-PDF eval (contextual)",
           "deterministic_breakdown": {
             "pr": {
-              "relevant_retrieved": 0,
+              "relevant_retrieved": 1,
               "retrieved_k": 5,
-              "matched_targets": 0,
+              "matched_targets": 1,
               "total_targets": 1
             },
             "num": {
-              "numeric_hits": 0,
+              "numeric_hits": 8,
               "numeric_total": 8,
-              "basis_hits": 1,
+              "basis_hits": 0,
               "basis_total": 1,
-              "not_reported_present": true
+              "not_reported_present": false
             },
             "ctx": {
-              "context_hits": 2,
+              "context_hits": 4,
               "context_total": 4,
-              "missing_elements": [
-                "18.2",
-                "10.7"
-              ]
+              "missing_elements": []
             }
           }
         },
-        "retrieval_latency_ms": 401.0,
-        "rerank_latency_ms": 1533.0,
-        "generation_latency_ms": 31442.0,
+        "retrieval_latency_ms": 482.0,
+        "rerank_latency_ms": 1458.0,
+        "generation_latency_ms": 38365.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
       },
-      "comparison_note": "P@K -0.20 | R@K -1.00 | CtxPres -0.17"
+      "comparison_note": "P@K +0.00 | R@K +0.00 | CtxPres +0.30"
     },
     {
       "question": {
@@ -1212,7 +1206,7 @@
       "conventional": {
         "question_id": "Q05",
         "system_name": "conventional_rag",
-        "answer": "## Scope Caveat (read first)\n\n**No biphasic H₂-free RCF study is present in the retrieved chunks.** None of the five retrieved passages describes a biphasic (aqueous/organic or two-liquid-phase) reactor configuration, a phase-separation step, or a biphasic solvent ratio. The only H₂-free primary dataset in the corpus is the poplar study in *2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797*, and the only hydrogen-donor-solvent material is the wheat straw study in *2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea* plus secondary citations of other groups' work. Any biphasic comparison is therefore **Not Reported** in this corpus.\n\n---\n\n## 1. Study A — H₂-free RCF without an exogenous hydrogen-donor solvent (poplar)\n\n**Paper:** 2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b\n\n**Process concept / motivation (techno-economic):** An H₂-free RCF process (run without added H₂ gas) enables lower reactor operating pressure and was estimated to give a **32% lower minimum RCF oil selling price** versus a base case using methanol as solvent with external H₂ gas [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | 10.1",
+        "answer": "Based on the provided literature, here is a comparison of H2-free Reductive Catalytic Fractionation (RCF) strategies, specifically drawing from studies on biphasic/alternative systems and hydrogen-donor solvent approaches:\n\n### **1. Economic and Operational Motivations for H2-free RCF**\n* Employing an H2-free RCF process enables lower reactor operating pressures, which is estimated to lower the minimum RCF oil selling price by 32% compared to a base case using methanol as a solvent with external H2 gas [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.1 | Introduction].\n\n### **2. Hydrogen-Donor Solvent and Alternative H2-Free Strategies**\n* **Woody Biomass (Birch & Poplar):** Sels et al. reported high monomer yields for Ru/C and Pd/C-catalyzed hydrogenolysis of birch in methanol at 250 °C under both N2 and H2 atmospheres, noting solvent reforming as the purported hydrogen source [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.1 | Introduction]. When using Pd/C under H2-free conditions, ethyl-substituted monomers (formed from C–C bond hydrogenolysis) predominated, contrasting with propanol monomers formed in reactions with H2 [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.1 | Introduction]. \n* **Poplar Sawdust:** Ren et al. proposed RCF carried out under atmospheric pressure without hydrogen gas using ethane-1,2-diol as a hydrogen-donor solvent [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction]. \n* **Corn Stover:** Shen et al. explored RCF over cobalt-supported catalysts without external H2 using a mixture of isopropanol, water, and formic acid as a hydrogen-donor solvent [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction]. Under optimized conditions, they obtained a moderately high monophenolic yield of **$\\approx$25 wt% of initial lignin**, while hemicellulose and cellulose were hydrolyzed to furfural and furfuryl alcohol [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction].\n* **Hemp Hurd:** The adoption of formic acid as a hydrogen donor yielded **$\\approx$40 wt% of initial lignin** in phenolic monomers [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction].\n* **Wheat Straw:** Brienza et al. investigated low-boiling alcohols as hydrogen-donor solvents for catalytic hydrogenolysis and hydrogenation of wheat straw lignin in the absence of H2, alongside acid co-catalysts to enhance extraction under mild conditions [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction]. *(Note: For comparison, reactions of wheat straw performed with hydrogen gas yielded $\\approx$25 wt% of initial lignin as monophenolic compounds) [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | DOI: 10.1002/cssc.202300103 | p.2 | Introduction].*\n\n### **3. Detailed Kinetic and Catalyst Performance Comparison (Poplar / Ru/C System)**\nIn a direct time-course comparison using poplar with 5 wt% Ru/C (low catalyst loading of 50 mg per g poplar):\n* **Lignin Oil & Extraction:** Nearly identical lignin oil yields were obtained regardless of the presence or absence of H2 [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.3 | Table S3 | p.3-4 | Results & Discussion]. Greater than 60% of eventual delignification occurred by the first hour at reaction temperature in both conditions [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.4 | Results & Discussion].\n* **Monomer Yields:** Reactions with 30 bar H2 achieved higher monomer yields than H2-free reactions at each time point, reaching **27.0 $\\pm$ 0.3%** after 6 hours compared to **18.6 $\\pm$ 0.3%** for H2-free reactions [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.4 | Results & Discussion]. The lower H2-free yield stems from a reduced rate of stabilization relative to condensation because adequate hydrogen is unavailable with this specific catalyst and solvent system [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.4 | Results & Discussion].\n* **Byproducts and Intermediates:** \n  * Selectivity to *p*-hydroxybenzoic acid (pHBA) at 1 hour was higher in H2-free reactions (**56 $\\pm$ 8%**) compared to reactions with H2 (**27 $\\pm$ 5%**); by 3 hours, little pHBA was measured in either case [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.3 | Table S3]. \n  * Gas generation in the H2-free reactor headspace after 6 hours reached **7.1 $\\pm$ 0.2 mmol of H2**, **3.86 $\\pm$ 0.03 mmol of CO**, and **0.31 $\\pm$ 0.02 mmol of CO2** (noting that 30 bar H2 at room temperature is about 55 mmol) [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.3 | Table S3].\n* **Alternative Metals (H2-free vs. 30 bar H2):** When evaluating 3-hour batch reactions across 5 wt% metal loadings on carbon (Ni/C, Pd/C, Pt/C, and Ru/C), Pt/C and Pd/C achieved the highest yields with H2 loaded (**28 $\\pm$ 2%** and **30 $\\pm$ 1%**, respectively), whereas Ru/C and Ni/C yielded **23.0 $\\pm$ 0.8%** and **19.9 $\\pm$ 0.5%** [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re00275b | p.4 | Results & Discussion]. *(Note: Exact numerical monomer yields for Ni/C, Pd/C, and Pt/C under exclusively H2-free metal screening are Not Reported beyond the general trends detailed for Ru/C and the hypothesis that other metals differ based on hydrogen generation ability [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | DOI: 10.1039/d2re",
         "retrieved_chunks": [
           {
             "chunk_id": "2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797_chk_0005_prose",
@@ -1293,8 +1287,8 @@
           "retrieval_relevance": 0.0,
           "context_preservation": 0.45,
           "numerical_extraction_accuracy": 1.0,
-          "citation_accuracy": 0.0,
-          "faithfulness": 0.65,
+          "citation_accuracy": 1.0,
+          "faithfulness": 1.0,
           "complete_experimental_context": 1.0,
           "judge_notes": "Multi-paper 27-PDF eval (conventional)",
           "deterministic_breakdown": {
@@ -1318,11 +1312,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 308.0,
+        "retrieval_latency_ms": 307.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 21603.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
+        "generation_latency_ms": 144370.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -1330,7 +1324,7 @@
       "contextual": {
         "question_id": "Q05",
         "system_name": "contextual_rag",
-        "answer": "# H2‑Free RCF Strategies: Cross‑Study Comparison\n\n## 0. Corpus Coverage Flag (read first)\n\n**No \"biphasic H2‑free\" study is present in the supplied evidence chunks.** The five chunks derive from only two primary sources:\n\n| Source | Feedstock | Role in corpus |\n|---|---|---|\n| *Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen‑free reductive catalytic fractionation*, Rsc Rce 2022, DOI 10.1039/d2re00275b (Evidence 1, 2, 3, 5) | Poplar sawdust (native) | H2‑free vs. 30 bar H2; catalyst screening; methanol as H‑donor |\n| *Toward a Hydrogen‑Free Reductive Catalytic Fractionation of Wheat Straw Biomass*, Brienza 2023, DOI 10.1002/cssc.202300103 (Evidence 4) | Wheat straw (native) | Low‑boiling alcohols as H‑donor solvents; acid co‑catalyst |\n\nAny biphasic (aqueous/co‑solvent) H2‑free dataset is **Not Reported** in the provided evidence and is therefore excluded from all comparisons below.\n\n---\n\n## 1. Reported Experimental Values — Poplar, H2‑free vs. external H2\n\n**Yield basis for all poplar values:** \"mass basis like poplar RCF yields\" [Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen‑free reductive catalytic fractionation / Rsc Rce 2022, 10.1039/d2re00275b, p. 4, Fig. 1A, EXP_ID Not Reported]. *Caveat: the chunk does not explicitly state whether the denominator is total biomass mass or biomass lignin content — flagged as ambiguous.*\n\n| Condition | Monomer yield | Time | Basis |\n|---|---|---|---|\n| 30 bar H2 | 27.0 ± 0.3 % | 6 h | mass basis like poplar RCF yields [Rsc Rce 2022, 10.1039/d2re00275b, p.",
+        "answer": "Based on the provided structured experiment records and evidence chunks, here is the comparison of H2-free RCF strategies across the biphasic H2-free study and hydrogen-donor solvent studies.\n\n---\n\n### **1. Reported Experimental Values (H2-Free vs. External H2 / Hydrogen-Donor Solvents)**\n\nIn accordance with the instruction to treat `N2`, `Ar`, `He`, and `autogenous` atmospheres as **H2-free** and to exclude external `H2` gas runs for H2-free comparisons, the relevant entries are:\n\n*   **Biphasic / Alcohol-Water & Hydrogen-Donor Solvent Studies (H2-Free Runs):**\n    *   **EXP_003**: $i\\text{PrOH/H}_2\\text{O}$ (4.5/0.3 mL) at $200\\text{ }^\\circ\\text{C}$, $t = 0.5\\text{ h}$ (Gas: Not Reported): Monomer Yield = **80 %** (*Yield Basis*: mass of lignin for products, mass of (cellulose+hemicellulose) for furfural) [Table 1, Entry 3 (p.4), EXP_003].\n    *   **EXP_001**: $\\text{EtOH/H}_2\\text{O}$ (4.5/0.3 mL) at $200\\text{ }^\\circ\\text{C}$, $t = 0.5\\text{ h}$ (Gas: Not Reported): Monomer Yield = **78 %** (*Yield Basis*: mass of lignin for products, mass of (cellulose+hemicellulose) for furfural) [Table 1, Entry 1 (p.4), EXP_001].\n    *   **EXP_005**: $\\text{EtOH/H}_2\\text{O/xylose}$ (4.5/0.3/10) at $200\\text{ }^\\circ\\text{C}$, $t = 0.5\\text{ h}$ (Gas: Not Reported): Monomer Yield = **62 % (Total monomers)** (*Yield Basis*: mass of lignin) [Table 2, Entry 5 (p.4), EXP_005].\n    *   **EXP_004**: $\\text{EtOH/H}_2\\text{O}$ (4.5/0.3 mL) at $200\\text{ }^\\circ\\text{C}$, $t = 0.5\\text{ h}$ (Gas: Not Reported): Monomer Yield = **61 %** (*Yield Basis*: mass of lignin for products, mass of (cellulose+hemicellulose) for furfural) [Table 1, Entry 4 (p.4), EXP_004].\n    *   **EXP_002**: $\\text{methanol/water}$ at $230.0\\text{ }^\\circ\\text{C}$, $30\\text{ bar N}_2$ at room temperature, $t = 3.0\\text{ h}$: Monomer Yield = **49 %** (*Yield Basis*: Not Reported; Oil Yield: Not Reported) [Table 2, Entry 1 (p.6), EXP_002].\n    *   **EXP_006**: $\\text{methanol/water}$ at $230.0\\text{ }^\\circ\\text{C}$, $30\\text{ bar N}_2$ at room temperature, $t = 3.0\\text{ h}$: Monomer Yield = **45 %** (*Yield Basis*: Not Reported; Oil Yield: Not Reported) [Table 3, Entry 1 (p.7), EXP_006].\n    *   **EXP_003**: $\\text{methanol/water}$ at $230.0\\text{ }^\\circ\\text{C}$, $30\\text{ bar N}_2$ at room temperature, $t = 3.0\\text{ h}$: Monomer Yield = **43 %** (*Yield Basis*: Not Reported) [Table 2, Entry 2 (p.6), EXP_003].\n\n*   *Note on external $\\text{H}_2$ baseline comparisons provided in text/tables:* Reactions utilizing external $\\text{H}_2$ gas (such as EXP_016, EXP_015, EXP_014, EXP_005 through EXP_008 in Table 2 of the second set, and prose references where poplar RCF under $30\\text{ bar H}_2$ achieved $27.0 \\pm 0.3\\%$ monomer yield versus $18.6 \\pm 0.3\\%$ for H2-free reactions) are excluded from the H2-free superlative winner pool per instructions.\n\n---\n\n### **2. Interpretive Commentary & Mechanistic Insights**\n\n*   **Role of Hydrogen Donors and Solvents:** \n    *   Low-boiling alcohols (such as methanol, ethanol, and isopropanol) or alcohol-water mixtures serve as alternative hydrogen-donor solvents for catalytic hydrogenolysis and hydrogenation in the absence of external $\\text{H}_2$ [Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen-free reductive catalytic fractionation / Rsc Rce 2022, 10.1039/d2re00275b, pp. 1-4, Evidence 1, 2, 5; Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass** / Brienza 2023, 10.1002/cssc.202300103, p. 2, Evidence 4]. \n    *   Solvent reforming (e.g., methanol reforming) has been purported as a source of hydrogen gas, though complete reforming to $\\text{H}_2$ gas may be unnecessary, and lignin itself can potentially act as a hydrogen donor [Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen-free reductive catalytic fractionation / Rsc Rce 2022, 10.1002/d2re00275b, pp. 1-4, Evidence 2, 5].\n*   **Catalyst Selectivity Differences (H2-Free vs. H2-Present):**\n    *   The absence of external $\\text{H}_2$ alters stabilization pathways. For instance, Ru/C and Ni/C primarily perform hydrodeoxygenation (HDO) to form propenyl/propyl products, whereas H2-free reactions with Pd/C and Pt/C favor the formation of ethyl products via C–C bond hydrogenolysis (with ethyl product selectivities reaching $48 \\pm 3\\%$ for Pd/C and $14.8 \\pm 0.2\\%$ for Pt/C) [Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen-free reductive catalytic fractionation / Rsc Rce 2022, 10.1002/d2re00275b, pp. 1-4, Evidence 1, 2].\n    *   H2-free conditions generally exhibit a lower rate of stabilization relative to condensation because adequate hydrogen is not instantly available on the catalyst surface [Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen-free reductive catalytic fractionation / Rsc Rce 2022, 10.1002/d2re00275b, p. 4, Evidence 1].\n\n---\n\n### **3. Discrepancies and Missing Data Flags**\n*   **Yield Bases:** Several entries (e.g., EXP_002, EXP_006, and EXP_003 under $\\text{N}_2$ atmospheres) report monomer yields without specifying the yield basis (\"Not Reported\") [Table 2, Entry 1 (p.6), EXP_002; Table 3, Entry 1 (p.7), EXP_006; Table 2, Entry 2 (p.6), EXP_003]. Direct quantitative comparisons between these and entries utilizing explicit bases (such as mass of lignin or carbon yield) cannot be rigorously performed without standardizing the basis.\n*   **Process Parameters:** Gas pressures and specific reaction times are occasionally denoted as \"Not Reported\" or qualitative (e.g., autogenous/He/N2 without explicit initial cold pressures in certain text summaries).",
         "retrieved_chunks": [
           {
             "chunk_id": "2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797_chk_0018_prose",
@@ -1435,11 +1429,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 348.0,
-        "rerank_latency_ms": 1471.0,
-        "generation_latency_ms": 20678.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
+        "retrieval_latency_ms": 380.0,
+        "rerank_latency_ms": 1417.0,
+        "generation_latency_ms": 138038.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -1486,7 +1480,7 @@
       "conventional": {
         "question_id": "Q06",
         "system_name": "conventional_rag",
-        "answer": "## 1. Verification of the stated reaction conditions — FLAG\n\nThe retrieved Table 2 chunk contains only two condition columns: \"Experimental conditions [a] / Solvent\" and \"Experimental conditions [a] / Time [h]\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2]. **Footnote [a], which would define the gas pressure, temperature, catalyst loading and reactor conditions, is not included in the retrieved chunk.**\n\n- **30 bar N₂: Not Reported** in the retrieved source.\n- **250 °C: Not Reported** in the retrieved source.\n- The only pressure reference in the retrieved prose is \"an initial H₂ pressure of 30 bar (Table 1, entry 3)\" — this is **H₂, not N₂, and belongs to Table 1, not Table 2** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.7 | Results and Discussion > Using the solvent as a hydrogen donor]. It must not be transferred to Table 2.\n\nTherefore the 6 h rows below can be mapped to solvents, but the attribution to \"30 bar N₂, 250 °C\" **cannot be confirmed from the retrieved text**.\n\n## 2. Strict solvent → oil / phenolic monomer mapping, 6 h entries only\n\n| Entry | Solvent | Time [h] | Liquid Yield Oil [wt%] | Phenolic monomers [wt%] |\n|---|---|---|---|---|\n| 3 | MeOH | 6 | 80 ± 2 | 12.4 ± 1.2 |\n| 6 | EtOH | 6 | 124 ± 4 | 19.9 ± 1.",
+        "answer": "## 1. Critical caveat on the stated reaction conditions\n\nThe retrieved chunk of Brienza 2023 Table 2 does **not** contain the experimental-conditions footnote [a]; the column is labelled only \"Experimental conditions [a] / Solvent\" and \"Experimental conditions [a] / Time [h]\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2].\n\n- **Temperature (250 °C): Not Reported** in the retrieved chunks.\n- **30 bar N₂: Not Reported.** The only \"30 bar\" appearing in the retrieved text refers to an **initial H₂ pressure of 30 bar in Table 1, entry 3**, i.e. a *different* table and a *different* gas [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.7 | Results and Discussion > Using the solvent as a hydrogen donor]. This must not be transferred to Table 2.\n- The table is described only as \"RCF of wheat straw performed with different alcoholic solvents\" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2].\n\nTherefore the mapping below is given for the **6 h time point of each solvent as reported**, with the caveat that the 250 °C / 30 bar N₂ conditions cannot be verified from the retrieved source.\n\n## 2. Strict one-to-one solvent → oil / monomer mapping (6 h entries only)\n\n| Solvent | Entry | Time [h] | Liquid yield – Oil [wt%] | Phenolic monomers [wt%] | Solid recovery C5 [wt%] | Solid recovery C6 [wt%] | C5, C6 derivatives [wt%] |\n|---|---|---|---|---|---|---|---|\n| MeOH | 3 | 6 | 80 ± 2 | 12.4 ± 1.2 | 26 ± 2 | 44 ± 2 | 3.9 ± 0.3 |\n| EtOH | 6 | 6 | 124 ± 4 | 19.9 ± 1.5 | 35 ± 4 | 46 ± 1 | 4.0 ± 0.3 |\n| iPrOH | 9 | 6 | 77 ± 4 | 14.4 ± 1.5 | 36 ± 4 | 44 ± 1 | 3.7 ± 0.3 |\n\nAll values as reported in [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2].\n\n**Data-extraction flag:** in the retrieved table the \"±\" symbol was lost in encoding (e.g. \"802\", \"12.41.2\", \"262\"). The values above are read as",
         "retrieved_chunks": [
           {
             "chunk_id": "2019_acs_sust_chem_and_engg_fragmentatio_7fe62412_chk_0008_table",
@@ -1572,9 +1566,9 @@
           "retrieval_recall_at_k": 1.0,
           "retrieval_relevance": 0.6,
           "context_preservation": 0.7,
-          "numerical_extraction_accuracy": 0.4706,
+          "numerical_extraction_accuracy": 0.7059,
           "citation_accuracy": 1.0,
-          "faithfulness": 0.7618,
+          "faithfulness": 0.8677,
           "complete_experimental_context": 1.0,
           "judge_notes": "Multi-paper 27-PDF eval (conventional)",
           "deterministic_breakdown": {
@@ -1585,7 +1579,7 @@
               "total_targets": 1
             },
             "num": {
-              "numeric_hits": 4,
+              "numeric_hits": 6,
               "numeric_total": 6,
               "basis_hits": 0,
               "basis_total": 1,
@@ -1598,9 +1592,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 381.0,
+        "retrieval_latency_ms": 389.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 29945.0,
+        "generation_latency_ms": 22733.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -1610,7 +1604,7 @@
       "contextual": {
         "question_id": "Q06",
         "system_name": "contextual_rag",
-        "answer": "**Mapping of solvents to oil and phenolic monomer yields at 30 bar N₂, 250 °C, 6 h (Table 2, Brienza 2023)**  \n\n| Solvent | Oil yield (wt % of initial acid‑insoluble lignin) | Phenolic monomer yield (wt % of initial acid‑insoluble lignin) | Yield basis | EXP_ID |\n|---------|---------------------------------------------------|---------------------------------------------------------------|-------------|--------|\n| MeOH    | 80 ± 2                                            | 12.4 ± 1.2                                                    | wt % acid‑insoluble lignin in initial biomass (lignin oil and phenolic monomers) | 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_015 |\n| EtOH    | 124 ± 4                                           | 19.9 ± 1.5                                                    | wt % acid‑insoluble lignin in initial biomass (lignin oil and phenolic monomers) | 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_018 |\n| iPrOH   | 77 ± 4                                            | 14.4 ± 1.5                                                    | wt % acid‑insoluble lignin in initial biomass (lignin oil and phenolic monomers) | 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_021 |\n\n**Citations**  \n- MeOH (6 h): [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_015]  \n- EtOH (6 h): [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_018]  \n- iPrOH (6 h): [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, 2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_EXP_021]  \n\n**Notes**  \n- All yields are reported on the same basis: weight percent of acid‑insoluble lignin (AIL) in the initial biomass.  \n- No additional interpretation or comparison is provided beyond the reported values.",
+        "answer": "## Direct Answer — Table 2, 30 bar N₂ (H₂-free), 250 °C, 6 h\n\nAll three runs below are **H₂-free** (atmosphere = N₂ at 30 bar, per the Table 2 header \"T=250 °C, P=30 bar, N₂, t=0 h/3 h/6 h\" [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, EXP_013–EXP_021]). No external H₂ is used in any of them.\n\n**Shared yield basis for all oil and phenolic monomer values below: wt% acid-insoluble lignin (AIL) contained in the initial biomass** — i.e., the basis is *identical* across MeOH, EtOH, and iPrOH, so the three values are directly comparable without normalization caveats [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, EXP_013–EXP_021].\n\n| Solvent (120 mL) | t (h) | Oil yield (wt% initial AIL) | Phenolic monomer yield (wt% initial AIL) | EXP_ID |\n|---|---|---|---|---|\n| **MeOH** | 6 | **80 ± 2** | **12.4 ± 1.2** | EXP_015 |\n| **EtOH** | 6 | **124 ± 4** | **19.9 ± 1.5** | EXP_018 |\n| **iPrOH** | 6 | **77 ± 4** | **14.4 ± 1.5** | EXP_021 |\n\nInline source mapping (one per run, never merged):\n\n- **MeOH, 6 h:** Oil 80 ± 2 wt%; monomers 12.4 ± 1.2 wt% [Toward a Hydrogen-Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 3, EXP_015]\n- **EtOH, 6 h:** Oil 124 ± 4 wt%; monomers 19.9 ± 1.5 wt% [Toward a Hydrogen-Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 6, EXP_018]\n- **iPrOH, 6 h:** Oil 77 ± 4 wt%; monomers 14.4 ± 1.5 wt% [Toward a Hydrogen-Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 9, EXP_021]\n\n---\n\n## Supporting context — same Table 2 series, other time points (each run cited separately)\n\nThese are **separate experimental runs**, not replicates of the 6 h entries.\n\n**MeOH (30 bar N₂, 250 °C):**\n- 0 h: oil 34 ± 5 wt%; monomers 8.6 ± 1.1 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 1, EXP_013]\n- 3 h: oil 68 ± 7 wt%; monomers 10.4 ± 2.5 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 2, EXP_014]\n- 6 h: oil 80 ± 2 wt%; monomers 12.4 ± 1.2 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 3, EXP_015]\n\n**EtOH (30 bar N₂, 250 °C):**\n- 0 h: oil 35 ± 3 wt%; monomers 10.8 ± 0.8 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 4, EXP_016]\n- 3 h: oil 86 ± 7 wt%; monomers 17.8 ± 2.3 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 5, EXP_017]\n- 6 h: oil 124 ± 4 wt%; monomers 19.9 ± 1.5 wt% [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, Entry 6, EXP_018]\n\n**iPrOH (30 bar N₂, 250 °C):**\n- 0 h: oil 18 ± 4 wt%; monomers",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0028_table",
@@ -1624,89 +1618,84 @@
             "table_labels": [
               "Table 2"
             ],
-            "score": 0.81616,
+            "score": 0.79441,
             "retrieval_mode": "hybrid_rrf+flashrank",
             "text_preview": "Table 2. Biomass derivatives isolated in the solid and liquid fractions obtained for the RCF of wheat straw performed with different alcoholic solvents.\n[Brienza 2023 | Table 2 p.6 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_013-EXP_021]\n|"
           },
           {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0052_prose",
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0013_table",
             "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
             "doi": "10.1002/cssc.202300103",
             "page_numbers": [
-              11
+              3
             ],
             "canonical_section": "Results & Discussion",
-            "chunk_type": "prose",
-            "table_labels": [
-              "Table S2",
-              "Table S3",
-              "Table S4",
-              "Table 1"
-            ],
-            "score": 0.81251,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Table S2, Table S3, Table S4, Table 1 p.11 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n[Results and Discussion > Hydrogen-free RCF at mild temperature with an acid cocatalyst]\nTo inspect a possible en"
+            "chunk_type": "table",
+            "table_labels": [],
+            "score": 0.66667,
+            "retrieval_mode": "hybrid_rrf",
+            "text_preview": "Table\n[Brienza 2023 | Results & Discussion p.3 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n| Entry | Experimental conditions / Gas | Experimental conditions / Pressure [bar] | Time [h] | Solid / Recovery [b] | Solid "
           },
           {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0031_prose",
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0059_prose",
             "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
             "doi": "10.1002/cssc.202300103",
             "page_numbers": [
-              7
+              12
+            ],
+            "canonical_section": "Experimental Methods",
+            "chunk_type": "prose",
+            "table_labels": [],
+            "score": 0.83333,
+            "retrieval_mode": "hybrid_rrf",
+            "text_preview": "[Brienza 2023 | Experimental Methods p.12 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C/200°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_027]\n[Experimental Section]\nIn this case, 0.01 g of 2-phenoxy-1-phenylethanol were introduced in the batch reactor, together with"
+          },
+          {
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0026_prose",
+            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
+            "doi": "10.1002/cssc.202300103",
+            "page_numbers": [
+              6
             ],
             "canonical_section": "Results & Discussion",
             "chunk_type": "prose",
             "table_labels": [
               "Table 2"
             ],
-            "score": 0.7555,
+            "score": 0.85873,
             "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Table 2 p.7 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_013-EXP_021]\n[Results and Discussion > Using the solvent as a hydrogen donor]\nRemarkable differences related to the use of the various alcoholic solvents were observed"
+            "text_preview": "[Brienza 2023 | Table 2 p.6 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_013-EXP_021]\n[Results and Discussion > Using the solvent as a hydrogen donor]\n[58,59] Overall, the OM balance decreased from about 85 wt% of OM in the initial biomass "
           },
           {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0032_prose",
+            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0035_prose",
             "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
             "doi": "10.1002/cssc.202300103",
             "page_numbers": [
-              7
+              8
             ],
             "canonical_section": "Results & Discussion",
             "chunk_type": "prose",
             "table_labels": [
-              "Table 1"
+              "Table 2"
             ],
-            "score": 0.65816,
+            "score": 0.85032,
             "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Table 1 p.7 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar/10 bar, H2/N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_001-EXP_012]\n[Results and Discussion > Using the solvent as a hydrogen donor]\n[39,52] We reason that the marginal increment of the monomer yield observed in "
-          },
-          {
-            "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0009_figure_caption",
-            "paper_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea",
-            "doi": "10.1002/cssc.202300103",
-            "page_numbers": [
-              2
-            ],
-            "canonical_section": "Results & Discussion",
-            "chunk_type": "figure_caption",
-            "table_labels": [],
-            "score": 0.56225,
-            "retrieval_mode": "hybrid_rrf+flashrank",
-            "text_preview": "[Brienza 2023 | Figure 1 p.2 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C (…, P=10 or 3…, H2 or…, t=0 to… | wt% initial AIL | NR]\n[Results and Discussion > Role of hydrogen gas and gas pressure]\nFigure 1. Process outline for the RCF of wheat straw (MeOH: methanol; EtOH: ethanol; iPrOH: isopro"
+            "text_preview": "[Brienza 2023 | Table 2 p.8 | Wheat straw biomass (native) | Ru/C (Parr batch re… 300 mL) | T=250°C, P=30 bar, N2, t=0 h/3 h/6 h | wt% initial AIL | EXP_013-EXP_021]\n[Results and Discussion > Using the solvent as a hydrogen donor]\nA larger yield of unsaturated monomers, such as 3 and 6, was observed at reaction times e"
           }
         ],
         "metrics": {
-          "retrieval_precision_at_k": 0.2,
+          "retrieval_precision_at_k": 0.4,
           "retrieval_recall_at_k": 1.0,
-          "retrieval_relevance": 0.6,
+          "retrieval_relevance": 0.7,
           "context_preservation": 1.0,
-          "numerical_extraction_accuracy": 0.7059,
+          "numerical_extraction_accuracy": 1.0,
           "citation_accuracy": 1.0,
-          "faithfulness": 0.8677,
+          "faithfulness": 1.0,
           "complete_experimental_context": 1.0,
           "judge_notes": "Multi-paper 27-PDF eval (contextual)",
           "deterministic_breakdown": {
             "pr": {
-              "relevant_retrieved": 1,
+              "relevant_retrieved": 2,
               "retrieved_k": 5,
               "matched_targets": 1,
               "total_targets": 1
@@ -1714,7 +1703,7 @@
             "num": {
               "numeric_hits": 6,
               "numeric_total": 6,
-              "basis_hits": 0,
+              "basis_hits": 1,
               "basis_total": 1,
               "not_reported_present": false
             },
@@ -1725,16 +1714,16 @@
             }
           }
         },
-        "retrieval_latency_ms": 460.0,
-        "rerank_latency_ms": 1497.0,
-        "generation_latency_ms": 155835.0,
-        "llm_provider": "openrouter_nemotron",
-        "llm_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "retrieval_latency_ms": 496.0,
+        "rerank_latency_ms": 1423.0,
+        "generation_latency_ms": 23468.0,
+        "llm_provider": "nvidia_fallback",
+        "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
       },
-      "comparison_note": "P@K +0.00 | R@K +0.00 | CtxPres +0.30"
+      "comparison_note": "P@K +0.20 | R@K +0.00 | CtxPres +0.30"
     },
     {
       "question": {
@@ -1769,7 +1758,7 @@
       "conventional": {
         "question_id": "Q07",
         "system_name": "conventional_rag",
-        "answer": "## Direct Answer\n\nWithin the retrieved corpus, **only one paper reports quantitative yield data for a metal–acid bifunctional RCF catalyst** (WZr-supported metals), and **no quantitative yield or selectivity data are reported for zeolite-assisted fractionation** — the zeolite content appears only as a qualitative mechanistic comparison in an introduction.\n\n---\n\n## 1. Metal–Acid Bifunctional Catalysts (WZr-Supported Metals)\n\n**Source:** [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract]\n\n| Parameter | Reported Value | Basis / Notes |\n|---|---|---|\n| Feedstock | Mongolian oak (MO), fractionated into holocellulose-rich solid residue + lignin-derived phenol-rich liquid oil | [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract] |\n| Catalyst class | Tungstate–zirconia (WZr)-supported metals, described as \"exhibiting bifunctionalities of hydrogen-adsorbing metal and acidic WZr\" | [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract] |\n| Best-performing metal | Ru/WZr | [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract] |\n| Maximum yield | **23.6 wt% of monomeric *and* dimeric compounds from MO** | ⚠️ Basis of the wt% (dry biomass vs. Klason lignin vs. input lignin) is **Not Reported** in the retrieved chunk; the value is a **combined monomer + dimer** figure, not a monomer-only yield |\n| Metal dependence | Catalytic activity \"found to be highly dependent on the deposited metal\" | [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract] |\n\n**Mechanistic / selectivity claims (interpretive, not quantified in retrieved chunks):**\n- Superior Ru/WZr activity is attributed to \"synergistic effects of metal and acid,\" studied via product distributions of aromatic small molecules as a function of the WZr-supported metal properties [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n- Stabilization of reactive radical intermediates is attributed to the **surface Brønsted acidity of the acid catalyst combined with the hydrogen-adsorbing ability of the metal** [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n- RCF conditions were optimized for maximum monomeric yield; the specific optimum conditions and the resulting optimized yield are **Not Reported** in the retrieved chunks [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n- A techno-economic viability claim is made for Ru/WZr, but no cost figures are present in the retrieved chunks [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n\n**Section 3.5 (\"Synergy between metals and WZr support\")** is represented in the retrieved corpus only by a figure caption: \"Fig. 6. Plausible reaction mechanism for the RCF of hardwood with different catalysts.\" **No numerical data are contained in this chunk** [2022_jece_metalacid",
+        "answer": "## Direct Answer\n\nWithin the retrieved chunks, **only one paper reports quantitative yield data for a metal–acid bifunctional RCF catalyst system** (WZr-supported metals), and **no zeolite-specific yield or selectivity numbers are present** — the zeolite source chunk is limited to Introduction/background text. Everything else retrieved concerns metal-catalyst and solvent (water) effects, not zeolite acidity.\n\n---\n\n## 1. Metal–Acid Bifunctional Catalysts (WZr-supported metals) — Reported Values\n\n**System and design rationale (reported):**\n- Mongolian oak (MO) was fractionated by RCF into a holocellulose-rich solid residue and a lignin-derived phenol-rich liquid oil using tungstate-zirconia (WZr)-supported metal catalysts, which are described as exhibiting \"bifunctionalities of hydrogen-adsorbing metal and acidic WZr\" [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n\n**Yield (reported, single best value):**\n- **Ru/WZr** achieved a **maximum yield of 23.6 wt% of monomeric *and* dimeric compounds from MO** [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.108085 | p.1 | Abstract].\n- ⚠️ **Flag — basis not stated:** the retrieved abstract does **not** specify whether 23.6 wt% is on dry biomass, on Klason lignin, or on the lignin-derived oil. Basis = **Not Reported**.\n- ⚠️ **Flag — value is a combined monomer + dimer figure**, not a monomer-only yield; it must not be compared directly to monomer yields reported elsewhere in the corpus.\n- ⚠️ **Flag — monomer-only yield, dimer-only yield, and selectivity percentages for Ru/WZr: Not Reported** in the retrieved chunks.\n\n**Attribution of the effect (reported as the authors' interpretation, not a measured value):**\n- The superior activity of Ru/WZr is attributed to **synergistic effects of metal and acid**, studied via product distributions of aromatic small molecules as a function of the WZr-supported metal properties [2022_jece_metalacid_bifunctional_catalys_8e6596dc | 10.1016/j.jece.2022.10",
         "retrieved_chunks": [
           {
             "chunk_id": "2022_jece_metalacid_bifunctional_catalys_8e6596dc_chk_0043_figure_caption",
@@ -1873,9 +1862,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 287.0,
+        "retrieval_latency_ms": 333.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 69403.0,
+        "generation_latency_ms": 35285.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -1885,7 +1874,7 @@
       "contextual": {
         "question_id": "Q07",
         "system_name": "contextual_rag",
-        "answer": "# Zeolite‑Assisted and Metal–Acid Bifunctional Catalysts in RCF: What the Corpus Actually Reports\n\n**Scope caveat up front:** the retrieved chunks contain **only three numerical yield/activity values** relevant to this question, and they sit on **three different, non‑commensurable yield bases**. The two β‑zeolite chunks (Evidence 1 and Evidence 3) are the *same* paper (DOI 10.1002/cssc.202101157, p. 2) and contain **no numerical yields at all** — only mechanistic and qualitative selectivity statements. All EXP_IDs in every chunk are **Not Reported**, so no run‑level attribution is possible.\n\n---\n\n## 1. β‑Zeolite‑Assisted (Hydrogen‑Free) Lignin‑First Fractionation\n\n**Source:** [β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor / Kramarenko et al. 2021, 10.1002/cssc.202101157, p. 2, Table/Fig: Not Reported, EXP_ID: Not Reported]\n\n### Reported experimental parameters (not yields)\n| Parameter | Value |\n|---|---|\n| Feedstock | Lignocellulosic biomass, pretreated (birch, spruce, walnut shells) |\n| Catalyst | β‑zeolite (modular Swagelok‑type, per chunk metadata) |\n| Temperature | 190–220 °C |\n| Pressure | 50 bar (gas identity **Not Reported** in chunk; process described as \"hydrogen‑free\") |\n| Time | Truncated in chunk (\"t = first…\") — **Not Reported** |\n| Yield basis (declared) | Dry and pre‑extracted biomass weight basis |\n| **Monomer yield values** | **Not Reported** in the retrieved chunks |\n\n### Reported qualitative selectivity effects (author statements)\n- β‑Zeolite \"acted as a bifunctional catalyst, preventing lignin repolymerization due to its size‑selective properties and also cleaving β‑O‑4 lign",
+        "answer": "Based on the provided evidence chunks and structured experiment records, here is how zeolite-assisted or metal-acid bifunctional catalysts affect RCF product selectivity and yields:\n\n### **Reported Experimental Facts & Roles**\n\n* **Zeolite-Assisted Catalysts:** \n  * Protonic zeolites (such as commercial $\\beta$-zeolites) act as bifunctional catalysts in hydrogen-free, one-step catalytic fractionation of woody biomass (e.g., birch, spruce, and walnut shells) [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Other, Not Reported]. \n  * They prevent lignin repolymerization due to their size-selective properties, cleave $\\beta$-O-4 lignin intralinkages, and stabilize reactive intermediates [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Other, Not Reported].\n  * Unlike standard RCF stabilization (which relies on external hydrogen or hydrogen donors), monomeric species stabilization in the $\\beta$-zeolite-assisted process is attributed to the combined effect of size-selectivity and Brønsted acidity [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Introduction, Not Reported].\n  * This process yields phenolic monomers as well as holocellulose-based valuable products such as furfural and ethyl levulinate [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Introduction, Not Reported].\n  * Co-feeding oxalic acid enhances monomer production at moderate concentrations by improving solvolysis, though higher concentrations cause structural zeolite changes and lower monomer yields [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Other, Not Reported].\n\n* **Metal-Acid Bifunctional Catalysts (e.g., Ru/WZr):**\n  * Tungstate-zirconia (WZr)-supported metal catalysts combine a hydrogen-adsorbing metal with acidic WZr to depolymerize and valorize lignocellulose from Mongolian oak (MO) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose, DOI: 10.1016/j.jece.2022.108085, p. 1, Abstract, Not Reported].\n  * **Ru/WZr** achieved a maximum monomeric and dimeric compound yield of **23.6 wt%** (yield basis: *weight of reactant*) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose, DOI: 10.1016/j.jece.2022.108085, p. 1, Abstract, Not Reported].\n  * The superior activity of Ru/WZr is attributed to synergistic metal-acid effects, where the surface Brønsted acidity of the acid catalyst and the hydrogen-adsorbing ability of the metal stabilize reactive radical intermediates [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose, DOI: 10.1016/j.jece.2022.108085, p. 1, Abstract, Not Reported].\n\n* **Other Bifunctional Deoxygenation Approaches:**\n  * Combining hydro-demethoxylation (HDMeO) catalyzed by $\\text{Au/TiO}_2$ with propyl side-group transalkylation to benzene using a zeolite catalyst yielded limited phenol yields due to low demethoxylation efficiency [Efficient Conversion of Pine Wood Lignin to Phenol, DOI: 10.1002/cssc.202000485, p. 2, Other, Not Reported].\n\n---\n\n### **Interpretive Commentary & Discrepancies**\n* **Yield Basis Disclaimers:** When evaluating yields from different configurations, the basis must be strictly observed. For instance, the Ru/WZr system reports a yield basis of *weight of reactant* (yielding **23.6 wt%** of monomers and dimers) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose, DOI: 10.1016/j.jece.2022.108085, p. 1, Abstract, Not Reported], whereas other RCF entries in the table report on a lignin, Klason lignin, or carbon yield (C %) basis (e.g., EXP_001 reporting 49.4 C % carbon yield for LDPM and wt% for DSO/WSO) [Table 1, Entry 1 (p.5), EXP_001]. Direct numeric comparison between these differing bases is invalid without normalization.\n* **Catalyst Stability:** Main deactivation mechanisms identified for $\\beta$-zeolites in these systems include coking (leading to pore widening) and leaching (leading to a decrease in zeolite acidity) [$\\beta$‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI: 10.1002/cssc.202101157, p. 2, Other, Not Reported].",
         "retrieved_chunks": [
           {
             "chunk_id": "2021_chemsuschem_zeolite_assisted_lignin_636f0018_chk_0003_prose",
@@ -1989,11 +1978,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 386.0,
-        "rerank_latency_ms": 1484.0,
-        "generation_latency_ms": 23591.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
+        "retrieval_latency_ms": 394.0,
+        "rerank_latency_ms": 1401.0,
+        "generation_latency_ms": 126445.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -2027,7 +2016,7 @@
       "conventional": {
         "question_id": "Q08",
         "system_name": "conventional_rag",
-        "answer": "# How Lignin S/G Ratio Influences Aromatic Monomer Yield and Product Distribution in RCF\n\n## 1. Bottom Line from the Provided Sources\n\nThe retrieved evidence supports a **split conclusion**:\n\n- **Across species and across genetically modified lines**, higher S/G is *generally associated* with higher monomer yield, and this is attributed mechanistically to a higher proportion of cleavable β-O-4 linkages relative to refractory C–C linkages [2016_acs_sust_chem_engg_acid_reductive_c_5fc672b7 | 10.1021/acssuschemeng.6b01858 | p.2 | Introduction].\n- **Within a controlled set of natural poplar variants** (S/G 1.41–3.60), monomer yield was **invariant to — and in fact inversely ordered with — S/G**, and the authors explicitly conclude that S/G ratio does **not** predict catalytic depolymerization monomer yields [2019_nature_commun_differences_in_sg_rat_c4355f57 | 10.1038/s41467-019-09986-1 | p.3 | Table 2, Table 3; p.2 | title].\n\n---\n\n## 2. Controlled Test: Natural Poplar Variants (the strongest evidence in the set)\n\n**Design.** Five natural poplar variants spanning S/G = 1.41 to 3.60 (equivalently, percent S content of 58.5% to 78.3%) were used; these five samples capture the range of S",
+        "answer": "# How Lignin S/G Ratio Influences Aromatic Monomer Yield and Product Distribution in RCF\n\n## 1. The Conventional (Cross-Species / Engineered) Expectation: Higher S/G → Higher Monomer Yield\n\n**Mechanistic rationale (interpretive, from the 2016 review):** RCF is described as \"very effective on hardwoods because these feedstocks typically exhibit high syringyl-to-guaiacyl (S/G) monolignol ratios, which translate into high proportions of easily cleavable β-O-4 linkages relative to the more refractory C-C linkages,\" whereas feedstocks with lower S/G ratios (softwoods, herbaceous biomass) \"feature a higher proportion of C-C linkages, making RCF more challenging\" [2016_acs_sust_chem_engg_acid_reductive_c_5fc672b7 | 10.1021/acssuschemeng.6b01858 | p.2 | Introduction].\n\n**Reported cross-species data (secondary citation, Van den Bosch et al.):**\n\n| Feedstock | S/G | Monomer yield | Units/basis |\n|---|---|---|---|\n| Birch | 3 | 50 | C-mol% [2019_nature_commun | 10.1038/s41467-019-09986-1 | p.2 | Other] |\n| Poplar | 1.5 | 44 | C-mol% [2019_nature_commun | 10.1038/s41467-019-09986-1 | p.2 | Other] |\n| Softwood | 0.05 | 21 | C-mol% [2019_nature_commun | 10.1038/s41467-019-09986-1 | p.2 | Other] |\n\nReaction temperature for this comparison: 523 K [2019_nature_commun | 10.1038/s41467-019-09986-1 | p.2 | Other].\n\n**A second, independently cited cross-species set (Schutyser et al., as reported in the 2016 review):** monomer yields of \"ca. 50%, 21%, and 27%\" after RCF of birch (hardwood), pine/spruce (softwood mixture), and miscanthus (grass) [2016_acs_sust_chem_engg_acid_reductive_c_5fc672b7 | 1",
         "retrieved_chunks": [
           {
             "chunk_id": "2019_nature_commun_differences_in_sg_rat_c4355f57_chk_0006_prose",
@@ -2136,9 +2125,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 278.0,
+        "retrieval_latency_ms": 336.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 26342.0,
+        "generation_latency_ms": 73357.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -2148,7 +2137,7 @@
       "contextual": {
         "question_id": "Q08",
         "system_name": "contextual_rag",
-        "answer": "**Reported experimental findings**\n\n**1. Monomer yield vs. S/G ratio**  \n- **Across diverse species and genetically modified lines** (literature compilation in the 2019 Nature Communications paper):  \n  - Birch lignin (S/G = 3) → 50 C‑mol% monomer yield (RCF at 523 K) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Figure 1, Not Reported]  \n  - Poplar (S/G = 1.5) → 44 C‑mol% [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Figure 1, Not Reported]  \n  - Softwood (S/G = 0.05) → 21 C‑mol% [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Figure 1, Not Reported]  \n  - Genetically modified poplar (S/G = 58) → 78 wt% [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Other, Not Reported]  \n  - F5H‑modified poplar (S/G = 2.7) → 36 wt% [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Other, Not Reported]  \n  - Low‑S poplar (S/G = 0.51) → 32.5 wt% [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s41467-019-09986-1, p. 2, Other, Not Reported]  \n  *Yield bases differ: Van den Bosch et al. values are in C‑mol%; Shuai, Parsell, and Luo values are in wt%.*\n\n- **Within natural poplar variants (same species, no genetic engineering)** – batch RCF with supercritical methanol (250 °C, 3 MPa, 3 h, Ni/C):  \n  - Monomer yields: 34.4, 31.8, 33.",
+        "answer": "Based on the provided scientific literature and experimental records, the influence of the biomass lignin syringyl/guaiacyl (S/G) ratio on aromatic monomer yield and product distribution in reductive catalytic fractionation (RCF) is characterized by both general trends across diverse feedstocks and specific contradictions observed in natural variants. \n\n### 1. Reported Experimental Facts & Trends\n* **Cross-Species and Literature Comparisons:** \n  * Literature compiled across various natural and genetically modified feedstocks suggests that a higher S/G ratio in lignin can produce higher monomer yields [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Fig. 1, EXP_IDs Not Reported].\n  * Specific cross-species examples from Van den Bosch et al. cited in the literature show:\n    * Birch lignin ($S/G = 3$) subjected to RCF at 523 K produced a monomer yield of **50 C-mol%** (basis: Carbon mol percentage) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported].\n    * Poplar ($S/G = 1.5$) produced a monomer yield of **44 C-mol%** (basis: Carbon mol percentage) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported].\n    * Softwood ($S/G = 0.05$) produced a monomer yield of **21 C-mol%** (basis: Carbon mol percentage) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported].\n  * Genetically modified poplar examples include a high-S poplar sample ($S/G = 5.8$) yielding **78 wt%** monomers [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported], an F5H-modified poplar ($S/G = 2.7$) yielding **36 wt%** monomers [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported], and a low-S poplar ($S/G = 0.51$) yielding **32.5 wt%** monomers [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Other, EXP_IDs Not Reported]. Yield bases for these specific genetically modified samples were **Not Reported** as explicit percentage bases within the text excerpt besides weight percentage units.\n* **Natural Poplar Variants Study:** \n  * In batch RCF experiments using supercritical methanol over a Ni/C catalyst, natural poplar variants with an increasing S/G ratio ranging from **1.41 to 3.60** (percent S content from 58.5% to 78.3%) yielded monomer yields of **34.4, 31.8, 33.0, 31.6, and 30.0 wt%** respectively [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2-3, Table 1, Table 2, Table 3, EXP_IDs Not Reported]. \n  * In these natural poplar variants, the sample with the highest monomer yield (**34.4 wt%**) possessed the *lowest* S/G ratio (1.41), and the sample with the lowest monomer yield (**30.0 wt%**) possessed the *highest* S/G ratio (3.60) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 3, Table 2, Table 3, EXP_IDs Not Reported]. Yield basis for these weight percentages is **Not Reported** in the immediate text excerpt beyond wt%.\n* **Product Distribution Selectivity:**\n  * Principal Component Analysis (PCA) of RCF datasets demonstrates clear positive correlations between the guaiacol (G) content in native lignin and the selectivity to G products, as well as between the syringol (S) content and the selectivity to S products [d0gc02781b 7435..7447 ++, DOI: 10.1039/d0gc02781b, p. 5, Table 1, Table 2, EXP_IDs: `2020_green_chem_reductive_catalytic_frac_3b350a20_EXP_001` through `2020_green_chem_reductive_catalytic_frac_3b350a20_EXP_010`, yield basis: *lignin mass content, On lignin basis*].\n\n---\n\n### 2. Interpretive Commentary & Hypotheses\n* **Theoretical Rationale:** It is hypothesized that favoring sinapyl alcohol (S-unit) over coniferyl alcohol (G-unit) increases the $\\beta$-O-4 ether bond content because the methoxy group at the 5-position of the syringyl aromatic ring blocks the formation of branching $\\beta$-5 and 5-5 carbon-carbon ($C-C$) linkages [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 2, Fig. 1, EXP_IDs Not Reported].\n* **Discrepancies / Invariance:** The inverse trend observed among natural poplar variants (where higher S/G ratios yielded fewer monomers) indicates that natural variations in S/G ratio do not reliably predict catalytic depolymerization monomer yields [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 3, Table 2, Table 3, EXP_IDs Not Reported]. The authors interpret this lack of correlation as evidence of underlying differences in the distribution of $C-C$ linked S and G units within the oligomer fraction rather than limitations of the RCF methodology itself [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI: 10.1038/s41467-019-09986-1, p. 3, Table 2, Table 3, EXP_IDs Not Reported].",
         "retrieved_chunks": [
           {
             "chunk_id": "2019_nature_commun_differences_in_sg_rat_c4355f57_chk_0005_prose",
@@ -2260,11 +2249,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 353.0,
-        "rerank_latency_ms": 1538.0,
-        "generation_latency_ms": 258060.0,
-        "llm_provider": "openrouter_nemotron",
-        "llm_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "retrieval_latency_ms": 442.0,
+        "rerank_latency_ms": 1656.0,
+        "generation_latency_ms": 134244.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -2301,7 +2290,7 @@
       "conventional": {
         "question_id": "Q09",
         "system_name": "conventional_rag",
-        "answer": "## Answer: Influence of Metal Sites and Catalyst Supports on Lignin Depolymerization Outcomes\n\n### 1. Framing of the two design variables (metal site vs. support)\n\nThe corpus frames heterogeneous lignin-first/hydrogenolysis catalysis as being governed by **two main factors: metal sites and acid sites** [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction]. Within this framing:\n\n- **Metal site** = \"the main active site to catalyze the hydrogenolysis of C–O bonds\" [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n- **Support (carbon)** = provides \"a large specific surface area, which can well disperse the metal site and exhibit a good catalytic activity during lignin hydrogenolysis\" [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n- Heterogeneous (solid) catalysts are preferred in most cases for \"easy recycling and strong operability\" [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n- Hydrogenation generally \"can substantially increase the product stability and effectively inhibit the repolymerization reaction,\" promoting phenolic monomer/derivative yields [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n\n**Quantitative basis for these statements (specific surface areas, dispersion values, monomer yields): Not Reported** in the retrieved chunks.\n\n---\n\n### 2. Metal identity — literature claims cited in the corpus (secondary citations, *not* experiments run in this corpus)\n\nThe following are **interpretive/literature-reported statements reproduced in an Introduction**, not primary experimental runs of the retrieved papers. They are flagged accordingly:\n\n| Metal site | Reported outcome (as cited) | Source of the claim |\n|---|---|---|\n| Ni/C | \"Great activity\" converting raw lignin to aromatic monomers; products \"mainly consist of propyl guaiacol and propyl eugenol\" (Song et al.) | [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] |\n| Pt/C | In *tert*-butanol system, depolymerization of technical lignin gave \"a large amount of bio-oil\" and \"the least amount of coke\" among carbon-supported metals compared (Kim et al.) | [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] |\n| Ru/C | Birch lignin converted to phenolic monomers by hydrogenolysis in methanol solvent (Van den Bosch et al.) | [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] |\n| Pd/C, Ru/C, Ni/C, Pt/C | \"Widely employed to produce aromatic chemicals and derivatives by catalyzing the lignin hydrogenolysis\" | [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] |\n\n**Yield/selectivity values for all of the above: Not Reported.**\n\nA second paper broadens the metal taxonomy: **noble metals (Ru/C, Pd/C, Pt/C, Rh/C)** and **non-noble transition metal sulfides, carbides, and nitrides (sulfided NiMo and CoMo, MoC₂, TiN)** have been introduced for technical-lignin depolymerization, with the **active metals playing \"an important role in the cleavage of the β-O-4 linkage through hydrogenation or hydrodeoxygenation\"** [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction]. The same source notes that β-O-4 constitutes \"more than half\" of linkage structures, and that harsh pretreatments of technical lignins cause \"severe and irreversible condensation\" [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction].\n\nA third paper reports catalyst",
+        "answer": "## How Metal Sites and Catalyst Supports Influence Lignin Depolymerization Outcomes\n\n### 1. Conceptual framing in the corpus\n\n- Heterogeneous (solid) catalysts are used in most lignin-first/hydrogenolysis cases because of easy recycling and strong operability, and their performance is attributed to **two main factors: metal sites and acid sites** [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n- **Metal site function:** the metal site is described as the *main active site* that catalyzes hydrogenolysis of C–O bonds [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction]. In a second source this is stated as: the active metals play an important role in cleavage of the β-O-4 linkage through hydrogenation or hydrodeoxygenation [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction].\n- **Support function:** carbon supports have a large specific surface area, which disperses the metal site well and gives good catalytic activity during lignin hydrogenolysis [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n- **Hydrogenation step (metal-mediated):** the hydrogenation procedure substantially increases product stability and effectively inhibits repolymerization, which promotes the yield of phenolic monomers and derivatives [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction].\n\n### 2. Metal identity reported in the corpus (qualitative, no yields)\n\n| Metal / catalyst class | Reported outcome | Quantitative yield/selectivity |\n|---|---|---|\n| Pd/C, Ru/C, Ni/C, Pt/C (carbon-supported) | \"Widely employed\" to produce aromatic chemicals and derivatives by catalyzing lignin hydrogenolysis [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] | Not Reported |\n| Ni/C (Song et al., as cited) | Great activity in converting raw lignin into aromatic monomers; products mainly propyl guaiacol and propyl eugenol [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] | Not Reported |\n| Pt/C (Kim et al., as cited) | In the *tert*-butanol system: large amount of bio-oil **and** the least amount of coke among the carbon-supported metals compared [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] | Not Reported |\n| Ru/C (Van den Bosch et al., as cited) | Birch lignin converted to phenolic monomers by hydrogenolysis in methanol solvent [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction] | Not Reported |\n| Noble metals: Ru/C, Pd/C, Pt/C, Rh/C | Introduced for depolymerization of technical lignin [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction] | Not Reported |\n| Non-noble transition-metal sulfides, carbides, nitrides: sulfided NiMo, CoMo, MoC₂, TiN | Introduced for depolymerization of technical lignin [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J",
         "retrieved_chunks": [
           {
             "chunk_id": "2021_sef_imp_effects_of_metal_sites_and_e2291cb3_chk_0005_prose",
@@ -2405,9 +2394,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 301.0,
+        "retrieval_latency_ms": 342.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 41022.0,
+        "generation_latency_ms": 37037.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -2417,7 +2406,7 @@
       "contextual": {
         "question_id": "Q09",
         "system_name": "contextual_rag",
-        "answer": "**Metal sites** are the primary active centers for cleaving lignin C–O bonds via hydrogenolysis. The corpus shows that the choice of metal strongly affects both monomer yield and product distribution:\n\n- On a WZr support, **Ru** gave the highest total monomer yield (18.6 wt% at 250 °C, yield basis: weight of reactant) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose / Jece Metalacid 2022, 10.1016/j.jece.2022.108085, p. 4, Table S3, Not Reported].  \n- **Pd/WZr** produced a maximum of 14.1 wt% at 200 °C, rising only slightly to 15.2 wt% at 250 °C (same basis) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose / Jece Metalacid 2022, 10.1016/j.jece.2022.108085, p. 4, Table S4, Not Reported].  \n- **Co/WZr** and **Ni/WZr** showed larger temperature‑dependent increases: 3.39–9.34 wt% and 11.5–18.3 wt%, respectively, when temperature was raised from 200 °C to 250 °C (same basis) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose / Jece Metalacid 2022, 10.1016/j.jece.2022.108085, p. 4, Table S3–S4, Not Reported].  \n- Without any metal, the solid‑acid WZr support alone gave only 0.24 wt% G‑unit derivatives at 200–250 °C and negligible yield at 100–150 °C (same basis) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose / Jece Metalacid 2022, 10.1016/j.jece.2022.108085, p. 4, Table S3, Not Reported].  \n- In supercritical ethanol, **Ru/C** achieved 83.0 % lignin liquefaction and 36.1 wt% total monomer yield (yield basis not reported) [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation / Sef Imp 2021, 10.1039/D1SE01403J, p. 4, Results & Discussion, Not Reported].  \n- **Raney‑Ni** shifted product distribution toward 3,4‑dihydroxy‑cyclohexanepropanoic acid, cyclohexanepropanoic acid and benzylmalonic acid, which were not observed with other catalysts (yield basis not reported) [Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts / Fpt Integrating 2022, 10.1016/j.fuproc.2022.107208, p. 10, Figure 9, Not Reported].\n\n**Catalyst supports** modulate metal dispersion, acidity, and lignin–catalyst interactions:\n\n- **Carbon supports** (high surface area) disperse metal sites well, leading to high activity. Ru/C outperformed solid‑acid‑supported Ru catalysts, giving 36.1 wt% monomer yield vs. lower yields on acidic supports (yield basis not reported) [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation / Sef Imp 2021, 10.1039/D1SE01403J, p. 4, Results & Discussion, Not Reported].  \n- Introducing **acid sites on carbon** (via HNO₃ pretreatment) further increased monomer yield to 42.9 wt% with Ru/C‑acid (10), but excessive acid (Ru/C‑acid (20)) reduced yield (yield basis not reported) [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation / Sef Imp 2021, 10.1039/D1SE01403J, p. 4, Results & Discussion, Not Reported].  \n- **Al₂O₃ supports** showed higher Ru dispersion (28 % for Ru/Al₂O₃ vs. 19 % for Ru/C) but lower depolymerization performance; GPC traces indicated more repolymerization with Ru/Al₂O₃ (Ru/C < Ru/Al₂O₃ < blank) (yield basis: wt% initial acid‑insoluble lignin) [Reductive Catalytic Fractionation of Wheat Straw Biomass / R2022 Acs 2022, 10.1021/acssuschemeng.2c02012, p. 5, Figure 3, Not Reported].  \n- **Supported carbide phases** (Mo₂C/Al₂O₃, Mo₂C/AC) altered product distribution compared to bulk Mo₂C or no catalyst, yielding unique compounds such as 3‑hydroxy‑4‑methoxybenzaldehyde and 2,6‑dimethoxy‑4‑(2‑propenyl)‑phenol on Mo₂C/Al₂O₃, and 2‑methoxy‑4‑(1‑propenyl)‑phenol on Mo₂C/AC (yield basis not reported) [Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts / Fpt Integrating 2022, 10.1016/j.fuproc.2022.107208, p. 10, Figure 9, Not Reported].\n\n**Interpretive commentary (from the corpus):**  \n- The authors attribute Ru/C’s superiority over Ru/Al₂O₃ to more favorable lignin–metal interactions or lower deactivation, not metal dispersion [Reductive Catalytic Fractionation of Wheat Straw Biomass / R2022 Acs 2022, 10.1021/acssuschemeng.2c02012, p. 5, Figure 3, Not Reported].  \n- Pd/WZr’s smaller yield increase at higher temperature is interpreted as possible cracking/degradation of propanol‑branched monomers [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose / Jece Metalacid 2022, 10.1016/j.jece.2022.108085, p. 4, Table S4, Not Reported].  \n- Acid sites promote demethoxylation, converting guaiacols to phenols [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation / Sef Imp 2021, 10.1039/D1SE01403J, p. 4, Results & Discussion, Not Reported].\n\n**Missing data / discrepancies:**  \n- Exact reaction conditions (pressure, time) for many reported yields are not provided in the chunks (marked “Not Reported”).  \n- Yield bases differ across studies (weight of reactant, wt%",
+        "answer": "Based on the provided evidence chunks and structured experiment records, the influence of metal sites and catalyst supports on lignin depolymerization outcomes can be summarized as follows:\n\n### **1. Influence of Metal Sites**\n* **Active Sites for C–O Bond Cleavage:** Metal sites serve as the main active sites to catalyze the hydrogenolysis of C–O bonds [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 1, Evidence 1]. \n* **Depolymerization Activity & Yields:** \n  * The type of metal used heavily affects depolymerization activity [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Evidence 2]. Un-deposited solid acid supports (e.g., WZr without metal) show poor depolymerization activity (G unit yield of 0.24 wt% of reactant), whereas depositing metal particles significantly increases depolymerization activity [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Table S3, Evidence 2].\n  * Among WZr-supported catalysts tested, **Ru/WZr** exhibited the highest lignin monomer yield of **18.6 wt%** (basis: weight of reactant) at 250 °C [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Table S3, Evidence 2]. \n  * **Pd/WZr** produced a highest total monomer yield of **14.1 wt%** (basis: weight of reactant) at 200 °C, increasing slightly to **15.2 wt%** at 250 °C [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Table S4, Evidence 2].\n* **Product Selectivity:** \n  * **Ru/WZr**, **Co/WZr**, and **Ni/WZr** majorly produce propyl-branched guaiacols and syringols [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Evidence 2].\n  * **Pd/WZr** yields propanol-branched guaiacols and syringols as major products [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of lignocellulose into phenols and holocellulose | DOI:10.1016/j.jece.2022.108085, p. 4, Evidence 2].\n  * **Raney-Ni** favors the formation of 3,4-dihydroxy-cyclohexanepropanoic acid, cyclohexanepropanoic acid, and benzylmalonic acid [Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts | DOI:10.1016/j.fuproc.2022.107208, p. 10, Evidence 3].\n* **Hydrogenation Activity & Stability:** Hydrogenation procedures increase product stability and inhibit repolymerization [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 1, Evidence 1]. Ru/C possesses a higher hydrogenation activity than Ru-based solid acid catalysts [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 4, Evidence 5].\n\n### **2. Influence of Catalyst Supports**\n* **Carbon Supports:** Carbon possesses a large specific surface area and strong adsorption capacity, which helps disperse metal sites well, exhibit good catalytic activity, and minimize coke formation [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 1, 4, Evidence 1 & 5]. Catalysts like Pd/C, Ru/C, Ni/C, and Pt/C are widely used [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 1, Evidence 1]. \n* **Support Comparisons (Ru/C vs. Ru/Al2O3):** \n  * Although Ru/Al2O3 exhibits a higher metal dispersion (28%) than Ru/C (19%), Ru/Al2O3 displays an intrinsically lower performance [Reductive Catalytic Fractionation of Wheat Straw Biomass | DOI:10.1021/acssuschemeng.2c02012, p. 5, Evidence 4]. \n  * Interpretations for this difference suggest either less favorable interactions between lignin fragments and metal particles on $\\text{Al}_2\\text{O}_3$ or a higher tendency toward catalyst deactivation [Reductive Catalytic Fractionation of Wheat Straw Biomass | DOI:10.1021/acssuschemeng.2c02012, p. 5, Evidence 4]. GPC profiles confirm that Ru/C is more effective at preventing lignin recondensation than Ru/Al2O3 [Reductive Catalytic Fractionation of Wheat Straw Biomass | DOI:10.1021/acssuschemeng.2c02012, p. 5, Evidence 4].\n* **Carbide Supports ($\\text{Mo}_2\\text{C}$):** \n  * The type of support affects product distribution even when the active carbide phase is held constant [Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts | DOI:10.1016/j.fuproc.2022.107208, p. 10, Evidence 3]. \n  * For instance, 3-hydroxy-4-methoxybenzaldehyde and 2,6-dimethoxy-4-(2-propenyl)-phenol form over $\\text{Mo}_2\\text{C/Al}_2\\text{O}_3$, whereas 2,6-dimethoxy-4-(2-propenyl)-phenol and 2-methoxy-4-(1-propenyl)-phenol form over $\\text{Mo}_2\\text{C/AC}$ [Integrating bio-oil and carbohydrate valorization on the fractionation of sugarcane bagasse via Organosolv process using Mo2C-based catalysts | DOI:10.1016/j.fuproc.2022.107208, p. 10, Evidence 3].\n* **Acid-Modified Supports:** Introducing acid sites into carbon supports (e.g., via nitric acid pretreatment to form $\\text{Ru/C-acid}$) further enhances liquefaction and total monomer yields (up to **42.9 wt%** [basis: Not Reported]) by promoting demethoxylation, though excessive acid content decreases monomer yields [Effects of metal sites and acid sites on the hydrogenolysis of cornstalks in supercritical ethanol during lignin-first fractionation | DOI:10.1039/D1SE01403J, p. 4, Evidence 5].",
         "retrieved_chunks": [
           {
             "chunk_id": "2021_sef_imp_effects_of_metal_sites_and_e2291cb3_chk_0005_prose",
@@ -2524,11 +2513,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 342.0,
-        "rerank_latency_ms": 1495.0,
-        "generation_latency_ms": 251706.0,
-        "llm_provider": "openrouter_nemotron",
-        "llm_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "retrieval_latency_ms": 392.0,
+        "rerank_latency_ms": 1466.0,
+        "generation_latency_ms": 132393.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null
@@ -2579,7 +2568,7 @@
       "conventional": {
         "question_id": "Q10",
         "system_name": "conventional_rag",
-        "answer": "## Comparison of Reactor Type, Reactor Volume, and Yield Calculation Basis\n\n### Summary Table\n\n| Study (paper_id) | Reactor type | Reactor volume | Biomass / solvent loading | Yield calculation basis |\n|---|---|---|---|---|\n| **Brienza 2023** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.12 \\| Experimental Methods] | 300 mL **Parr batch reactor** (Parr Instrument Company); duplicates; Figure S17 | **300 mL** | 3 g milled biomass; 120 mL solvent (methanol, ethanol, or isopropanol); 0.3 g Ru/C; 800 µL of 85% H₃PO₄ or absent | **Not Reported** in this chunk (procedures only; calculations not stated) |\n| **r2022 ACS Sustain. Chem. Eng.** [r2022_acs_sust_echem_engg_reductive_cata_61dac432 \\| 10.1021/acssuschemeng.2c02012 \\| p.2 \\| Experimental Methods] | 300 mL **Parr batch reactor** (Parr Instrument Company); duplicates; Figure S1 | **300 mL** | 3 g lignocellulosic biomass (particle size ≤ 2 mm); 120 mL methanol; 0–0.6 g of 5 wt% Ru/C or 5 wt% Ru/Al₂O₃ | **Not Reported** — the chunk states only that \"detailed descriptions of the experimental procedures and of the calculations performed are available in the Supporting information\" |\n| **2021 ChemSusChem (zeolite-assisted)** [2021_chemsuschem_zeolite_assisted_lignin_636f0018 \\| 10.1002/cssc.202101157 \\| p.7 \\| Results & Discussion > Rate-limiting step analysis, Figure 5 caption] | **Multiple reactor configurations** compared (Figure 5); specific reactor type/vessel not named in the caption | **Not Reported** | \"Masses of lignocellulose, zeolite, and silicon carbide are described for each reactor and configuration according to the legend on the left\" — actual masses **Not Reported** in this chunk | **Not Reported** — caption refers to \"aromatic monomer yield\" without stating the normalization basis |\n\n### Studies in the corpus with no retrievable reactor or yield information\n\n- **2022 RSC React. Chem. Eng.** [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 \\| 10.1039/d2re00275b \\| p.1 \\| Front Matter]: the retrieved chunk contains only front-matter/citation data (received 8 July 2022; accepted 16 August 2022; React. Chem. Eng., 2022, 7, 2527). Reactor type, reactor volume, and yield basis: **Not Reported**.\n- **2019 Nat. Commun. (poplar S/G)** [2019_nature_commun_differences_in_sg_rat_c4355f57 \\| 10.1038/s41467-019-09986-1 \\| p.1 \\| Front Matter]: the retrieved chunk contains only author affiliations and correspondence details. Reactor type, reactor volume, and yield basis: **Not Reported**.\n\n### Reported experimental values (as stated in the sources)\n\n**Brienza 2023** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \\| 10.1002/cssc.202300103 \\| p.12 \\| Experimental Methods]:\n- 300 mL Parr batch reactor, experiments in duplicates.\n- 3 g milled biomass; 120 mL solvent (methanol, ethanol, or isopropanol); 0.3 g Ru/C; 800 µL of 85% H₃PO₄ or absent.\n- Sealed, flushed with N₂, then flushed and pressurized with H₂ or N₂ at **10 or 30 bar**.\n- Stirring 750 rpm; heating rate ~10 °C min⁻¹ to a setpoint of **250 °C (or 200 °C)**; reaction time **0–6 h** at constant temperature.\n- Workup: rapid cooling, depressurization, centrifugation into solid/liquid fractions; solid washed with 40 mL fresh solvent; wash combined with liquid and filtered; retentate dried at 60 °C to constant weight.\n\n**r2022 ACS Sustain. Chem. Eng.** [r2022_acs_sust_echem_engg_reductive_cata_61dac432 \\| 10.1021/acssuschemeng.2c02012 \\| p.2 \\| Experimental Methods]:\n- 300 mL Parr batch reactor,",
+        "answer": "## Comparison of Reactor Type, Reactor Volume, and Yield Calculation Basis\n\n### Scope note on the retrieved corpus\nOf the five retrieved sources, only **three** contain any reactor-related information. Two are front-matter/authorship chunks that contain no experimental hardware or yield-basis data:\n- [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | 10.1039/d2re00275b | p.1 | Front Matter] — reactor type: **Not Reported**; reactor volume: **Not Reported**; yield basis: **Not Reported**.\n- [2019_nature_commun_differences_in_sg_rat_c4355f57 | 10.1038/s41467-019-09986-1 | p.1 | Front Matter] — reactor type: **Not Reported**; reactor volume: **Not Reported**; yield basis: **Not Reported**.\n\n---\n\n### Side-by-side comparison (reported values only)\n\n| Parameter | Brienza 2023 (ChemSusChem) | ACS Sustain. Chem. Eng. 2022 (RCF) | ChemSusChem 2021 (zeolite-assisted) |\n|---|---|---|---|\n| **Reactor type** | 300 mL **Parr batch reactor** (Parr Instrument Company) [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.12 | Experimental Section] | **Parr batch reactor** (Parr Instrument Company) [r2022_acs_sust_echem_engg_reductive_cata_61dac432 | 10.1021/acssuschemeng.2c02012 | p.2 | Experimental Methods] | Referred to only as \"different reactor configurations\"; specific reactor model/type **Not Reported** [2021_chemsuschem_zeolite_assisted_lignin_636f0018 | 10.1002/cssc.202101157 | p.7 | Results & Discussion > Rate-limiting step analysis, Figure 5 caption] |\n| **Reactor volume** | **300 mL** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.12 | Experimental Section] | **300 mL** [r2022_acs_sust_echem_engg_reductive_cata_61dac432 | 10.1021/acssuschemeng.2c02012 | p.2 | Experimental Methods] | **Not Reported** (only \"masses of lignocellulose, zeolite, and silicon carbide are described for each reactor and configuration according to the legend\") [2021_chemsuschem_zeolite_assisted_lignin_636f0018 | 10.1002/cssc.202101157 | p.7 | Figure 5 caption] |\n| **Biomass loading** | 3 g milled biomass [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.12 | Experimental Section] | 3 g lignocellulosic biomass, particle size ≤ 2 mm [r2022_acs_sust_echem_engg_reductive_cata_61dac432 | 10.1021/acssuschemeng.2c02012 | p.2 | Experimental Methods] | Biomass = **birch wood**; mass value **Not Reported** in this chunk [2021_chemsuschem_zeolite_assisted_lignin_636f0018 | 10.1002/cssc.202101157 | p.7 | Figure 5 caption] |\n| **Solvent volume** | 120 mL (methanol, ethanol, or isopropanol) [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.12 | Experimental Section] | 120 mL methanol [r2022_acs_sust_echem_engg_reductive_cata_61dac432 | 10.1021/acssuschemeng.2c02012 | p.2 | Experimental Methods] | **Not Reported** |\n| **Catalyst loading** | 0.3 g Ru/C; plus optional aqueous H₃PO₄ (800 µL of 85% H₃PO₄, or absent) [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.12 | Experimental Section] | 0–0.6 g of 5 wt % Ru/C or 5 wt % Ru/Al₂O₃ [r2022_acs_sust_echem_engg_reductive_cata_61dac432 | 10.1021/acssuschemeng",
         "retrieved_chunks": [
           {
             "chunk_id": "2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797_chk_0000_prose",
@@ -2683,9 +2672,9 @@
             }
           }
         },
-        "retrieval_latency_ms": 326.0,
+        "retrieval_latency_ms": 301.0,
         "rerank_latency_ms": 0.0,
-        "generation_latency_ms": 39813.0,
+        "generation_latency_ms": 29394.0,
         "llm_provider": "nvidia_fallback",
         "llm_model": "qwen/qwen4-35b-a3b",
         "llm_cached": false,
@@ -2695,7 +2684,7 @@
       "contextual": {
         "question_id": "Q10",
         "system_name": "contextual_rag",
-        "answer": "# Reactor Types, Volumes, and Yield Calculation Bases — Cross-Study Comparison\n\n## 0. Data Availability Statement (read first)\n\nThe provided corpus contains **three distinct studies** with reactor/hardware information:\n\n| Study | Reactor data present? | Yield-basis data present? |\n|---|---|---|\n| Brienza 2023 (wheat straw, hydrogen-free RCF) | Yes (full) | Yes (multiple bases) |\n| β-Zeolite flow-through fractionation, ChemSusChem 2021 | Partial (type only; **volume Not Reported**) | Yes, but internally inconsistent (see §4) |\n| Poplar S/G ratio study, Nat. Commun. 2019 | Yes (full)",
+        "answer": "Based on the provided evidence chunks and structured experiment records, here is the comparison of reactor types, reactor volumes, and yield calculation bases across **Brienza 2023** and two other studies in the corpus (**Zeolite 2021** and **Nature Commun 2019**):\n\n### 1. Brienza 2023 (*Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass*)\n* **Reactor Type:** Parr batch reactor (Parr Instrument Company) equipped with a stirrer set to 750 rpm [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 12, Figure S17, Figure S18, EXP_001].\n* **Reactor Volume:** 300 mL [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 12, Figure S17, Figure S18, EXP_001].\n* **Yield Calculation Bases:** \n  * Expressed variously as wt% acid-insoluble lignin (AIL) contained in the initial biomass (for lignin oil and phenolic monomers) [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 12, Figure S17, Figure S18, EXP_001; Front Matter p. 1].\n  * wt% total polysaccharides in initial biomass (for non-condensed carbohydrate derivatives) [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 1, Front Matter].\n  * wt% C5 and C6 polysaccharides in initial biomass (for solid fraction recovery) [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 1, Front Matter].\n\n### 2. Zeolite 2021 (*β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor*)\n* **Reactor Type:** Modular Swagelok reactor (flow-through reactor setup) [β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI=10.1002/cssc.202101157, pp. 10-11, Table S1].\n* **Reactor Volume:** Not Reported [β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI=10.1002/cssc.202101157, pp. 10-11, Table S1].\n* **Yield Calculation Bases:** Dry and pre-extracted biomass weight basis [β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI=10.1002/cssc.202101157, pp. 10-11, Table S1].\n\n### 3. Nature Commun 2019 (*Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields*)\n* **Reactor Type:** Mechanically stirred batch reactor equipped with an overhead stirrer (Parr, 4560 series) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI=10.1038/s41467-019-09986-1, p. 8, Experimental Methods, EXP_001].\n* **Reactor Volume:** 100 mL [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI=10.1038/s41467-019-09986-1, p. 8, Experimental Methods, EXP_001].\n* **Yield Calculation Bases:** Not Reported [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI=10.1038/s41467-019-09986-1, p. 8, Experimental Methods, EXP_001].\n\n---\n\n### Summary Comparison Table\n\n| Study | Reactor Type | Reactor Volume | Yield Calculation Basis |\n| :--- | :--- | :--- | :--- |\n| **Brienza 2023** | Parr batch reactor | 300 mL | wt% initial AIL (lignin products), wt% initial polysaccharides (carbohydrate derivatives/solids) [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass**, DOI=10.1002/cssc.202300103, p. 1, 12, Figure S17, Figure S18] |\n| **Zeolite 2021** | Modular Swagelok flow-through reactor | Not Reported | Dry and pre-extracted biomass weight basis [β‐Zeolite‐Assisted Lignin‐First Fractionation in a Flow‐Through Reactor**, DOI=10.1002/cssc.202101157, pp. 10-11, Table S1] |\n| **Nature Commun 2019** | Parr 4560 series mechanically stirred reactor | 100 mL | Not Reported [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields, DOI=10.1038/s41467-019-09986-1, p. 8] |",
         "retrieved_chunks": [
           {
             "chunk_id": "2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea_chk_0057_prose",
@@ -2776,9 +2765,9 @@
           "retrieval_recall_at_k": 0.0,
           "retrieval_relevance": 0.0,
           "context_preservation": 0.75,
-          "numerical_extraction_accuracy": 0.0,
-          "citation_accuracy": 0.0,
-          "faithfulness": 0.2,
+          "numerical_extraction_accuracy": 1.0,
+          "citation_accuracy": 1.0,
+          "faithfulness": 1.0,
           "complete_experimental_context": 1.0,
           "judge_notes": "Multi-paper 27-PDF eval (contextual)",
           "deterministic_breakdown": {
@@ -2789,9 +2778,9 @@
               "total_targets": 7
             },
             "num": {
-              "numeric_hits": 0,
+              "numeric_hits": 1,
               "numeric_total": 1,
-              "basis_hits": 0,
+              "basis_hits": 1,
               "basis_total": 1,
               "not_reported_present": true
             },
@@ -2802,11 +2791,11 @@
             }
           }
         },
-        "retrieval_latency_ms": 393.0,
-        "rerank_latency_ms": 1500.0,
-        "generation_latency_ms": 25800.0,
-        "llm_provider": "nvidia_fallback",
-        "llm_model": "qwen/qwen4-35b-a3b",
+        "retrieval_latency_ms": 383.0,
+        "rerank_latency_ms": 1525.0,
+        "generation_latency_ms": 128352.0,
+        "llm_provider": "gemini_lite",
+        "llm_model": "gemini-3.5-flash-lite",
         "llm_cached": false,
         "judge_cached": false,
         "error": null

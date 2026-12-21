@@ -1,61 +1,56 @@
 # Evaluation Benchmark Report: Conventional RAG vs. Contextual RAG
 
-> **Corpus Note:** FULL 27-PAPER CORPUS BENCHMARK (compact <=65-token prefix + Table-First ordering; 1,295 chunks in both rcf_conventional and rcf_contextual).
+> **Corpus Note:** FULL 27-PAPER CORPUS BENCHMARK — Upgraded `v2_structured_hybrid` retrieval (auto paper-entity scoping, guaranteed Table>=2 + Methods>=1 slots, `PaperMethodsCard` + `ExperimentRecord` injection, H2-free atmosphere rule; compact <=65-token prefix + Table-First ordering; 1,295 chunks in both rcf_conventional and rcf_contextual).
 
 ## Run Metadata
-- **Generated (UTC):** `2026-12-19T12:28:33.211237+00:00`
+- **Generated (UTC):** `2026-12-21T07:40:20.239134+00:00`
 - **Corpus Size:** `27` paper(s)
 - **Questions Evaluated:** `10`
 - **Top-K:** `5`
 - **Dense Embedding Model:** `Qwen/Qwen3-Embedding-0.6B`
 - **Contextual Reranker Backend:** `flashrank:ms-marco-MiniLM-L-12-v2`
-- **LLM Providers Used:** `nvidia_fallback:qwen/qwen4-35b-a3b, openrouter_nemotron:nvidia/nemotron-3-ultra-550b-a55b:free`
+- **LLM Providers Used:** `gemini_lite:gemini-3.5-flash-lite, nvidia_fallback:qwen/qwen4-35b-a3b`
 
 ## Executive Comparison (All 7 Metrics)
 
 | Metric | Conventional RAG | Contextual RAG | Abs Delta | % Delta |
 |---|---:|---:|---:|---:|
-| `retrieval_precision_at_k` | 0.0600 | 0.0600 | +0.0000 | +0.00% |
-| `retrieval_recall_at_k` | 0.3000 | 0.2250 | -0.0750 | -25.00% |
-| `retrieval_relevance` | 0.1800 | 0.1425 | -0.0375 | -20.80% |
-| `context_preservation` | 0.5250 | 0.7225 | +0.1975 | +37.60% |
-| `numerical_extraction_accuracy` | 0.7853 | 0.7000 | -0.0853 | -10.90% |
-| `citation_accuracy` | 0.9000 | 0.9000 | +0.0000 | +0.00% |
-| `faithfulness` | 0.8684 | 0.8300 | -0.0384 | -4.40% |
-| `complete_experimental_context` | 0.9333 | 0.8833 | -0.0500 | -5.40% |
+| `retrieval_precision_at_k` | 0.0600 | 0.1200 | +0.0600 | +100.00% |
+| `retrieval_recall_at_k` | 0.3000 | 0.4250 | +0.1250 | +41.70% |
+| `retrieval_relevance` | 0.1800 | 0.2725 | +0.0925 | +51.40% |
+| `context_preservation` | 0.5250 | 0.8250 | +0.3000 | +57.10% |
+| `numerical_extraction_accuracy` | 0.7794 | 0.9706 | +0.1912 | +24.50% |
+| `citation_accuracy` | 1.0000 | 0.9375 | -0.0625 | -6.20% |
+| `faithfulness` | 0.9007 | 0.9649 | +0.0641 | +7.10% |
+| `complete_experimental_context` | 0.9333 | 1.0000 | +0.0667 | +7.10% |
 
 ## Per-Question Breakdown
 
 ### Q01 (atmosphere_comparison)
 **Question:** In the wheat straw H2-free RCF study (Brienza 2023), compare lignin oil yield and phenolic monomer yield under 30 bar H2 vs. 30 bar N2 at 250 °C (3 h and 6 h), stating the exact yield basis.
-**Delta Summary:** P@K +0.00 | R@K +0.00 | CtxPres +0.30
+**Delta Summary:** P@K +0.20 | R@K +1.00 | CtxPres +0.85
 
 | Metric | Conventional | Contextual | Delta |
 |---|---:|---:|---:|
-| `retrieval_precision_at_k` | 0.0000 | 0.0000 | +0.0000 |
-| `retrieval_recall_at_k` | 0.0000 | 0.0000 | +0.0000 |
-| `retrieval_relevance` | 0.0000 | 0.0000 | +0.0000 |
-| `context_preservation` | 0.1500 | 0.4500 | +0.3000 |
-| `numerical_extraction_accuracy` | 0.3824 | 0.0000 | -0.3824 |
+| `retrieval_precision_at_k` | 0.0000 | 0.2000 | +0.2000 |
+| `retrieval_recall_at_k` | 0.0000 | 1.0000 | +1.0000 |
+| `retrieval_relevance` | 0.0000 | 0.6000 | +0.6000 |
+| `context_preservation` | 0.1500 | 1.0000 | +0.8500 |
+| `numerical_extraction_accuracy` | 0.0882 | 1.0000 | +0.9118 |
 | `citation_accuracy` | 1.0000 | 1.0000 | +0.0000 |
-| `faithfulness` | 0.7221 | 0.5500 | -0.1721 |
-| `complete_experimental_context` | 0.3333 | 0.3333 | +0.0000 |
+| `faithfulness` | 0.5897 | 1.0000 | +0.4103 |
+| `complete_experimental_context` | 0.3333 | 1.0000 | +0.6667 |
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## Answer
+- **Conventional Answer (excerpt):** ## Direct Answer to the Research Question
 
-### 1. Yield basis (explicitly reported)
+**The specific numerical values requested — lignin oil yield and phenolic monomer yield at 30 bar H₂ vs. 30 bar N₂, 250 °C, 3 h and 6 h — are NOT REPORTED in the retrieved source chunks.** The retrieved material contains only the *figure caption* for the relevant experiment (Figure 3), not the underlying data points or the accompanying text quantifying th
+- **Contextual Answer (excerpt):** ## 1. Direct matched comparison — 250 °C, 30 bar, methanol solvent, Ru/C
 
-For the pressure/H₂-vs-N₂ comparison figure, the monomer yield basis is stated in the figure caption:
+All four runs below share the **identical yield basis: wt% acid-insoluble lignin (AIL) contained in the initial biomass** (per the Methods Card default yield basis and the per-entry basis field), so the yields are directly comparable without normalization caveats.
 
-- **Phenolic monomer yield = wt% relative to the acid-insoluble lignin (AIL) content in the initial (untreated) wheat straw biomass**, determined by GC analysis of the lignin oil [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc
-- **Contextual Answer (excerpt):** ## 1. Yield basis (must be stated before any comparison)
-
-| Quantity | Basis as reported in this paper |
-|---|---|
-| Lignin oil yield | wt% acid‑insoluble lignin (AIL) contained in the initial biomass [Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass / Brienza 2023, 10.1002/cssc.202300103, p. 2, Figure 1, Not Reported] |
-| Phenolic monomer yield | wt% initial AIL (ex
+| Gas | t (h) | Lignin oil yield | Phenolic monomer yield | 
 
 ### Q02 (feedstock_bagasse)
 **Question:** Which catalysts, temperatures, and yields are reported for sugarcane bagasse valorization/RCF in the corpus, and what are the yield bases?
@@ -74,15 +69,23 @@ For the pressure/H₂-vs-N₂ comparison figure, the monomer yield basis is stat
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## 1. Scope check: which retrieved sources actually concern sugarcane bagasse (SCB)
+- **Conventional Answer (excerpt):** ## 1. Direct sugarcane bagasse (SCB) results in the retrieved corpus
 
-| Source | Feedstock | In scope? |
+### 1.1 RCF over Ru/C — 2020 Green Chem (herbaceous feedstock comparison)
+
+| Parameter | Reported value | Basis / note |
 |---|---|---|
-| 2023_catal_today_upgradation_of_sugarcan_807d7d57 | Sugarcane bagasse (RCF) [2023_catal_today_upgradation_of_sugarcan_807d7d57 \| 10.1016/j.cattod.2022.05.037 \| p.1 \| Abstract] | Yes |
-| 2022_fpt_integrating_bio_oil_and_carbohy_7de23692 | Sugarcane bagasse (cata
-- **Contextual Answer (excerpt):** # Sugarcane Bagasse (SCB) Valorization / RCF — Catalysts, Temperatures, Yields, and Yield Bases
+| Catalyst | Ru/C, 0.1 g per 1 g feedstock | Table footnote [2020_green_chem_reductive_catalytic_frac_3b350a20 | 10.1039/d0gc02781b | p.6 | Table 2, footnote a] |
+| Temperature | 250 °C | Table f
+- **Contextual Answer (excerpt):** Based on the provided structured experiment records and literature evidence chunks, the catalysts, temperatures, yields, and yield bases reported for sugarcane bagasse valorization and reductive catalytic fractionation (RCF) are detailed below.
 
-**Scope note:** The corpus contains a single primary source (Catalysis Today 2023, DOI 10.1016/j.cattod.2022.05.037) addressing SCB. All other numerical material in the chunks is either (a) generic literature context about RCF, or (b) a comparison study on a *different* biomass (Eucalyptus sawdust). Th
+---
+
+### **Reported Experimental Values**
+
+*Note: The following experimental values are directly extracted from the corpus records.*
+
+* **EXP_003 (Table 1
 
 ### Q03 (non_noble_mo)
 **Question:** How do non-noble MoS2 or molybdenum-based catalysts perform in lignin depolymerization/RCF in the corpus?
@@ -101,36 +104,40 @@ For the pressure/H₂-vs-N₂ comparison figure, the monomer yield basis is stat
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## Corpus Coverage Statement
+- **Conventional Answer (excerpt):** ## Scope of the retrieved corpus
 
-The retrieved corpus contains **only one** experimental study of a molybdenum-based (non-noble) catalyst: an **unsupported MoS₂** catalyst used for lignin-first depolymerization of **native corn stover** in methanol [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Abstract; p.2 | Introduction]. No other Mo-based systems (e.g., MoO₃, Mo₂C
-- **Contextual Answer (excerpt):** ## Scope of the Evidence Base
+The retrieved evidence base contains **only one** molybdenum-based study: an unsupported, non-noble **MoS₂** catalyst used in a "lignin-first biorefinery" (reductive catalytic fractionation-type) process on **native corn stover** in methanol [2018_rsc_advances_mos2_catalyst_lignin_f_607ed4ae | 10.1039/C7RA11947J | p.1 | Introduction]. No other Mo-, MoS₂-, NiMo-, o
+- **Contextual Answer (excerpt):** ## 1. Corpus Coverage — What Is Actually Present
 
-**Reported fact:** Within the provided corpus, only **one** study contains experimental data on a molybdenum-based (non-noble) catalyst for lignin depolymerization: *Lignin-first depolymerization of native corn stover with an unsupported MoS₂ catalyst* (Li et al. 2017, RSC Adv.). All other molybdenum-related content in the chunks (sulfided NiMo, CoMo, MoC₂, Ni-modifi
+**Critical structural flag:** No `[STRUCTURED METHODS CARD]` or `[STRUCTURED EXPERIMENT RECORDS]` blocks were supplied with this retrieval. All five evidence chunks are **prose-only** from a **single paper**, and every chunk carries `EXP_IDs = [Not Reported]`. Consequently:
+
+- **Only one MoS₂/molybdenum-based study exists in the retrieved corpus.**
 
 ### Q04 (acid_cocatalysis)
 **Question:** How does adding aqueous H3PO4 affect lignin oil yield and phenolic monomer yield on wheat straw at 200 °C in methanol under 30 bar N2 (Table 3, Brienza 2023)?
-**Delta Summary:** P@K -0.20 | R@K -1.00 | CtxPres -0.17
+**Delta Summary:** P@K +0.00 | R@K +0.00 | CtxPres +0.30
 
 | Metric | Conventional | Contextual | Delta |
 |---|---:|---:|---:|
-| `retrieval_precision_at_k` | 0.2000 | 0.0000 | -0.2000 |
-| `retrieval_recall_at_k` | 1.0000 | 0.0000 | -1.0000 |
-| `retrieval_relevance` | 0.6000 | 0.0000 | -0.6000 |
-| `context_preservation` | 0.7000 | 0.5250 | -0.1750 |
-| `numerical_extraction_accuracy` | 0.0000 | 0.2941 | +0.2941 |
-| `citation_accuracy` | 1.0000 | 1.0000 | +0.0000 |
-| `faithfulness` | 0.5500 | 0.6823 | +0.1323 |
-| `complete_experimental_context` | 1.0000 | 0.5000 | -0.5000 |
+| `retrieval_precision_at_k` | 0.2000 | 0.2000 | +0.0000 |
+| `retrieval_recall_at_k` | 1.0000 | 1.0000 | +0.0000 |
+| `retrieval_relevance` | 0.6000 | 0.6000 | +0.0000 |
+| `context_preservation` | 0.7000 | 1.0000 | +0.3000 |
+| `numerical_extraction_accuracy` | 0.0000 | 0.7059 | +0.7059 |
+| `citation_accuracy` | 1.0000 | 0.3750 | -0.6250 |
+| `faithfulness` | 0.5500 | 0.6489 | +0.0989 |
+| `complete_experimental_context` | 1.0000 | 1.0000 | +0.0000 |
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## 1. Conditions check — important caveat before the numbers
+- **Conventional Answer (excerpt):** ## Direct answer
 
-**What the retrieved Table 3 actually states:** the caption reads "Biomass derivatives isolated in the solid and liquid fractions obtained for the H₂-free RCF of wheat straw performed in the presence or in the absence of aqueous H₃PO₄" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.9 | Table 3]. **The te
-- **Contextual Answer (excerpt):** ## Short answer
+In the H₂‑free RCF of wheat straw reported in Table 3 of Brienza et al., adding aqueous H₃PO₄ (800 µL of 85% H₃PO₄, final concentration 0.1 m in the reaction mixture) increases both the lignin oil yield and the phenolic monomer yield at every reaction time tested, and it strongly decreases the solid recovery [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300
+- **Contextual Answer (excerpt):** ## 1. Scope of the comparison (all runs are H2‑free)
 
-**The numerical lignin‑oil and phenolic‑monomer yields for the ± aqueous H₃PO₄ comparison at 200 °C / methanol / 30 bar N₂ are NOT REPORTED in the supplied evidence.** The chunks contain only the *figure caption* and *experimental conditions* for that comparison, plus one qualitative statement about organic‑matter (OM) partitioning. In addition, the premise of the question ("Table
+All six Table 3 runs are wheat straw + 0.3 g Ru/C per 3 g milled biomass, 120 mL methanol, **T = 200 °C, 30 bar N₂** (N₂ ⇒ H2‑free per rule 3), t = 0/3/6 h, ± 800 µL of 85 % aqueous H₃PO₄ [Brienza 2023, 10.1002/cssc.202300103, p. 9, Table 3, EXP_022–EXP_027; methods p. 12]. No external H₂ run is included in this comparison.
+
+**Shared yield basi
 
 ### Q05 (h2_free_strategies)
 **Question:** Compare H2-free RCF strategies across the biphasic H2-free study and hydrogen-donor solvent studies in the corpus.
@@ -143,49 +150,51 @@ The retrieved corpus contains **only one** experimental study of a molybdenum-ba
 | `retrieval_relevance` | 0.0000 | 0.0000 | +0.0000 |
 | `context_preservation` | 0.4500 | 0.7500 | +0.3000 |
 | `numerical_extraction_accuracy` | 1.0000 | 1.0000 | +0.0000 |
-| `citation_accuracy` | 0.0000 | 1.0000 | +1.0000 |
-| `faithfulness` | 0.6500 | 1.0000 | +0.3500 |
+| `citation_accuracy` | 1.0000 | 1.0000 | +0.0000 |
+| `faithfulness` | 1.0000 | 1.0000 | +0.0000 |
 | `complete_experimental_context` | 1.0000 | 1.0000 | +0.0000 |
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## Scope Caveat (read first)
+- **Conventional Answer (excerpt):** Based on the provided literature, here is a comparison of H2-free Reductive Catalytic Fractionation (RCF) strategies, specifically drawing from studies on biphasic/alternative systems and hydrogen-donor solvent approaches:
 
-**No biphasic H₂-free RCF study is present in the retrieved chunks.** None of the five retrieved passages describes a biphasic (aqueous/organic or two-liquid-phase) reactor configuration, a phase-separation step, or a biphasic solvent ratio. The only H₂-free primary dataset in the corpus is the poplar study in *2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797*, and t
-- **Contextual Answer (excerpt):** # H2‑Free RCF Strategies: Cross‑Study Comparison
+### **1. Economic and Operational Motivations for H2-free RCF**
+* Employing an H2-free RCF process enables lower reactor operating pressures, which is estimated to lower the mi
+- **Contextual Answer (excerpt):** Based on the provided structured experiment records and evidence chunks, here is the comparison of H2-free RCF strategies across the biphasic H2-free study and hydrogen-donor solvent studies.
 
-## 0. Corpus Coverage Flag (read first)
+---
 
-**No "biphasic H2‑free" study is present in the supplied evidence chunks.** The five chunks derive from only two primary sources:
+### **1. Reported Experimental Values (H2-Free vs. External H2 / Hydrogen-Donor Solvents)**
 
-| Source | Feedstock | Role in corpus |
-|---|---|---|
-| *Catalyst choice impacts aromatic monomer yields and selectivity in hydrogen‑free reductive catalytic fractionation*, Rsc 
+In accordance with the instruction to treat `N2`, `Ar`, `He`, and `autogenous` atmospheres as **H2-free** and
 
 ### Q06 (solvent_mapping)
 **Question:** In Brienza 2023 Table 2 (MeOH vs. EtOH vs. iPrOH at 30 bar N2, 250 °C, 6 h), map each solvent strictly to its own oil and phenolic monomer yields.
-**Delta Summary:** P@K +0.00 | R@K +0.00 | CtxPres +0.30
+**Delta Summary:** P@K +0.20 | R@K +0.00 | CtxPres +0.30
 
 | Metric | Conventional | Contextual | Delta |
 |---|---:|---:|---:|
-| `retrieval_precision_at_k` | 0.2000 | 0.2000 | +0.0000 |
+| `retrieval_precision_at_k` | 0.2000 | 0.4000 | +0.2000 |
 | `retrieval_recall_at_k` | 1.0000 | 1.0000 | +0.0000 |
-| `retrieval_relevance` | 0.6000 | 0.6000 | +0.0000 |
+| `retrieval_relevance` | 0.6000 | 0.7000 | +0.1000 |
 | `context_preservation` | 0.7000 | 1.0000 | +0.3000 |
-| `numerical_extraction_accuracy` | 0.4706 | 0.7059 | +0.2353 |
+| `numerical_extraction_accuracy` | 0.7059 | 1.0000 | +0.2941 |
 | `citation_accuracy` | 1.0000 | 1.0000 | +0.0000 |
-| `faithfulness` | 0.7618 | 0.8677 | +0.1059 |
+| `faithfulness` | 0.8677 | 1.0000 | +0.1323 |
 | `complete_experimental_context` | 1.0000 | 1.0000 | +0.0000 |
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## 1. Verification of the stated reaction conditions — FLAG
+- **Conventional Answer (excerpt):** ## 1. Critical caveat on the stated reaction conditions
 
-The retrieved Table 2 chunk contains only two condition columns: "Experimental conditions [a] / Solvent" and "Experimental conditions [a] / Time [h]" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2]. **Footnote [a], which would define the gas pressure, temperature, catalyst loading and reactor 
-- **Contextual Answer (excerpt):** **Mapping of solvents to oil and phenolic monomer yields at 30 bar N₂, 250 °C, 6 h (Table 2, Brienza 2023)**  
+The retrieved chunk of Brienza 2023 Table 2 does **not** contain the experimental-conditions footnote [a]; the column is labelled only "Experimental conditions [a] / Solvent" and "Experimental conditions [a] / Time [h]" [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea | 10.1002/cssc.202300103 | p.6 | Table 2].
 
-| Solvent | Oil yield (wt % of initial acid‑insoluble lignin) | Phenolic monomer yield (wt % of initial acid‑insoluble lignin) | Yield basis | EXP_ID |
-|---------|---------------------------------------------------|---------------------------------------------------------------|---------
+- **Temperature (250 °C): No
+- **Contextual Answer (excerpt):** ## Direct Answer — Table 2, 30 bar N₂ (H₂-free), 250 °C, 6 h
+
+All three runs below are **H₂-free** (atmosphere = N₂ at 30 bar, per the Table 2 header "T=250 °C, P=30 bar, N₂, t=0 h/3 h/6 h" [Brienza 2023, 10.1002/cssc.202300103, p. 6, Table 2, EXP_013–EXP_021]). No external H₂ is used in any of them.
+
+**Shared yield basis for all oil and phenolic monomer values below: wt% acid-insoluble lignin (AI
 
 ### Q07 (zeolite_bifunctional)
 **Question:** How do zeolite-assisted or metal-acid bifunctional catalysts affect RCF product selectivity and yields in the corpus?
@@ -206,14 +215,13 @@ The retrieved Table 2 chunk contains only two condition columns: "Experimental c
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
 - **Conventional Answer (excerpt):** ## Direct Answer
 
-Within the retrieved corpus, **only one paper reports quantitative yield data for a metal–acid bifunctional RCF catalyst** (WZr-supported metals), and **no quantitative yield or selectivity data are reported for zeolite-assisted fractionation** — the zeolite content appears only as a qualitative mechanistic comparison in an introduction.
+Within the retrieved chunks, **only one paper reports quantitative yield data for a metal–acid bifunctional RCF catalyst system** (WZr-supported metals), and **no zeolite-specific yield or selectivity numbers are present** — the zeolite source chunk is limited to Introduction/background text. Everything else retrieved concerns metal-catalyst and solvent (water) effects, not zeoli
+- **Contextual Answer (excerpt):** Based on the provided evidence chunks and structured experiment records, here is how zeolite-assisted or metal-acid bifunctional catalysts affect RCF product selectivity and yields:
 
----
+### **Reported Experimental Facts & Roles**
 
-## 1. Metal–Acid Bifunctional Cataly
-- **Contextual Answer (excerpt):** # Zeolite‑Assisted and Metal–Acid Bifunctional Catalysts in RCF: What the Corpus Actually Reports
-
-**Scope caveat up front:** the retrieved chunks contain **only three numerical yield/activity values** relevant to this question, and they sit on **three different, non‑commensurable yield bases**. The two β‑zeolite chunks (Evidence 1 and Evidence 3) are the *same* paper (DOI 10.1002/cssc.202101157, 
+* **Zeolite-Assisted Catalysts:** 
+  * Protonic zeolites (such as commercial $\beta$-zeolites) act as bifunctional catalysts in hydrogen-free, one-step catalytic fractionat
 
 ### Q08 (sg_ratio)
 **Question:** How does biomass lignin S/G ratio influence aromatic monomer yield and product distribution in RCF?
@@ -234,16 +242,13 @@ Within the retrieved corpus, **only one paper reports quantitative yield data fo
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
 - **Conventional Answer (excerpt):** # How Lignin S/G Ratio Influences Aromatic Monomer Yield and Product Distribution in RCF
 
-## 1. Bottom Line from the Provided Sources
+## 1. The Conventional (Cross-Species / Engineered) Expectation: Higher S/G → Higher Monomer Yield
 
-The retrieved evidence supports a **split conclusion**:
+**Mechanistic rationale (interpretive, from the 2016 review):** RCF is described as "very effective on hardwoods because these feedstocks typically exhibit high syringyl-to-guaiacyl (S/G) monolignol ratios, whi
+- **Contextual Answer (excerpt):** Based on the provided scientific literature and experimental records, the influence of the biomass lignin syringyl/guaiacyl (S/G) ratio on aromatic monomer yield and product distribution in reductive catalytic fractionation (RCF) is characterized by both general trends across diverse feedstocks and specific contradictions observed in natural variants. 
 
-- **Across species and across genetically modified lines**, higher S/G is *generally associated* with higher monomer yield, and this is attributed mechanistically to a higher proportion of cleavable β-O-4 lin
-- **Contextual Answer (excerpt):** **Reported experimental findings**
+### 1. Reported Experimental Facts & Trends
 
-**1. Monomer yield vs. S/G ratio**  
-- **Across diverse species and genetically modified lines** (literature compilation in the 2019 Nature Communications paper):  
-  - Birch lignin (S/G = 3) → 50 C‑mol% monomer yield (RCF at 523 K) [Differences in S/G ratio in natural poplar variants do not predict catalytic depolymerization monomer yields / 2019, 10.1038/s4146
 
 ### Q09 (metal_sites_supports)
 **Question:** How do metal sites and catalyst supports influence lignin depolymerization outcomes in the corpus?
@@ -262,14 +267,15 @@ The retrieved evidence supports a **split conclusion**:
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
-- **Conventional Answer (excerpt):** ## Answer: Influence of Metal Sites and Catalyst Supports on Lignin Depolymerization Outcomes
+- **Conventional Answer (excerpt):** ## How Metal Sites and Catalyst Supports Influence Lignin Depolymerization Outcomes
 
-### 1. Framing of the two design variables (metal site vs. support)
+### 1. Conceptual framing in the corpus
 
-The corpus frames heterogeneous lignin-first/hydrogenolysis catalysis as being governed by **two main factors: metal sites and acid sites** [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 | 10.1039/D1SE01403J | p.1 | Introduction]. Wi
-- **Contextual Answer (excerpt):** **Metal sites** are the primary active centers for cleaving lignin C–O bonds via hydrogenolysis. The corpus shows that the choice of metal strongly affects both monomer yield and product distribution:
+- Heterogeneous (solid) catalysts are used in most lignin-first/hydrogenolysis cases because of easy recycling and strong operability, and their performance is attributed to **two main factors: metal sites and acid sites** [2021_sef_imp_effects_of_metal_sites_and_e2291cb3 |
+- **Contextual Answer (excerpt):** Based on the provided evidence chunks and structured experiment records, the influence of metal sites and catalyst supports on lignin depolymerization outcomes can be summarized as follows:
 
-- On a WZr support, **Ru** gave the highest total monomer yield (18.6 wt% at 250 °C, yield basis: weight of reactant) [Metal/acid bifunctional catalysts for the reductive catalytic fractionation of 
+### **1. Influence of Metal Sites**
+* **Active Sites for C–O Bond Cleavage:** Metal sites serve as the main active sites to catalyze the hydrogenolysis of C–O bonds [Effects of metal sites and acid sites on th
 
 ### Q10 (reactor_and_basis)
 **Question:** Compare reactor types, volumes, and yield calculation bases reported across Brienza 2023 and at least two other studies in the corpus.
@@ -281,30 +287,22 @@ The corpus frames heterogeneous lignin-first/hydrogenolysis catalysis as being g
 | `retrieval_recall_at_k` | 0.0000 | 0.0000 | +0.0000 |
 | `retrieval_relevance` | 0.0000 | 0.0000 | +0.0000 |
 | `context_preservation` | 0.7500 | 0.7500 | +0.0000 |
-| `numerical_extraction_accuracy` | 1.0000 | 0.0000 | -1.0000 |
-| `citation_accuracy` | 1.0000 | 0.0000 | -1.0000 |
-| `faithfulness` | 1.0000 | 0.2000 | -0.8000 |
+| `numerical_extraction_accuracy` | 1.0000 | 1.0000 | +0.0000 |
+| `citation_accuracy` | 1.0000 | 1.0000 | +0.0000 |
+| `faithfulness` | 1.0000 | 1.0000 | +0.0000 |
 | `complete_experimental_context` | 1.0000 | 1.0000 | +0.0000 |
 
 - **Conventional Judge Note:** Multi-paper 27-PDF eval (conventional)
 - **Contextual Judge Note:** Multi-paper 27-PDF eval (contextual)
 - **Conventional Answer (excerpt):** ## Comparison of Reactor Type, Reactor Volume, and Yield Calculation Basis
 
-### Summary Table
+### Scope note on the retrieved corpus
+Of the five retrieved sources, only **three** contain any reactor-related information. Two are front-matter/authorship chunks that contain no experimental hardware or yield-basis data:
+- [2022_rsc_rce_catalyst_choice_impacts_aro_ea9b8797 | 10.1039/d2re00275b | p.1 | Front Matter] — re
+- **Contextual Answer (excerpt):** Based on the provided evidence chunks and structured experiment records, here is the comparison of reactor types, reactor volumes, and yield calculation bases across **Brienza 2023** and two other studies in the corpus (**Zeolite 2021** and **Nature Commun 2019**):
 
-| Study (paper_id) | Reactor type | Reactor volume | Biomass / solvent loading | Yield calculation basis |
-|---|---|---|---|---|
-| **Brienza 2023** [2023_chemsuschem_2023_brienza_toward_a_h_80cbf5ea \| 10.1002/cssc.202300103 \| p.12 \| Experimental Methods] | 300 mL **Parr batch reactor** (Parr Instrumen
-- **Contextual Answer (excerpt):** # Reactor Types, Volumes, and Yield Calculation Bases — Cross-Study Comparison
-
-## 0. Data Availability Statement (read first)
-
-The provided corpus contains **three distinct studies** with reactor/hardware information:
-
-| Study | Reactor data present? | Yield-basis data present? |
-|---|---|---|
-| Brienza 2023 (wheat straw, hydrogen-free RCF) | Yes (full) | Yes (multiple bases) |
-| β-Zeolite flow-t
+### 1. Brienza 2023 (*Toward a Hydrogen‐Free Reductive Catalytic Fractionation of Wheat Straw Biomass*)
+* **Reactor Type:** Parr batc
 
 ## Manual Verification Checklist
 - Inspect `data/eval/evaluation_results.json` to audit every retrieved chunk ID, DOI, page number, and score.
